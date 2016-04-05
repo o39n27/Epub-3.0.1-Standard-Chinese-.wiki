@@ -1,27 +1,30 @@
-EPUB Publications 3.0
-规范（推荐），2011年10月11日，版权所有©：IDPF™
-目录
-# Overview 概述 
+# EPUB出版物推荐规范3.0.1，26/06/2014
+* [本版本](http://www.idpf.org/epub/301/spec/epub-publications-20140626.html)  
+
+* [最新版本](http://www.idpf.org/epub3/latest/publications)   
+
+* [上个版本](http://www.idpf.org/epub/301/spec/epub-publications-20140228.html)  
+
+* [与前版本差异](http://code.google.com/p/epub-revision/source/diff?spec=svn4920&old=4905&r=4920&format=side&path=%2Ftrunk%2Fsrc%2Fspec%2Fepub-publications.xml)  
+版权所有©：IDPF™，
+Copyright © 2010-2013 International Digital Publishing Forum™，EPUB乃IDPF的注册商标
+
+## 目录
+# Overview 概述
 ## Purpose and Scope 目的与范围  
+
 本节是说明信息
 
-
-本规范，即EPUB出版物3.0规范，为EPUB®3定义出版级语义和合规要求，包括包文件格式、以及该文件与其它出版物资源为了创建一个合规的EPUB出版物该如何进行关联的规则。
-
+本规范，即EPUB出版物3.0.1规范，为EPUB®3定义出版级语义和合规要求，包括描述对[rendition]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition ) 如何进行处理的[包文件]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-package-document)格式，以及该文件与其它[出版物资源](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-cmt-or-foreign)该如何进行关联的规则, 以创建一个合规的EPUB出版物。
 
 本规范是构成EPUB3的一组相关规范中的一个，EPUB3是用于以XML和Web标准为基础的数字出版物进行交换和传递格式的第三次重大修订。它的阅读、理解不能离开构成EPUB3的其它规范： 
 
+*   [EPUB 3.0 概述](http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUB3Overview)，提供关于EPUB的信息概述以及到其它三个EPUB文件的路线图。应首先阅读EPUB3概述。  
+*   [EPUB 3.0.1 内容文档](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)，为用于[EPUB出版物] (http://www.idpf.org/epub/30/spec/epub30-publications.html#gloss-epub-publication)内容的XHTML、SVG和CSS加以定义。   
+*   [EPUB 3.0.1 开放容器格式（OCF）](http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)，为了封装一组相关的资源到一个单一文件（ZIP）的[EPUB容器](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)，对格式和处理模型进行定义。  
+*   [EPUB 3.0.1 媒体叠加](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)，为同步文本和音频定义格式以及处理模型。  
 
-*     [[EPUB 3.0 概述]]（[http://idpf.org/epub/30/spec/epub30-publications.html#refEPUB3Overview EPUB3Overview]），提供关于EPUB的信息概述以及到其它三个EPUB文件的路线图。应首先阅读EPUB3概述。
-
-*     [[EPUB 3.0 内容文档]]（[http://idpf.org/epub/30/spec/epub30-publications.html#refContentDocs3 ContentDocs30]），为用于EPUB出版物内容的XHTML、SVG和CSS加以定义。 
-
-*     [[EPUB 3.0 开放容器格式]]（OCF）（[http://idpf.org/epub/30/spec/epub30-publications.html#refOCF30 OCF3]），为了封装一组相关的资源到一个单一文件（ZIP）的EPUB容器，对格式和处理模型进行定义。
-
-*     [[EPUB 3.0 媒体叠加]]（[http://idpf.org/epub/30/spec/epub30-publications.html#refOverlays3 MediaOverlays30]），为同步文本和音频定义格式以及处理模型。
-
-
-本规范取代开放包格式2.0.1。请参阅[http://idpf.org/epub/30/spec/epub30-publications.html#refEPUB3Changes EPUB3Changes]了解本规范及其前身之间的差异。
+本规范取代开放包格式3.0。请参阅[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUB3Changes)了解本规范及其前身之间的差异。
 
 ## Terminology 术语  
 
