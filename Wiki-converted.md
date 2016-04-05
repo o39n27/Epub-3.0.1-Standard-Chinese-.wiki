@@ -1,8 +1,8 @@
 EPUB Publications 3.0
 规范（推荐），2011年10月11日，版权所有©：IDPF™
 目录
-=Overview 概述=
-==Purpose and Scope 目的与范围==
+# Overview 概述 
+## Purpose and Scope 目的与范围  
 本节是说明信息
 
 
@@ -23,13 +23,13 @@ EPUB Publications 3.0
 
 本规范取代开放包格式2.0.1。请参阅[http://idpf.org/epub/30/spec/epub30-publications.html#refEPUB3Changes EPUB3Changes]了解本规范及其前身之间的差异。
 
-==Terminology 术语==
+## Terminology 术语  
 
-====EPUB Publication，EPUB出版物====
+#### EPUB Publication，EPUB出版物 
 
 包含一组相关[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign 资源]且打包在[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-container EPUB容器]的逻辑文件实体，由本规范及其[http://idpf.org/epub/30/spec/epub30-overview.html#sibling-specs EPUB3 配套规范]定义。
 
-====Publication Resource，出版物资源====
+#### Publication Resource，出版物资源 
 
 包含内容或指示的资源，用于EPUB出版的逻辑和渲染。'''''缺了这些资源，出版物的处理有可能不是作者所打算的'''''。出版物资源的例子有包文件（Package Document）、EPUB内容文件（Content Documents）、 EPUB 样式表（Style Sheets）、音频、视频、图像、嵌入字体和脚本 。
 
@@ -38,158 +38,158 @@ EPUB Publications 3.0
 不是出版物资源的资源例子包括：[http://idpf.org/epub/30/spec/epub30-publications.html#sec-link-elem Package Document link]元素所指定的，以及在向外打开的超链接里指定、在EPUB容器外面落实的资源
 (例如，由[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-a-element a]元素的href属性引用的)。
 
-====Foreign Resource，外来资源====
+#### Foreign Resource，外来资源 
 核心媒体类型之外的资源。外来资源至少需要一个fallback（备选方案），定义见[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow Restrictions and Fallbacks]。
 
-====Core Media Type Resource，核心媒体类型资源====
+#### Core Media Type Resource，核心媒体类型资源 
 核心媒体类型的出版物资源，可以不加fallbacks就放入EPUB出版物。
 
-====EPUB Content Document，EPUB内容文件====
+#### EPUB Content Document，EPUB内容文件 
 
 符合EPUB内容文件定义之一([http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-xhtml XHTML] 或 [http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-svg SVG])的出版物资源。
 EPUB内容文件是核心媒体类型资源，因此可以不加[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow fallbacks]就放入EPUB出版物。
 
-====XHTML Content Document，XHTML内容文件====
+#### XHTML Content Document，XHTML内容文件 
 
 符合[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 HTML5]描述，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml XHTML Content Documents]的EPUB内容文件。
 
 XHTML内容文件使用[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax XHTML syntax]语法。
 
-====SVG Content Document，SVG内容文件====
+#### SVG Content Document，SVG内容文件 
 符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg SVGContent Document]里所列明之限制的EPUB内容文件。
 
-====EPUB Navigation Document，EPUB导航文件====
+#### EPUB Navigation Document，EPUB导航文件 
 专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav EPUB Navigation Documents]里面所写的限制。
 
-====Scripted Content Document，脚本内容文件====
+#### Scripted Content Document，脚本内容文件 
 包含脚本的EPUB内容文件，或包含[http://www.w3.org/TR/html5/Overview.html#forms HTML5 forms]元素的XHTML内容文件。
 
 更多信息请参[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content Scripted Content Documents]。
 
-====Top-level Content Document，顶级内容文件====
+#### Top-level Content Document，顶级内容文件 
 直接由spine引用的EPUB内容文件
 
-====Core Media Type，核心媒体类型====
+#### Core Media Type，核心媒体类型 
 一组不需要fallback的[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign Publication Resource]类型。更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-publication-resources Publication Resources]。
 
-====Package Document，包文件====
+#### Package Document，包文件 
 如[http://idpf.org/epub/30/spec/epub30-publications.html#sec-package-documents Package Documents]所定义，带有关于EPUB出版物的书目、结构元数据的出版物资源。
  
-====Manifestation，布置====
+#### Manifestation，布置 
 知识内容著作的数字（物理）体现。对内容所作的诸如重要更改、节选、翻译、或者是将内容按照另一种电子或物理形式加以实现，都会导致一个新的布置 （manifestation）。一个布置可以有许多个体化、却相同的副本，称之为实例（instances）或项（items）。ISBN（国际标准书 号）就是一个布置（manifestation）识别符例子，它为此布置的所有实例所共享。 
 一个布置（manifestation）的不同实例没必要逐字逐句都相同，原因是不为小修小改产生新的布置或作品。 
 
-====Unique Identifier，唯一识别符====
+#### Unique Identifier，唯一识别符 
 唯一识别符是EPUB出版物的主要识别符，由unique-identifier属性所定义. 唯一识别符可以为同一个作品的一个或多个Manifestations所共有。它们符合EPUB标准、且体现同样的内容。不同布置之间的差异仅限于那些为了照顾不同的阅读系统EPUB Reading Systems之间的差异而做的改变。 (不同的阅读系统的差异本身可能需要修改ISBN)。
 唯一识别符比ISBN粗线条。然而，对内容的显著修改、删节等等需要新的独特识别符。 
 
-====Package Identifier，包识别符====
+#### Package Identifier，包识别符 
 包识别符允许EPUB出版物的任何实例能够和其它的相对比，以确定它们是否完全相同，还是同一个布置的不同版本，抑或不相干。 
 更多信息请参Package Identifier。
 
-====Manifest，仓单====
+#### Manifest，仓单 
 构成EPUB出版物的所有出版物资源列表。
 更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-manifest-elem Manifest]
 
-====Spine，脊柱====
+#### Spine，脊柱 
 出版物资源的有序列表，代表出版物的默认阅读顺序，EPUB内容文件就是典型。
 
-====Media Overlay Document，媒体叠加文件====
+#### Media Overlay Document，媒体叠加文件 
 
 属于XML文件，它把XHTML内容文件与事先录制的旁白声频相关联，以便同步播放，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOverlays3 MediaOverlays30]。
 
-====Text-to-Speech (TTS)，文本到语音====
+#### Text-to-Speech (TTS)，文本到语音 
 使用合成声音对EPUB出版物的文本内容进行处理。
 
-====EPUB Style Sheet (or Style Sheet)，EPUB样式表====
+#### EPUB Style Sheet (or Style Sheet)，EPUB样式表 
 
 是符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css EPUB Style Sheets]所定义的CSS样式表。
 
-====Viewport，视口====
+#### Viewport，视口 
 
 EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用户。
 
-====CSSViewport，CSS视口==== 
+#### CSSViewport，CSS视口 
 能够显示CSS样式内容的视口。
 
-====EPUB Container (or Container)，EPUB容器====
+#### EPUB Container (or Container)，EPUB容器 
 
 用于EPUB出版（Publication）、基于ZIP的打包与发行格式，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOCF30 OCF3]. 
 
-====Author，作者====
+#### Author，作者 
 
 负责生成EPUB出版物的人或组织，不一定是所含内容或资源的创作者。
 
-====User，用户====
+#### User，用户 
 使用EPUB阅读系统消费EPUB出版物的个体。 
 
-====EPUB Reading System (or Reading System)，EPUB阅读系统====
+#### EPUB Reading System (or Reading System)，EPUB阅读系统 
 按照与EPUB3本规范及其相关规范相符的方式将EPUB出版物呈现给用户的系统。
 
-==合规声明==
+## 合规声明  
 本文件的关键字"MUST"、"MUST NOT"、"REQUIRED"、"SHALL"、"SHALL NOT"、"SHOULD"、"SHOULD NOT"、"RECOMMENDED"、"MAY"和"OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC2119 RFC2119]的描述进行解读。。
 
 本规范的所有章节，除标有“本节为说明内容”的，都是规范性的。给章节、附录加的说明状态适用于它们包含的所有内容和小节。
 
 本规范的所有例子都是说明性质的。
 
-=EPUB Publication EPUB出版物= 
+# EPUB Publication EPUB出版物  
 
 本节为EPUB出版物和EPUB阅读系统定义出版物级别的合规要求。具体出版物资源的合规要求以及内容的处理，位于本节引用的规范。
 
 
-==内容合规条件==
+## 内容合规条件  
  
 一个EPUB出版物必须满足以下所有指标：
 
-===所有的出版资源===
+### 所有的出版资源 
 
 它包含的所有出版资源都必须在包文件里加以列明（按照[http://idpf.org/epub/30/spec/epub30-publications.html#sec-manifest-elem manifest]里面的定义）,符合对核心媒体类型和备选的约束（[http://idpf.org/epub/30/spec/epub30-publications.html#sec-publication-resources constraints for Core Media Types and Fallback]），并按照[http://idpf.org/epub/30/spec/epub30-publications.html#sec-resource-locations 出版物资源位置（Publication Resource Locations]）的规定加以定位。
 
 
-===包文件===
+### 包文件 
 
 它必须包含正好一个包文件，符合[http://idpf.org/epub/30/spec/epub30-publications.html#sec-resource-locations Package Document — Content Conformance]定义的内容要求。
 
 
-===内容文件===
+### 内容文件 
 
 它必须至少包含一个EPUB内容文件，与定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs EPUB Content Documents]的内容要求相符。
 
 
-===EPUB导航文档===
+### EPUB导航文档 
 
 它必须至少包含一个EPUB导航文件，与定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-content-conf EPUB Navigation Documents — Content Conformance]的内容要求相符。
 
 
-===EPUB的样式表=== 
+### EPUB的样式表  
 
 它可能包含零个或多个EPUB的样式表，与定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-content-conf EPUB Style Sheets — Content Conformance]的内容要求相符。
  
 
-===EPUB语音词典===
+### EPUB语音词典 
 
 它可能包含零个或多个PLS文件，与定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-pls-conf-content PLS Documents — Content Conformance]的内容要求相符。
 
 
-===媒体叠加文件=== 
+### 媒体叠加文件  
 
 它可能包含零个或多个媒体叠加文件，与定义在[http://idpf.org/epub/30/spec/epub30-publications.html#gloss-media-overlay-document Media Overlay Documents]的内容要求相符。 
 
 
-===额外的出版资源===
+### 额外的出版资源 
 
 除了上面列出的，它可能还包含零个或更多的出版资源，其中每一个必须符合[http://idpf.org/epub/30/spec/epub30-publications.html#sec-epub-content-conformance-all All Publication Resources]的要求。
 
 
-===容器===
+### 容器 
 
 它必须按照[http://idpf.org/epub/30/spec/epub30-publications.html#refOCF30 OCF3]的定义打包在一个EPUB容器里面。
 
-==Reading System Conformance 阅读系统合规条件==
+## Reading System Conformance 阅读系统合规条件  
 
 一个阅读系统必须满足以下所有指标： 
-===EPUB3处理===
+### EPUB3处理 
 *   必须按照[http://idpf.org/epub/30/spec/epub30-publications.html#refOCF30 OCF3]的定义处理EPUB容器；
 *   必须按照[http://idpf.org/epub/30/spec/epub30-publications.html#sec-package-rs-conf Package Document — Reading System Conformance]的定义处理包文件，并且遵守在包文件里表达的所有展示逻辑（比如：阅读顺序、备选链和绑定）；
 *   遇到同一个唯一标识符的两个不同EPUB出版物的时候，不能够出现灾难性的失败；
@@ -206,15 +206,15 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
     注意：建议阅读系统至少支持[H.264的]和[VP8]视频编解码器其中的一个，但是这不作为合规的要求。
     内容创作者和阅读系统开发人员在决定按照某个（或二个）格式来采用或实施视频的时候，应考虑带宽、播放质量、技术使用版税要求等因素。
 
-===向后（Backward）兼容===
+### 向后（Backward）兼容 
 应该按照[http://idpf.org/epub/30/spec/epub30-publications.html#refOPF2 OPF2]、[http://idpf.org/epub/30/spec/epub30-publications.html#refOPS2 OPS2]和[http://idpf.org/epub/30/spec/epub30-publications.html#refOCF2 OCF2]定义的处理EPUB2出版物。
 必须对版本低于3，或没有版本号的所有出版物包尝试进行处理。
 
-===向前兼容===
+### 向前兼容 
 
 必须对版本高于3，或没有版本号的所有出版物包尝试进行处理。
 
-===XML处理===
+### XML处理 
 
 必须是[http://www.w3.org/TR/xml/#proc-types conformant non-validating processor](合规的非验证处理器)[[http://idpf.org/epub/30/spec/epub30-publications.html#refXML XML]]；
 
@@ -226,8 +226,8 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
 
      注意：一个合规的阅读系统不必是一个专门的程序或设备，但可以作为一个发布的系统存在。
 
-=Package Documents 包文件=
-==引言==
+# Package Documents 包文件 
+## 引言  
 
 '''本节是说明性的'''
 
@@ -246,7 +246,7 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
 *备选链（fallback chains）—— 为出版物定义顶级资源有序列表的备选措施，可以看作是阅读系统能够选来用于渲染的内容等价物。
 *绑定（bindings）—— 将基于脚本的实施与常用媒体类型进行关联的可选手段。
 
-==内容合规要求==
+## 内容合规要求  
 一个包文件必须满足以下所有指标：
 
 
@@ -263,7 +263,7 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
 
 包文件具有MIME媒体类型application/oebps-package+xml[[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC4839 RFC4839]]。
 
-==阅读系统合规条件==
+## 阅读系统合规条件  
 
 阅读系统必须满足下来指标：
 
@@ -271,11 +271,11 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
 
 它对包文件的处理必须与[http://idpf.org/epub/30/spec/epub30-publications.html#sec-package-def Package Document Definition]里说明的所有约束相一致。
 
-==包文件定义==
+## 包文件定义  
 
 除非另外有说明，本节定义的所有元素[http://idpf.org/epub/30/spec/epub30-publications.html#refXML [XML]]都在http://www.idpf.org/2007/opf 命名空间[http://idpf.org/epub/30/spec/epub30-publications.html#refXMLNamespaces [XMLNS]]。
 
-===package元素===
+### package元素 
 
 
 package元素是包文件的根容器，它封装出版物元数据和资源信息。 
@@ -331,7 +331,7 @@ package元素是包文件的根容器，它封装出版物元数据和资源信�
 
     按照这个次序: metadata[需要], manifest[需要], spine[需要], guide[可选/弃用], bindings[可选]
 
-===metadata元素===
+### metadata元素 
 
 metadata元素封装出版物元数据信息。
 
@@ -377,7 +377,7 @@ metadata元素封装出版物元数据信息。
 </package>
 </XML>
 
-===DCMES identifier元素===
+### DCMES identifier元素 
 
 [http://idpf.org/epub/30/spec/epub30-publications.html#refDCMES DCMES]的identifier元素含有与EPUB出版物相关的单个识别符，例如：UUID、DOI、ISBN或ISSN。
 
@@ -452,7 +452,7 @@ metadata元素封装出版物元数据信息。
 
 当EPUB出版物来自另一个出版物的时候，源出版物的标识符可以放在出版物的元数据，而且必须用[http://idpf.org/epub/30/spec/epub30-publications.html#sec-opf-dcsource DCMES source]元素加以表明。
 
-===DCMES title元素===
+### DCMES title元素 
 [http://idpf.org/epub/30/spec/epub30-publications.html#refDCMES DCMES]的title元素代表为EPUB出版物命名的实例。
 
 
@@ -588,7 +588,7 @@ metadata元素封装出版物元数据信息。
     …
 </metadata>
 
-===DCMES language元素===
+### DCMES language元素 
 DCMES的language元素定义出版物的语言。
 
 
@@ -633,7 +633,7 @@ DCMES的language元素定义出版物的语言。
 
 阅读系统在处理元素值之前，必须按照XML规范中的定义去掉值前后的空白。
 
-===DCMES 的可选元素===
+### DCMES 的可选元素 
 
 [http://idpf.org/epub/30/spec/epub30-publications.html#refDCMES DCMES]元素组除前面定义的identifier、language和title之外的所有其它元素，划定为可选。这些元素全部符合下面的一般规定。
 
@@ -798,7 +798,7 @@ type元素用于表明给定的出版物是某个特殊类型(例如：EPUB格�
 
 只允许一个type元素。
 
-===meta元素=== 
+### meta元素  
 meta元素提供包含包元数据的一般手段，对包、内容，以及该元数据细化的主元数据进行表达是允许的。
 
 元素名称
@@ -928,12 +928,12 @@ scheme属性可以用来识别meta元素值取值的系统或方案。
     </Signature>
 </signatures>
 
-===meta元素 (OPF2) [废弃]===
+### meta元素 (OPF2) [废弃] 
 [http://idpf.org/epub/30/spec/epub30-publications.html#refOPF2 OPF2]定义的meta元素已经废弃、被新的meta元素所取代，但可以加为metadata的备选、可重复子元素，用作向前兼容。 
 
 EPUB3阅读系统必须忽略此元素。
 
-===link元素===
+### link元素 
 link元素用于关联资源和出版物，比如元数据记录。
 
 
@@ -1011,7 +1011,7 @@ link元素引用metadata记录时，如果有冲突，优先级必须给予定�
     …
 </package>
 
-===manifest元素===
+### manifest元素 
 manifest元素为构成EPUB出版物的出版物资源提供一个详细清单，每个资源一个item元素。
 
 元素名称
@@ -1038,7 +1038,7 @@ manifest元素为构成EPUB出版物的出版物资源提供一个详细清单�
     注意
     本规范支持国际化的资源命名，所有引用出版物资源的元素和属性都接受IRI和它们的值。为了兼容旧的只接受URI的阅读系统，资源名称只限于ASCII字符组。
 
-===item元素===
+### item元素 
 item元素表示出版物资源
 
 
@@ -1183,7 +1183,7 @@ manifest不是自引用的：它不能够包含指向包文件自己的item。
     注
     properties属性的使用也可以参考[http://idpf.org/epub/30/spec/epub30-publications.html#examples-item-properties Manifest item properties]的例子。
 
-===spine元素===
+### spine元素 
 通过定义manifest item引用（[http://idpf.org/epub/30/spec/epub30-publications.html#sec-itemref-elem references]）的序列化清单，spine元素定义出版物内容的默认阅读顺序。
 
 
@@ -1237,7 +1237,7 @@ NCX被取代
     注：
     由于EPUB2的NCX和EPUB3的导航文件采用不同的机制确定包文件(分别是toc属性和manifest清单里item元素的nav属性)，它们可以在EPUB3出版物里不冲突地共存。
 
-===itemref元素===
+### itemref元素 
 spine的itemref子元素表达出版物资源（典型的EPUB内容文件）的顺序列表。itemref元素的次序定义出版物的默认阅读顺序。
 
 
@@ -1309,13 +1309,13 @@ itemref元素的linear属性说明spine里面所引用的项目被设置为主(y
     <itemref idref="notes" linear="no"/>
 </spine>
 
-===guide元素 [废弃了]===
+### guide元素 [废弃了] 
 
 OPF2的guide元素被废弃了，代之以EPUB导航文件的landmarks特性。更多信息请参看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def-types-landmarks The landmarks nav Element]。
 
 为了向前兼容EPUB2阅读系统，作者可以在包文件里包括guide元素。如果EPUB导航文件含有landmarks特性，EPUB3阅读系统必须忽略EPUB3里面提供的guide元素。
 
-===bindings元素===
+### bindings元素 
 对于本规范不支持的媒体类型，bindings元素为它们定义一组定制的操作（a set of custom handlers)。
 
 
@@ -1444,7 +1444,7 @@ src=horse.ogg&type=audio/ogg&autoplay=false
 
 *    如果阅读系统不支持幻灯片媒体类型，也不支持脚本，它将使用object元素所指定的备选图片来显示所有图片的静态组。
 
-===mediaType元素===
+### mediaType元素 
 mediaType元素将[http://idpf.org/epub/30/spec/epub30-publications.html#gloss-publication-resource-foreign 外来资源]媒体类型和[http://idpf.org/epub/30/spec/epub30-publications.html#gloss-content-document-epub-xhtml XHTML Content Document]操作联系起来。
 
 元素名称
@@ -1479,15 +1479,15 @@ bindings元素的每个子mediaType必须在其media-type属性里定义一个�
 
 所有指定为handler的XHTML内容文件，在[http://idpf.org/epub/30/spec/epub30-publications.html#gloss-manifest manifest]的[http://idpf.org/epub/30/spec/epub30-publications.html#sec-item-elem item]的[http://idpf.org/epub/30/spec/epub30-publications.html#attrdef-item-properties properties]属性里，都必须设置[http://idpf.org/epub/30/spec/epub30-publications.html#scripted scripted]属性。
 
-=Package Metadata 包元数据=
-==出版物识别符==
-===唯一识别符===
+# Package Metadata 包元数据
+## 出版物识别符  
+### 唯一识别符 
 
 包文件出版物的作者有责任包含一个基本标识符，它对某个具体EPUB出版物是独特且唯一的。该唯一标识符，不管是选择的还是赋值的，必须存放在包元素据的[http://idpf.org/epub/30/spec/epub30-publications.html#sec-opf-dcidentifier dc:identifier]元素里，并且在package元素的package element属性里被引用为Unique Identifier。
 
 虽然不是静态的，应该尽量不要改动出版物的唯一识别符。在为出版物更新元素据、修理勘误表或其它小更改的时候，不要发新的标识符。
 
-===包识别符===
+### 包识别符 
 
 EPUB出版物的唯一标识符通常不应该因为每个包或其内容的轻微修订就改变，希望唯一标识符为了引用和发行的缘故都尽量能够持久。然而，出版物每次发行一般都要求新版本可以唯一识别，这就导致了矛盾的需求，即可靠又可变的唯一标识符。
 
@@ -1521,8 +1521,8 @@ urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809@2011-01-01T12:00:00Z
 
 因此，包标识符允许对一套出版物进行检查，以确定它们是相同出版物的同一版本、单一出版物的不同版本，抑或相异和类似出版物的组合。
 
-==词汇关联机制==
-===概述===
+## 词汇关联机制  
+### 概述 
 本节为说明性文字。
 
 property、properties、rel和scheme等属性使用[http://idpf.org/epub/30/spec/epub30-publications.html#sec-property-datatype 属性数据类型](property data type)来代表元数据词汇里的术语。和[http://idpf.org/epub/30/spec/epub30-publications.html#refRDFa [RDFa10]]的CURIE相似，属性数据类型代表一个紧凑型的IRI[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC3987 [RFC3987]]，简化从标准词汇里创作元数据。  
@@ -1535,7 +1535,7 @@ property、properties、rel和scheme等属性使用[http://idpf.org/epub/30/spec
 * 一组保留的前缀——这些映射是预先定义的（即，所有的阅读系统都识别它们），不加声明即可使用;
 * prefix属性——在根package元素上创建新前缀映射的一个声明手段。
 
-===默认词汇===
+### 默认词汇 
  
 默认词汇就是不需要加前缀就能够将其术语用于包元数据的词汇，而且其术语必须始终没有前缀。
 
@@ -1545,7 +1545,7 @@ property、properties、rel和scheme等属性使用[http://idpf.org/epub/30/spec
 
 与Package Metadata Vocabulary相关的IRI，不得使用[http://idpf.org/epub/30/spec/epub30-publications.html#sec-prefix-attr prefix attribute]加前缀。
 
-===保留词汇===
+### 保留词汇 
 
 本规范专门定义了下面一组前缀供包元数据之用：
 
@@ -1571,7 +1571,7 @@ xsd                       http://www.w3.org/2001/XMLSchema#
 
 在上表中列出的前缀不得使用prefix属性声明机制进行重新声明。同样，和每个prefix关联过的IRI，不能被分配给另一个prefix 。
 
-===prefix属性===
+### prefix属性 
 prefix属性定义本规范未[http://idpf.org/epub/30/spec/epub30-publications.html#sec-metadata-reserved-vocabs 保留]的其它前缀映射。 
 
 prefix属性的值是由空格隔开的表，有一个或多个如下格式的prefix-IRI映射：
@@ -1607,9 +1607,9 @@ whitespace = (#x20 | #x9 | #xD | #xA) ;
 
 保留了'_'前缀用于将来和RDFa（[http://idpf.org/epub/30/spec/epub30-publications.html#refRDFa [RDFa10]]）处理兼容，因此不得被定义。
 
-===property数据类型===
+### property数据类型 
 
-====句法====
+#### 句法 
 property数据类型是表达IRI（[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC3987 [RFC3987]]）的紧凑手段，含一个可选的前缀，被冒号与所引用的地址分开。
 
 
@@ -1647,7 +1647,7 @@ http://idpf.org/epub/vocab/package/#role
   
 空字符串即使是符合上面的定义，也不代表合适的属性值。
 
-====处理====
+#### 处理 
 阅读系统必须使用下面的规则从某个属性来生成IRI（[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC3987 [RFC3987]]）：
 
 * 如果属性只由一个引用构成，IRI的获得方法是把与默认词汇相关的IRI柄串接到引用。 
@@ -1655,8 +1655,8 @@ http://idpf.org/epub/vocab/package/#role
 
 由此产生的IRI必须符合[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC3987 [RFC3987]]。不过，不要求阅读系统落实本IRI。
 
-==包元数据词汇==
-===概述===
+## 包元数据词汇  
+### 概述 
 本节是说明 
 
 
@@ -1666,7 +1666,7 @@ http://idpf.org/epub/vocab/package/#role
 
      注：下面各节的属性用法例子取自metadat和meta例子。更完整的上下文请参考那些例子。
 
-===元数据meta的属性===
+### 元数据meta的属性 
 
 meta元素的各属性，通过提供额外的细节来增强出版物元数据。
 
@@ -1795,7 +1795,7 @@ title-type属性
 
      例子    :	<meta refines="#title" property="title-type">main</meta>
 
-===metadata的link的属性===
+### metadata的link的属性 
 下表定义一些属性，以用于metadata的link元素的rel属性。 
 
 
@@ -1854,7 +1854,7 @@ title-type属性
 
     例子    :	<link rel="xmp-record" href="pub/meta/nor-wood-xmp.xml"/>
 
-===Manifest的item的属性===
+### Manifest的item的属性 
 下表定义一些属性，以用于Manifest的item元素的properties属性。 
 
 
@@ -1961,7 +1961,7 @@ title-type属性
 
 <item properties="scripted mathml" id="c2" href="c2.xhtml" media-type="application/xhtml+xml" />
 
-===spine的itemref的属性===
+### spine的itemref的属性 
 下表定义一些属性，以用于itemref的property属性。 
 
 “基数”指的是在包文件范围内必须出现的次数；“用法”指的是使用的条件。
@@ -1997,8 +1997,8 @@ title-type属性
 	…
 </spine>
 
-=Publication Resources 出版物资源=
-==核心媒体类型==
+# Publication Resources 出版物资源=
+## 核心媒体类型  
  
 下表列出了EPUB的3核心媒体类型。当出版资源符合核心媒体类型规范，它就是核心媒体类型的资源，可以不提供备选就直接用于出版物（更多信息请看[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow Restrictions and Fallbacks(限制和备选)]）。
 
@@ -2020,6 +2020,7 @@ title-type属性
 
 EPUB核心媒体类型
 
+ 
 
 媒体类型(Media Type)===内容类型定义(Content Type Definition)======适用于(Applies to)
 
@@ -2045,11 +2046,12 @@ EPUB核心媒体类型
  text/css======================EPUB样式表 ===========EPUB 样式表
  text/javascript===============[RFC4329]=============脚本
 
+
      注：
      本规范没有将任何视频编解码器定义为核心媒体类型。请看上面的[http://idpf.org/epub/30/spec/epub30-publications.html#note-video-codecs note in EPUB Publications — Reading System Conformance]以获取关于EPUB出版对视频编解码器支持的推荐信息。
 
-==限制与备选==
-===外来资源限制=== 
+## 限制与备选  
+### 外来资源限制  
  
 EPUB出版物的所有出版资源必须是核心媒体类型资源，或必须提供核心媒体类型备选。外来资源可以使用的情形、以及这些情形下提供核心媒体类型备选的要求和规则，详述如下。
 
@@ -2071,7 +2073,7 @@ EPUB样式表的内在备选
 spine资源
     >外来资源可直接从spine的itemref元素引用，在这种情况下，必须提供[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow-manifest Manifest fallbacks]。
 
-===Manifest备选===
+### Manifest备选 
 
 spine的itemref元素引用的每个出版物资源，只要不是EPUB内容文件，都应该为它们提供备选。
 
@@ -2090,7 +2092,7 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
 
 备选也可能提供给属于EPUB内容文件的顶级内容文件。阅读系统可以选择利用这些备选，以便找到一个内容文件的最佳版本，渲染在给定的上下文里面。何时可以利用此功能的一个例子，是为脚本内容[http://idpf.org/epub/30/spec/epub30-publications.html#refContentDocs3 [ContentDocs30]]提供备选的时候([http://idpf.org/epub/30/spec/epub30-contentdocs.html#confreq-cd-scripted-flbk fallbacks for scripted content])。
 
-==出版资源位置== 
+## 出版资源位置   
 
   
 所有出版资源都必须位于EPUB容器，除了以下的例外：
@@ -2107,7 +2109,7 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
      注： 
      EPUB出版物加进远程资源，是通过manifest里面item元素的remote-resources属性。
 
-==XML合规条件==
+## XML合规条件  
 
 所有基于XML的媒体类型出版物都必须满足下列限制要求：
 
@@ -2119,7 +2121,7 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
 
 不论所给的出版物资源是核心媒体类型资源，还是外来资源，都必须应用上面的限制。
 
-=A.  Package Document Schema 包文件架构=
+# A.  Package Document Schema 包文件架构=
 
 包文件的架构可以在 http://www.idpf.org/epub/30/schema/package-30.nvdl 得到。
 
@@ -2130,7 +2132,7 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
     使用该架构来进行验证，需要支持[http://idpf.org/epub/30/spec/epub30-publications.html#refNVDL [NVDL]]、[http://idpf.org/epub/30/spec/epub30-publications.html#refRelaxNG [RelaxNG]]和[http://idpf.org/epub/30/spec/epub30-publications.html#refISOSchematron [ISOSchematron]]的处理程序。
     然而要注意，NVDL的架构层可以用嵌入的RELAX NG和单独的ISO Schematron schemas换成一个多关验证。
 
-=B. application/oebps-package+xml 媒体类型=
+# B. application/oebps-package+xml 媒体类型
  
 本附录为EPUB包文件注册application/oebps-package+xml媒体类型。包注册取代[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC4839 RFC4839]。 
 
@@ -2211,7 +2213,7 @@ EPUB出版物3.0标准目前没有在包文件格式里提供加密、签字或�
 
     International Digital Publishing Forum (http://www.idpf.org)
 
-=C. 致谢与贡献者=
-=参考文献=
+# C. 致谢与贡献者
+# 参考文献
 
 [[category:EPUB]]
