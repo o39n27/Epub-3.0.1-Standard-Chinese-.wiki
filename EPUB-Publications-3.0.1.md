@@ -9,5 +9,4 @@ Recommended Specification 26 June 2014
 * [与前版本差异](http://code.google.com/p/epub-revision/source/diff?spec=svn4920&old=4905&r=4920&format=side&path=%2Ftrunk%2Fsrc%2Fspec%2Fepub-publications.xml)   
 
 ![My Unicorn](https://github.com/unicorn.png)
-
-![https://github.com/unicorn.png](there?)
+![icon](https://github.com/unicorn.png)
