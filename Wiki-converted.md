@@ -42,7 +42,7 @@ Copyright © 2010-2013 International Digital Publishing Forum™，EPUB乃IDPF�
 
 #### Publication Resource(出版物资源) 
 
-包含内容或指示的资源，它对EPUB出版物的至少一个Rendition贡献逻辑和渲染方式。缺了这些资源，出版物的处理有可能不是[Author(作者)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-author)所打算的。出版物资源的例子有[包文件（Package Document）]( Package Document)、[EPUB内容文件（Content Documents）]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)、 [EPUB 样式表（Style Sheets）]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-stylesheet)、音频、视频、图像、嵌入字体和脚本 。 
+包含内容或指令的资源，它对EPUB出版物的至少一个Rendition贡献逻辑和渲染方式。缺了这些资源，出版物的处理有可能不是[Author(作者)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-author)所打算的。出版物资源的例子有[包文件（Package Document）]( Package Document)、[EPUB内容文件（Content Documents）]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)、 [EPUB 样式表（Style Sheets）]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-stylesheet)、音频、视频、图像、嵌入字体和脚本 。 
 
 除了包文件本身，用作处理某个Rendition所需的出版物资源列在该Rendition的[manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)，并且打包在[EPUB Container]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)文件里（除非在[Publication Resource Locations]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)另有规定）。   
 
@@ -50,35 +50,35 @@ Copyright © 2010-2013 International Digital Publishing Forum™，EPUB乃IDPF�
 (例如，由[HTML5]( http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)元素的href属性引用的)。
 
 #### Foreign Resource，外来资源 
-核心媒体类型之外的资源。外来资源至少需要一个fallback（备选方案），定义见[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow Restrictions and Fallbacks]。
+[核心媒体类型]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)之外的资源。外来资源至少需要一个fallback（备选方案），定义见[Restrictions and Fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)。
 
 #### Core Media Type Resource，核心媒体类型资源 
-核心媒体类型的出版物资源，可以不加fallbacks就放入EPUB出版物。
+核心媒体[Core Media Type]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)类型的出版物资源，可以不加[fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)就放入EPUB出版物。
 
 #### EPUB Content Document，EPUB内容文件 
 
-符合EPUB内容文件定义之一([http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-xhtml XHTML] 或 [http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-svg SVG])的出版物资源。
-EPUB内容文件是核心媒体类型资源，因此可以不加[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow fallbacks]就放入EPUB出版物。
+符合EPUB内容文件定义之一([XHTML]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml) 或 [SVG]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg))的出版物资源。
+EPUB内容文件是核心媒体[Core Media Type]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)类型资源，因此可以不加[fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)就放入EPUB出版物。
 
 #### XHTML Content Document，XHTML内容文件 
 
-符合[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 HTML5]描述，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml XHTML Content Documents]的EPUB内容文件。
+符合[HTML5]( http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)描述，定义在[XHTML Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)]的EPUB内容文件。
 
-XHTML内容文件使用[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax XHTML syntax]语法。
+XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax)语法。
 
 #### SVG Content Document，SVG内容文件 
-符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg SVGContent Document]里所列明之限制的EPUB内容文件。
+符合[SVGContent Document]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里所列明之限制的EPUB内容文件。
 
 #### EPUB Navigation Document，EPUB导航文件 
-专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav EPUB Navigation Documents]里面所写的限制。
+专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[EPUB Navigation Documents] (http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里面所写的限制。
 
 #### Scripted Content Document，脚本内容文件 
-包含脚本的EPUB内容文件，或包含[http://www.w3.org/TR/html5/Overview.html#forms HTML5 forms]元素的XHTML内容文件。
+包含脚本的EPUB内容文件([Scripted Content Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content))，或包含[HTML5 forms]( http://www.w3.org/TR/html5/Overview.html#forms)元素的XHTML内容文件。
 
-更多信息请参[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content Scripted Content Documents]。
+更多信息请参[Scripted Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）。
 
 #### Top-level Content Document，顶级内容文件 
-直接由spine引用的EPUB内容文件
+直接由spine引用的EPUB内容文件，不论是直接引用还是借助[fallback chain]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)[Publications301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications3)。  
 
 #### Core Media Type，核心媒体类型 
 一组不需要fallback的[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign Publication Resource]类型。更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-publication-resources Publication Resources]。
