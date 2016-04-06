@@ -62,7 +62,7 @@ EPUB内容文件是核心媒体[Core Media Type]( http://www.idpf.org/epub/301/s
 
 #### XHTML Content Document，XHTML内容文件 
 
-符合[HTML5]( http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)描述，定义在[XHTML Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)]的EPUB内容文件。
+符合[HTML5]( http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)描述，定义在[XHTML Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的EPUB内容文件。
 
 XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax)语法。
 
@@ -78,7 +78,15 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 更多信息请参[Scripted Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）。
 
 #### Top-level Content Document，顶级内容文件 
-直接由spine引用的EPUB内容文件，不论是直接引用还是借助[fallback chain]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)[Publications301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications3)。  
+直接由[spine]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-spine)引用的EPUB内容文件，不论是直接引用还是借助[fallback chain]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications3)）。  
+
+#### Fixed-Layout Document，固定格式文件
+由spine直接引用而来的EPUB内容文件，这包文件里已经赋值为pre-paginated。 规定见[The rendition:layout Property]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications3)）。  
+在[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)里，规定有用于渲染固定格式文件的尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）。  
+
+#### Synthetic Spread 合成铺展  
+相邻的两页同时展现这一个设备屏幕。   
+
 
 #### Core Media Type，核心媒体类型 
 一组不需要fallback的[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign Publication Resource]类型。更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-publication-resources Publication Resources]。
