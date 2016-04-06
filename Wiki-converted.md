@@ -6,6 +6,7 @@
 * [上个版本](http://www.idpf.org/epub/301/spec/epub-publications-20140228.html)  
 
 * [与前版本差异](http://code.google.com/p/epub-revision/source/diff?spec=svn4920&old=4905&r=4920&format=side&path=%2Ftrunk%2Fsrc%2Fspec%2Fepub-publications.xml)  
+
 版权所有©：IDPF™，
 Copyright © 2010-2013 International Digital Publishing Forum™，EPUB乃IDPF的注册商标
 
@@ -15,7 +16,7 @@ Copyright © 2010-2013 International Digital Publishing Forum™，EPUB乃IDPF�
 
 本节是说明信息
 
-本规范，即EPUB出版物3.0.1规范，为EPUB®3定义出版级语义和合规要求，包括描述对[rendition]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition ) 如何进行处理的[包文件]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-package-document)格式，以及该文件与其它[出版物资源](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-cmt-or-foreign)该如何进行关联的规则, 以创建一个合规的EPUB出版物。
+本规范，即EPUB出版物3.0.1规范，为EPUB®3定义出版级语义和合规要求，包括描述对[rendition(渲染)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition ) 如何进行处理的[包文件]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-package-document)格式，以及该文件与其它[出版物资源](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-cmt-or-foreign)该如何进行关联的规则, 以创建一个合规的EPUB出版物。
 
 本规范是构成EPUB3的一组相关规范中的一个，EPUB3是用于以XML和Web标准为基础的数字出版物进行交换和传递格式的第三次重大修订。它的阅读、理解不能离开构成EPUB3的其它规范： 
 
@@ -24,13 +25,23 @@ Copyright © 2010-2013 International Digital Publishing Forum™，EPUB乃IDPF�
 *   [EPUB 3.0.1 开放容器格式（OCF）](http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)，为了封装一组相关的资源到一个单一文件（ZIP）的[EPUB容器](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)，对格式和处理模型进行定义。  
 *   [EPUB 3.0.1 媒体叠加](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)，为同步文本和音频定义格式以及处理模型。  
 
-本规范取代开放包格式3.0。请参阅[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUB3Changes)了解本规范及其前身之间的差异。
+本规范取代[EPUB出版物规范3.0]( http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications30)。请参阅[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUB3Changes)了解本规范及其前身之间的差异。
 
 ## Terminology 术语  
 
-#### EPUB Publication，EPUB出版物 
+#### EPUB Publication(EPUB出版物)
 
-包含一组相关[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign 资源]且打包在[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-container EPUB容器]的逻辑文件实体，由本规范及其[http://idpf.org/epub/30/spec/epub30-overview.html#sibling-specs EPUB3 配套规范]定义。
+打包在[EPUB Container(EPUB容器)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)里的含有一个或者多个[Rendition(渲染)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)的集合，符合本规范及其[配套规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)。
+
+Rendition(渲染)
+逻辑文件的一个实体，由一组相互关联的资源组成，表达对某个EPUB出版物的特定处理。
+Rendition
+A logical document entity consisting of a set of interrelated resourcesrepresenting one rendering of an EPUB Publication.
+
+Default Rendition(默认渲染)  
+
+[Container – META-INF/container.xml]( Container – META-INF/container.xml)  [OCF301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)文件里第一个rootfile元素里所列的Rendition。  
+.
 
 #### Publication Resource，出版物资源 
 
