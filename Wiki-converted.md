@@ -33,19 +33,16 @@ Copyright © 2010-2013 International Digital Publishing Forum™，EPUB乃IDPF�
 
 打包在[EPUB Container(EPUB容器)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)里的含有一个或者多个[Rendition(渲染)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)的集合，符合本规范及其[配套规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)。
 
-Rendition(渲染)
+#### Rendition(渲染)  
 逻辑文件的一个实体，由一组相互关联的资源组成，表达对某个EPUB出版物的特定处理。
-Rendition
-A logical document entity consisting of a set of interrelated resourcesrepresenting one rendering of an EPUB Publication.
-
-Default Rendition(默认渲染)  
-
+ 
+#### Default Rendition(默认渲染)   
 [Container – META-INF/container.xml]( Container – META-INF/container.xml)  [OCF301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)文件里第一个rootfile元素里所列的Rendition。  
 .
 
-#### Publication Resource，出版物资源 
+#### Publication Resource(出版物资源) 
 
-包含内容或指示的资源，用于EPUB出版的逻辑和渲染。'''''缺了这些资源，出版物的处理有可能不是作者所打算的'''''。出版物资源的例子有包文件（Package Document）、EPUB内容文件（Content Documents）、 EPUB 样式表（Style Sheets）、音频、视频、图像、嵌入字体和脚本 。
+包含内容或指示的资源，它对EPUB出版物的至少一个Rendition贡献逻辑和渲染方式。缺了这些资源，出版物的处理有可能不是[Author(作者)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-author)所打算的。出版物资源的例子有[包文件（Package Document）]( Package Document)、[EPUB内容文件（Content Documents）]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)、 [EPUB 样式表（Style Sheets）]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-stylesheet)、音频、视频、图像、嵌入字体和脚本 。 
 
 除了包文件本身，出版物资源都应该列在manifest，且必须——除非在[http://idpf.org/epub/30/spec/epub30-publications.html#sec-resource-locations Publication Resource Locations]另有规定——捆束在EPUB容器文件。 
 
