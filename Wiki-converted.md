@@ -146,33 +146,41 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
 #### User Agent  
 客户端或者应用程序，如浏览器、屏幕阅读器，它们读取HTML。 
 
-## 1.3 Typographic Conventions，排字协定  
-本规范使用了下面的排字协定： 
+#Typographic Conventions，排字协定   
+
+本规范使用了下面的排字协定：  
+
 ### Markup，标记  
 所有的标记（元素、属性）、代码（JS、伪代码）、机器可处理的值（字符串、字母、媒体类型）和文件名，以橘红色单格字体显示。  
 
-### Markup，标记
+### Markup，标记  
 到markup和代码定义的链接，以橘红色单格字体显示并且加下划线。只对每节的第一个实例予以链接。   
 
-### http://www.idpf.org/
+### http://www.idpf.org/  
+
 以海军蓝单格字体显示URI  
 
-### hyperlink
+### hyperlink  
+
 超链接以蓝色下划线标记。  
 
 ### [引用]  
+
 标准化的以及说明性质的引用放在方括号里。  
 
 ### 术语  
+
 定义的术语以大写开头。  
 
 ### 链接到术语定义的链接以蓝色虚下划线表示。 
 
 标准化元素、属性的定义，见于蓝色方框内。
+ 
+NOTE，注  
 说明性的标记见于白色方框内。  
-NOTE，注
-Informative notes are in yellow boxes with a "Note" header.
-CAUTION，警告
+ 
+CAUTION，警告  
+
 说明性的警告语放在带“警告”标题的红色方框里。 
  
 
