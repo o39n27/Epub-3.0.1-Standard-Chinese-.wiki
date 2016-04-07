@@ -94,10 +94,6 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 #### Package Document，包文件 
 如[Package Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents)所定义的出版物资源，带有关于EPUB出版物的某个rendition的书目和结构的元数据。
  
-{#### Manifestation，布置 
-知识内容著作的数字（物理）体现。对内容所作的诸如重要更改、节选、翻译、或者是将内容按照另一种电子或物理形式加以实现，都会导致一个新的布置 （manifestation）。一个布置可以有许多个体化、却相同的副本，称之为实例（instances）或项（items）。ISBN（国际标准书 号）就是一个布置（manifestation）识别符例子，它为此布置的所有实例所共享。 
-一个布置（manifestation）的不同实例没必要逐字逐句都相同，原因是不为小修小改产生新的布置或作品。}本条在3.0.1里被拿掉了。 
-
 #### Unique Identifier，唯一识别符 
 唯一识别符是EPUB出版物的主要识别符，由[unique-identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)属性所定义. 唯一识别符可以为同一个作品的一个或多个Renditions所共有。它们符合EPUB标准、且体现同样的内容。  
 
@@ -117,7 +113,7 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 
 #### Media Overlay Document，媒体叠加文件 
 
-属于XML文件，它把XHTML内容文件（[XHTML Content Document]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）与事先录制的旁白声频相关联，以便同步播放，定义在[MediaOverlays30](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)。
+属于XML文件，它把XHTML内容文件（[XHTML Content Document]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）与事先录制的旁白声频相关联，以便同步播放，定义在[MediaOverlays30](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays301)。
 
 #### Text-to-Speech (TTS)，文本到语音 
 使用合成声音对EPUB出版物的文本内容进行处理。
@@ -128,14 +124,14 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 
 #### Viewport，视口 
 
-EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用户。
+EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用户[User]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-user)。
 
 #### CSSViewport，CSS视口 
-能够显示CSS样式内容的视口。
+能够显示CSS样式化内容的视口。
 
 #### EPUB Container (or Container)，EPUB容器 
 
-用于EPUB出版（Publication）、基于ZIP的打包与发行格式，定义在[OCF3]. 
+用于EPUB出版（Publication）、基于ZIP的打包与发行格式，定义在[OCF3](). 
 
 #### Author，作者 
 
@@ -145,10 +141,43 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
 使用EPUB阅读系统消费EPUB出版物的个体。 
 
 #### EPUB Reading System (or Reading System)，EPUB阅读系统 
-按照与EPUB3本规范及其相关规范相符的方式将EPUB出版物呈现给用户的系统。
+按照与EPUB3本规范及其相关规范相符的方式将EPUB出版物呈现给用户的系统。  
+
+#### User Agent  
+客户端或者应用程序，如浏览器、屏幕阅读器，它们读取HTML。 
+
+## 1.3 Typographic Conventions，排字协定  
+本规范使用了下面的排字协定： 
+### Markup，标记  
+所有的标记（元素、属性）、代码（JS、伪代码）、机器可处理的值（字符串、字母、媒体类型）和文件名，以橘红色单格字体显示。  
+
+### Markup，标记
+到markup和代码定义的链接，以橘红色单格字体显示并且加下划线。只对每节的第一个实例予以链接。   
+
+### http://www.idpf.org/
+以海军蓝单格字体显示URI  
+
+### hyperlink
+超链接以蓝色下划线标记。  
+
+### [引用]  
+标准化的以及说明性质的引用放在方括号里。  
+
+### 术语  
+定义的术语以大写开头。  
+
+### 链接到术语定义的链接以蓝色虚下划线表示。 
+
+标准化元素、属性的定义，见于蓝色方框内。
+说明性的标记见于白色方框内。  
+NOTE，注
+Informative notes are in yellow boxes with a "Note" header.
+CAUTION，警告
+说明性的警告语放在带“警告”标题的红色方框里。 
+ 
 
 ## 合规声明  
-本文件的关键字"MUST"、"MUST NOT"、"REQUIRED"、"SHALL"、"SHALL NOT"、"SHOULD"、"SHOULD NOT"、"RECOMMENDED"、"MAY"和"OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[RFC2119]的描述进行解读。。
+本文件的关键字"MUST"、"MUST NOT"、"REQUIRED"、"SHALL"、"SHALL NOT"、"SHOULD"、"SHOULD NOT"、"RECOMMENDED"、"MAY"和"OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[RFC2119]( http://www.idpf.org/epub/301/spec/epub-publications.html#refRFC2119)的描述进行解读。。
 
 本规范的所有章节，除标有“本节为说明内容”的，都是规范性的。给章节、附录加的说明状态适用于它们包含的所有内容和小节。
 
