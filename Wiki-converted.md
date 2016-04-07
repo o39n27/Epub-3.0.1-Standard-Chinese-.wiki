@@ -109,21 +109,22 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 
 #### Manifest，仓单 
 所有出版物资源的列表，它们构成某个EPUB出版物的规定rendition。
-更多信息请参[Manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)
+更多信息请参[Manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)。  
 
-#### Spine，脊柱 
-某个出版物资源的给定rendition的有序列表，代表出版物的默认阅读顺序，EPUB内容文件就是典型例子。
-更多信息请参[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-spine-elem)
+#### Spine，书脊 
+出版物资源--EPUB内容文件就是典型例子--的有序列表，代表出版物的给定rendition的默认阅读顺序。
+更多信息请参[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-spine-elem)。  
+
 #### Media Overlay Document，媒体叠加文件 
 
-属于XML文件，它把XHTML内容文件与事先录制的旁白声频相关联，以便同步播放，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOverlays3 MediaOverlays30]。
+属于XML文件，它把XHTML内容文件（[XHTML Content Document]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）与事先录制的旁白声频相关联，以便同步播放，定义在[MediaOverlays30](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)。
 
 #### Text-to-Speech (TTS)，文本到语音 
 使用合成声音对EPUB出版物的文本内容进行处理。
 
 #### EPUB Style Sheet (or Style Sheet)，EPUB样式表 
 
-是符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css EPUB Style Sheets]所定义的CSS样式表。
+是符合[EPUB Style Sheets]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css)所定义的CSS样式表。
 
 #### Viewport，视口 
 
@@ -134,7 +135,7 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
 
 #### EPUB Container (or Container)，EPUB容器 
 
-用于EPUB出版（Publication）、基于ZIP的打包与发行格式，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOCF30 OCF3]. 
+用于EPUB出版（Publication）、基于ZIP的打包与发行格式，定义在[OCF3]. 
 
 #### Author，作者 
 
@@ -147,7 +148,7 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
 按照与EPUB3本规范及其相关规范相符的方式将EPUB出版物呈现给用户的系统。
 
 ## 合规声明  
-本文件的关键字"MUST"、"MUST NOT"、"REQUIRED"、"SHALL"、"SHALL NOT"、"SHOULD"、"SHOULD NOT"、"RECOMMENDED"、"MAY"和"OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC2119 RFC2119]的描述进行解读。。
+本文件的关键字"MUST"、"MUST NOT"、"REQUIRED"、"SHALL"、"SHALL NOT"、"SHOULD"、"SHOULD NOT"、"RECOMMENDED"、"MAY"和"OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[RFC2119]的描述进行解读。。
 
 本规范的所有章节，除标有“本节为说明内容”的，都是规范性的。给章节、附录加的说明状态适用于它们包含的所有内容和小节。
 
@@ -164,7 +165,7 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
 
 ### 所有的出版资源 
 
-它包含的所有出版资源都必须在包文件里加以列明（按照[http://idpf.org/epub/30/spec/epub30-publications.html#sec-manifest-elem manifest]里面的定义）,符合对核心媒体类型和备选的约束（[http://idpf.org/epub/30/spec/epub30-publications.html#sec-publication-resources constraints for Core Media Types and Fallback]），并按照[http://idpf.org/epub/30/spec/epub30-publications.html#sec-resource-locations 出版物资源位置（Publication Resource Locations]）的规定加以定位。
+它包含的所有出版资源都必须在包文件里加以列明（按照[manifest]里面的定义）,符合对核心媒体类型和备选的约束（[Core Media Types and Fallback]），并按照[resource-locations 出版物资源位置（Publication Resource Locations]）的规定加以定位。
 
 
 ### 包文件 
@@ -262,7 +263,7 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
 
 *出版物元数据（Publication metadata）——元数据的收录和/或引用机制，适用于整个出版物和其内的特定资源； 
 *出版物仓单（Publication manifest）——确定（通过IRI）和描述（通过MIME媒体类型）共同组成出版物的一组资源；
-*脊柱（spine）——对顶级资源引用的ID序列，通过它可以访问或利用组中所有其它资源。spine 定义出版物的默认阅读顺序。
+*书脊（spine）——对顶级资源引用的ID序列，通过它可以访问或利用组中所有其它资源。spine 定义出版物的默认阅读顺序。
 *备选链（fallback chains）—— 为出版物定义顶级资源有序列表的备选措施，可以看作是阅读系统能够选来用于渲染的内容等价物。
 *绑定（bindings）—— 将基于脚本的实施与常用媒体类型进行关联的可选手段。
 
