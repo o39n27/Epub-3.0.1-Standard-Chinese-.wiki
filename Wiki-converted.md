@@ -1,5 +1,5 @@
 # EPUB出版物推荐规范3.0.1，26/06/2014
-* [本版本](http://www.idpf.org/epub/301/spec/epub-publications-20140626.html)  
+* [本版本](http://www.idpf.org/epub/301/spec/epub-publications-20140626.html)   
 
 * [最新版本](http://www.idpf.org/epub3/latest/publications)   
 
@@ -89,30 +89,31 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 
 
 #### Core Media Type，核心媒体类型 
-一组不需要fallback的[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign Publication Resource]类型。更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-publication-resources Publication Resources]。
+一组不需要fallback的出版物资源类型。更多信息请参[Publication Resources]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources)。   
 
 #### Package Document，包文件 
-如[http://idpf.org/epub/30/spec/epub30-publications.html#sec-package-documents Package Documents]所定义，带有关于EPUB出版物的书目、结构元数据的出版物资源。
+如[Package Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents)所定义的出版物资源，带有关于EPUB出版物的某个rendition的书目和结构的元数据。
  
-#### Manifestation，布置 
+{#### Manifestation，布置 
 知识内容著作的数字（物理）体现。对内容所作的诸如重要更改、节选、翻译、或者是将内容按照另一种电子或物理形式加以实现，都会导致一个新的布置 （manifestation）。一个布置可以有许多个体化、却相同的副本，称之为实例（instances）或项（items）。ISBN（国际标准书 号）就是一个布置（manifestation）识别符例子，它为此布置的所有实例所共享。 
-一个布置（manifestation）的不同实例没必要逐字逐句都相同，原因是不为小修小改产生新的布置或作品。 
+一个布置（manifestation）的不同实例没必要逐字逐句都相同，原因是不为小修小改产生新的布置或作品。}本条在3.0.1里被拿掉了。 
 
 #### Unique Identifier，唯一识别符 
-唯一识别符是EPUB出版物的主要识别符，由unique-identifier属性所定义. 唯一识别符可以为同一个作品的一个或多个Manifestations所共有。它们符合EPUB标准、且体现同样的内容。不同布置之间的差异仅限于那些为了照顾不同的阅读系统EPUB Reading Systems之间的差异而做的改变。 (不同的阅读系统的差异本身可能需要修改ISBN)。
-唯一识别符比ISBN粗线条。然而，对内容的显著修改、删节等等需要新的独特识别符。 
+唯一识别符是EPUB出版物的主要识别符，由[unique-identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)属性所定义. 唯一识别符可以为同一个作品的一个或多个Renditions所共有。它们符合EPUB标准、且体现同样的内容。  
 
-#### Package Identifier，包识别符 
-包识别符允许EPUB出版物的任何实例能够和其它的相对比，以确定它们是否完全相同，还是同一个布置的不同版本，抑或不相干。 
-更多信息请参Package Identifier。
+唯一识别符比ISBN粗线条。然而，对内容的显著修改、删节等等需要新的唯一识别符。 
+
+#### Release Identifier，版本识别符 
+版本识别符允许EPUB出版物的任何实例能够和其它的相对比，以确定它们是否完全相同，还是同一个布置的不同版本，抑或不相干。 
+更多信息请参[Release Identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)。
 
 #### Manifest，仓单 
-构成EPUB出版物的所有出版物资源列表。
-更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-manifest-elem Manifest]
+所有出版物资源的列表，它们构成某个EPUB出版物的规定rendition。
+更多信息请参[Manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)
 
 #### Spine，脊柱 
-出版物资源的有序列表，代表出版物的默认阅读顺序，EPUB内容文件就是典型。
-
+某个出版物资源的给定rendition的有序列表，代表出版物的默认阅读顺序，EPUB内容文件就是典型例子。
+更多信息请参[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-spine-elem)
 #### Media Overlay Document，媒体叠加文件 
 
 属于XML文件，它把XHTML内容文件与事先录制的旁白声频相关联，以便同步播放，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOverlays3 MediaOverlays30]。
