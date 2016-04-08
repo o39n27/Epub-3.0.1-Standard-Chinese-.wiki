@@ -246,26 +246,26 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 ## Reading System Conformance 阅读系统合规条件  
 
-一个阅读系统必须满足以下所有指标： 
+一个阅读系统[EPUB Reading System]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-epub-reading-system)必须满足以下所有指标： 
 ### EPUB3处理 
-*   必须按照[http://idpf.org/epub/30/spec/epub30-publications.html#refOCF30 OCF3]的定义处理EPUB容器；
-*   必须按照[http://idpf.org/epub/30/spec/epub30-publications.html#sec-package-rs-conf Package Document — Reading System Conformance]的定义处理包文件，并且遵守在包文件里表达的所有展示逻辑（比如：阅读顺序、备选链和绑定）；
+*   必须按照[OCF301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)的定义处理EPUB容器；
+*   必须按照[Package Document — Reading System Conformance]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-rs-conf)的定义处理包文件，并且遵守在包文件里表达的所有展示逻辑（比如：阅读顺序、备选链和绑定、页面方向和固定格式）；
 *   遇到同一个唯一标识符的两个不同EPUB出版物的时候，不能够出现灾难性的失败；
 *   除非是本节所说的有条件行为，它必须支持所有的核心媒体类型资源；
-*   它可能支持任意一组外来资源，并且必须按照[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow Restrictions and Fallbacks]的定义为无支持的外来资源处理fallbacks；
-*   必须按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-conf-rs XHTML Content Documents — Reading System Conformance]的定义处理XHTML内容文件；
-*   必须按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg-rs-conf SVG Content Documents — Reading System Conformance]的定义处理SVG内容文件；
-*   如果有CSS视口，必须支持按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-rs-conf EPUB Style Sheets — Reading System Conformance]的定义对XHTML内容文件的可视化处理；
-*   如果有处理光栅图像的能力，它必须支持[http://idpf.org/epub/30/spec/epub30-publications.html#cmt-grp-image raster image Core Media Types]；
-*   如果有处理矢量图像的能力，它必须支持[http://idpf.org/epub/30/spec/epub30-publications.html#cmt-grp-image vector image Core Media Types]；
-*   如果有处理预录音频的能力，它必须支持[http://idpf.org/epub/30/spec/epub30-publications.html#cmt-mp3 MP3 audio Core Media Type]；应该支持[http://idpf.org/epub/30/spec/epub30-publications.html#cmt-mp4-aac MP4 audio Core Media Type]和媒体叠加；
-*   如果支持TTS处理，它必须支持[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-pls PLS Documents]，[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css EPUB CSS Profile]的CSS3语音特色，以及XHTML内容文件的的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-ssml-attrib SSML attributes ]；
-*   必须支持EPUB正典碎片标识符[http://idpf.org/epub/30/spec/epub30-publications.html#refEPUBCFI EPUBCFI]链接方案，并可以支持[http://idpf.org/epub/30/spec/epub30-publications.html#refEPUBCFI EPUB Linking Scheme Registry]定义的其它链接方案。
-    注意：建议阅读系统至少支持[H.264的]和[VP8]视频编解码器其中的一个，但是这不作为合规的要求。
+*   它可能支持任意一组外来资源，并且必须按照[Restrictions and Fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)的定义为无支持的外来资源处理fallbacks；
+*   必须按照[XHTML Content Documents — Reading System Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-conf-rs) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的定义处理XHTML内容文件；
+*   必须按照[SVG Content Documents — Reading System Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg-rs-conf) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的定义处理SVG内容文件；
+*   如果有CSS视口，必须支持按照[EPUB Style Sheets — Reading System Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-rs-conf) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的定义对XHTML内容文件的可视化处理；
+*   如果有处理光栅图像的能力，它必须支持[raster image Core Media Types]( http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-grp-image)；
+*   如果有处理矢量图像的能力，它必须支持[vector image Core Media Types]( http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-grp-image)；
+*   如果有处理预录音频的能力，它必须支持[MP3 audio Core Media Type]( http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-mp3)；应该支持[MP4 audio Core Media Type]( http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-mp4-aac)和，并且应该支持媒体叠加（[MediaOverlays301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)）；
+*   如果支持TTS处理，它必须支持[PLS Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)），[EPUB CSS Profile]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的CSS3语音特色，以及XHTML内容文件的的[SSML attributes ]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-ssml-attrib) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）；
+*   必须支持EPUB正典碎片标识符[EPUBCFI]( http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUBCFI)链接方案，并可以支持[EPUB Linking Scheme Registry]( http://www.idpf.org/epub/linking/)定义的其它链接方案。
+    注意：建议阅读系统至少支持[H.264]( http://www.idpf.org/epub/301/spec/epub-publications.html#refH264)的和[VP8]( http://www.idpf.org/epub/301/spec/epub-publications.html#refVP8)视频编解码器其中的一个，但是这不作为合规的要求。
     内容创作者和阅读系统开发人员在决定按照某个（或二个）格式来采用或实施视频的时候，应考虑带宽、播放质量、技术使用版税要求等因素。
 
 ### 向后（Backward）兼容 
-应该按照[http://idpf.org/epub/30/spec/epub30-publications.html#refOPF2 OPF2]、[http://idpf.org/epub/30/spec/epub30-publications.html#refOPS2 OPS2]和[http://idpf.org/epub/30/spec/epub30-publications.html#refOCF2 OCF2]定义的处理EPUB2出版物。
+应该按照[OPF2]()、[OPS2]()和[OCF2]()定义的处理EPUB2出版物。
 必须对版本低于3，或没有版本号的所有出版物包尝试进行处理。
 
 ### 向前兼容 
@@ -274,13 +274,13 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 ### XML处理 
 
-必须是[http://www.w3.org/TR/xml/#proc-types conformant non-validating processor](合规的非验证处理器)[[http://idpf.org/epub/30/spec/epub30-publications.html#refXML XML]]；
+必须是[non-validating processor]()(合规的非验证处理器)[ XML]()；
 
-必须是按照[http://idpf.org/epub/30/spec/epub30-publications.html#refXMLNamespaces XMLNS]定义的合规处理器（[http://www.w3.org/TR/REC-xml-names/#ProcessorConformance conformant processor]）；
+必须是按照[XMLNS]定义的合规处理器（[conformant processor]）；
 
-必须支持xml-stylesheet处理指令[[http://idpf.org/epub/30/spec/epub30-publications.html#refXMLStylesheets ASSOCSS]]，有可能支持其它的处理指令；
+必须支持xml-stylesheet处理指令[ASSOCSS]()，有可能支持其它的处理指令；
 
-必须是由[http://idpf.org/epub/30/spec/epub30-publications.html#refXMLBase XML Base]定义的合规应用。
+必须是由[XML Base]()定义的合规应用。
 
      注意：一个合规的阅读系统不必是一个专门的程序或设备，但可以作为一个发布的系统存在。
 
