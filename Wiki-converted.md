@@ -191,58 +191,58 @@ CAUTION，警告
 
 本规范的所有例子都是说明性质的。
 
-# EPUB Publication EPUB出版物  
+# EPUB Publication，EPUB出版物  
 
 本节为EPUB出版物和EPUB阅读系统定义出版物级别的合规要求。具体出版物资源的合规要求以及内容的处理，位于本节引用的规范。
 
 
 ## 内容合规条件  
  
-一个EPUB出版物必须满足以下所有指标：
+EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
-### 所有的出版资源 
+### All Publication Resources，所有的出版资源 
 
-它包含的所有出版资源都必须在包文件里加以列明（按照[manifest]里面的定义）,符合对核心媒体类型和备选的约束（[Core Media Types and Fallback]），并按照[resource-locations 出版物资源位置（Publication Resource Locations]）的规定加以定位。
-
-
-### 包文件 
-
-它必须包含正好一个包文件，符合[http://idpf.org/epub/30/spec/epub30-publications.html#sec-resource-locations Package Document — Content Conformance]定义的内容要求。
+所有出版资源都必须在包文件里加以列明（按照[manifest]()里面的定义）,符合对核心媒体类型和备选的约束（[Core Media Types and Fallback]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources)），并按照[出版物资源位置（Publication Resource Locations]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources)）的规定加以定位。
 
 
-### 内容文件 
+### Package Document，包文件 
 
-它必须至少包含一个EPUB内容文件，与定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs EPUB Content Documents]的内容要求相符。
-
-
-### EPUB导航文档 
-
-它必须至少包含一个EPUB导航文件，与定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-content-conf EPUB Navigation Documents — Content Conformance]的内容要求相符。
+它必须包含正好一个包文件，符合[Package Document — Content Conformance]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-content-conf)定义的内容要求。
 
 
-### EPUB的样式表  
+### Content Document，内容文件 
 
-它可能包含零个或多个EPUB的样式表，与定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-content-conf EPUB Style Sheets — Content Conformance]的内容要求相符。
+它必须至少包含一个EPUB内容文件，与定义在[EPUB Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。
+
+
+### EPUB Navigation Documents, 导航文档 
+
+它必须至少包含一个EPUB导航文件，与定义在[EPUB Navigation Documents — Content Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-content-conf)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。
+
+
+### EPUB Style Shetts，的样式表  
+
+它可能包含零个或多个EPUB的样式表，与定义在[EPUB Style Sheets — Content Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-content-conf)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。
  
 
-### EPUB语音词典 
+### EPUB Pronunciation Lexicons，EPUB语音词典 
 
-它可能包含零个或多个PLS文件，与定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-pls-conf-content PLS Documents — Content Conformance]的内容要求相符。
-
-
-### 媒体叠加文件  
-
-它可能包含零个或多个媒体叠加文件，与定义在[http://idpf.org/epub/30/spec/epub30-publications.html#gloss-media-overlay-document Media Overlay Documents]的内容要求相符。 
+它可能包含零个或多个PLS文件，与定义在[PLS Documents — Content Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls-conf-content)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。
 
 
-### 额外的出版资源 
+### MediaOverlay Documents，媒体叠加文件  
 
-除了上面列出的，它可能还包含零个或更多的出版资源，其中每一个必须符合[http://idpf.org/epub/30/spec/epub30-publications.html#sec-epub-content-conformance-all All Publication Resources]的要求。
+它可能包含零个或多个媒体叠加文件（[Media Overlay Documents](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-media-overlay-document)），与定义在[Media Overlay Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)的内容要求相符。 
 
 
-### 容器 
+### Additional Publication Resources，额外的出版资源 
 
-它必须按照[http://idpf.org/epub/30/spec/epub30-publications.html#refOCF30 OCF3]的定义打包在一个EPUB容器里面。
+除了上面列出的，它可能还包含零个或更多的出版资源，其中每一个必须符合[All Publication Resources]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conformance-all)的要求。
+
+
+### Container，容器 
+
+它必须按照[OCF301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)的定义打包在一个EPUB容器[EPUBContainer]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)里面。
 
 ## Reading System Conformance 阅读系统合规条件  
 
