@@ -291,7 +291,7 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 '''本节是说明性的'''	
 
-包文件携带关于某EPUB出版物之[Rendition]（渲染）( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)的书目和结构方面的元数据，因此是如何处理和显示Rendition（渲染）的主要信息来源。
+包文件携带关于某EPUB出版物之[Rendition] ( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition) （渲染）的书目和结构方面的元数据，因此是如何处理和显示Rendition（渲染）的主要信息来源。
 
 包文件是一个由一组容器元素组成的XML文档，每个元素用来放置关于出版物某一方面的信息。这些容器把出版物的元数据有效地集中起来、落实组成它的个体资源、向用户提供阅读顺序和渲染出版物的其它信息。
 
@@ -305,36 +305,38 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 *绑定（bindings）—— 将基于脚本的实施与常用媒体类型进行关联的可选手段。
 
 ## 内容合规要求  
-一个包文件必须满足以下所有指标：
+一个包文件必须满足以下所有指标：  
 
+文件（Document）属性  
 
-文件（Document）属性 
+它必须满足在[XML Conformance ](http://idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)里为XML文档定义的合规约束；
 
-它必须满足在[http://idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints XML Conformance]里为XML文档定义的合规约束；
-
-它必须适用于包文件方案[http://idpf.org/epub/301/spec/epub-publications.html#app-package-schema Appendix A, Package Document Schema]， 并符合[http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def Package Document Definition]里列出的关于内容合规的全部约束。
+它必须适用于包文件方案[Appendix A, Package Document Schema]( http://idpf.org/epub/301/spec/epub-publications.html#app-package-schema)， 并符合[Package Document Definition]( http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里列出的关于内容合规的全部约束。
 
 
 文件（File）属性
 
 包文件的文件名应该使用.opf扩展名。
 
-包文件具有MIME媒体类型application/oebps-package+xml[[http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839 RFC4839]]。
+包文件具有MIME媒体类型application/oebps-package+xml [RFC4839]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839)。
 
 ## 阅读系统合规条件  
 
-阅读系统必须满足下来指标：
+阅读系统必须满足下列所有的指标：
 
 处理
 
-它对包文件的处理必须与[http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def Package Document Definition]里说明的所有约束相一致。
+	它对包文件的处理必须与[Package Document Definition](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里说明的所有约束相一致。
+	它应该按照[General Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-layout-general) 所说的处理元数据表达。
+	它必须按照[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所说的处理固定格式元数据。   
+	对于使用rendition:layout属性 加以表达的[fixed layouts]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)，它必须按照[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)的规定处理尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)
+	它必须忽略和布局表达相关的那些归属（proprietary）元数据，假如它们在行为上和[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所规定的属性语义相冲突的话。  
 
 ## 包文件定义  
 
-除非另外有说明，本节定义的所有元素[http://idpf.org/epub/301/spec/epub-publications.html#refXML [XML]]都在http://www.idpf.org/2007/opf 命名空间[http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces [XMLNS]]。
+除非另外有说明，本节定义的所有元素[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)都在http://www.idpf.org/2007/opf 命名空间[XMLNS](http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces)。
 
 ### package元素 
-
 
 package元素是包文件的根容器，它封装出版物元数据和资源信息。 
 
@@ -2148,7 +2150,7 @@ spine的itemref元素引用的每个出版物资源，只要不是EPUB内容文�
 fallback链必须包含至少一个EPUB内容文件，而且不得包含自循环，即不得自引用。 
  
 
-备选也可能提供给属于EPUB内容文件的顶级内容文件。阅读系统可以选择利用这些备选，以便找到一个内容文件的最佳版本，渲染在给定的上下文里面。何时可以利用此功能的一个例子，是为脚本内容[http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3 [ContentDocs30]]提供备选的时候([http://idpf.org/epub/301/spec/epub-contentdocs.html#confreq-cd-scripted-flbk fallbacks for scripted content])。
+备选也可能提供给属于EPUB内容文件的顶级内容文件。阅读系统可以选择利用这些备选，以便找到一个内容文件的最佳版本，渲染在给定的上下文里面。何时可以利用此功能的一个例子，是为脚本内容[http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3 [ContentDocs301]]提供备选的时候([http://idpf.org/epub/301/spec/epub-contentdocs.html#confreq-cd-scripted-flbk fallbacks for scripted content])。
 
 ## 出版资源位置   
 
