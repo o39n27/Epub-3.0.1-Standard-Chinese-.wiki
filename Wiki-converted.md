@@ -296,12 +296,16 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 包文件是一个由一组容器元素组成的XML文档，每个元素用来放置关于出版物某一方面的信息。这些容器把出版物的元数据有效地集中起来、落实组成它的个体资源、向用户提供阅读顺序和渲染出版物的其它信息。
 
 
-下面的清单小结包文件所含的信息：
+下面的清单小结包文件所含的信息：  
 
-* Rendition（渲染）元数据（Publication metadata）——元数据的收录和/或引用机制，适用于整个出版物和/或其特定Rendition，包括Rendition（渲染）里面的具体资源； 
-*仓单（manifest）——确定（通过IRI）和描述（通过MIME媒体类型）共同组成出版物之给定Rendition的一组资源；
-*书脊（spine）——对顶级资源引用的ID序列，通过它可以访问或利用组中所有其它资源。spine 定义给定Rendition的默认阅读顺序。
-*备选链（fallback chains）—— 为出版物定义顶级资源有序列表的备选措施，可以看作是阅读系统能够选来用于渲染的内容等价物。
+* Rendition（渲染）元数据（Publication metadata）——元数据的收录和/或引用机制，适用于整个出版物和/或其特定Rendition，包括Rendition（渲染）里面的具体资源；  
+
+*仓单（manifest）——确定（通过IRI）和描述（通过MIME媒体类型）共同组成出版物之给定Rendition的一组资源；  
+
+*书脊（spine）——对顶级资源引用的ID序列，通过它可以访问或利用组中所有其它资源。spine 定义给定Rendition的默认阅读顺序。   
+
+*备选链（fallback chains）—— 为出版物定义顶级资源有序列表的备选措施，可以看作是阅读系统能够选来用于渲染的内容等价物。  
+
 *绑定（bindings）—— 将基于脚本的实施与常用媒体类型进行关联的可选手段。
 
 ## 内容合规要求  
@@ -324,13 +328,14 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 阅读系统必须满足下列所有的指标：
 
-处理
+处理(processing)  
 
-	它对包文件的处理必须与[Package Document Definition](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里说明的所有约束相一致。
-	它应该按照[General Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-layout-general) 所说的处理元数据表达。
-	它必须按照[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所说的处理固定格式元数据。   
-	对于使用rendition:layout属性 加以表达的[fixed layouts]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)，它必须按照[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)的规定处理尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)
-	它必须忽略和布局表达相关的那些归属（proprietary）元数据，假如它们在行为上和[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所规定的属性语义相冲突的话。  
+
+它对包文件的处理必须与[Package Document Definition](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里说明的所有约束相一致。 
+它应该按照[General Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-layout-general) 所说的处理元数据表达。  
+它必须按照[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所说的处理固定格式元数据。   
+对于使用rendition:layout属性加以表达的[fixed layouts]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)，它必须按照[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)的规定处理尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)  
+它必须忽略和布局表达相关的那些归属（proprietary）元数据，假如它们在行为上和[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所规定的属性语义相冲突的话。  
 
 ## 包文件定义  
 
