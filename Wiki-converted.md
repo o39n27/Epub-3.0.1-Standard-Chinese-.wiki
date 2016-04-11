@@ -113,7 +113,7 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 
 #### Media Overlay Document，媒体叠加文件 
 
-属于XML文件，它把XHTML内容文件（[XHTML Content Document]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）与事先录制的旁白声频相关联，以便同步播放，定义在[MediaOverlays30](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays301)。
+属于XML文件，它把XHTML内容文件（[XHTML Content Document]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）与事先录制的旁白声频相关联，以便同步播放，定义在[MediaOverlays301](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays301)。
 
 #### Text-to-Speech (TTS)，文本到语音 
 使用合成声音对EPUB出版物的文本内容进行处理。
@@ -389,10 +389,9 @@ metadata元素封装出版物元数据信息。
 
 按如下次序： dc:identifier [1或多个], dc:title [1或多个], dc:language [1或多个], DCMES Optional Elements [0或多个], meta [1或多个], OPF2 meta [0或多个], link [0或多个]
 
-要求出版物必须包含的最少元数据，其构成是[http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]（Dublin Core Metadata Element Set）的三个元素——[http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcidentifier title],[http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dcidentifier identifier]和[http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dclanguage language]——以及[http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS DCTERMS]（DCMI Metadata Terms）的[http://idpf.org/epub/301/spec/epub-publications.html#last-modified-date modified]属性。一个最小元数据组、但完整的出版物实例请看节尾的[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-elem-examples 例子]。
+要求出版物的每个Rendition必须包含的最少元数据，其构成是[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)（Dublin Core Metadata Element Set）的三个元素——[title]( http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcidentifier), [identifier]( http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dcidentifier)和[language]( http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dclanguage)——以及[DCTERMS]( http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)（DCMI Metadata Terms）的[modified]( http://idpf.org/epub/301/spec/epub-publications.html#last-modified-date)属性。一个最小元数据组、但完整的出版物实例请看节尾的[例子](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-elem-examples)。
 
-另外的可选元数据使用[http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcmes-optional DCMES optional elements]和[http://idpf.org/epub/301/spec/epub-publications.html#sec-meta-elem meta]元素加以表达。
-
+另外的可选元数据使用[DCMES optional elements]( http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcmes-optional)和[meta](http://idpf.org/epub/301/spec/epub-publications.html#sec-meta-elem)元素加以表达。
 
 例子：
 
