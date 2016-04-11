@@ -314,13 +314,10 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 它必须满足在[XML Conformance ](http://idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)里为XML文档定义的合规约束；
 
-它必须适用于包文件方案[Appendix A, Package Document Schema]( http://idpf.org/epub/301/spec/epub-publications.html#app-package-schema)， 并符合[Package Document Definition]( http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里列出的关于内容合规的全部约束。
+它必须适用于包文件方案[Appendix A, Package Document Schema]( http://idpf.org/epub/301/spec/epub-publications.html#app-package-schema)， 并符合[Package Document Definition]( http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里列出的关于内容合规的全部约束。  
 
-
-文件（File）属性
-
-包文件的文件名应该使用.opf扩展名。
-
+文件（File）属性  
+包文件的文件名应该使用.opf扩展名。  
 包文件具有MIME媒体类型application/oebps-package+xml [RFC4839]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839)。
 
 ## 阅读系统合规条件  
@@ -328,12 +325,11 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 阅读系统必须满足下列所有的指标：
 
 处理(processing)  
-
-+ 它对包文件的处理必须与[Package Document Definition](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里说明的所有约束相一致。  
-+ 它应该按照[General Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-layout-general) 所说的处理元数据表达。  
-+ 它必须按照[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所说的处理固定格式元数据。   
-+ 对于使用rendition:layout属性加以表达的[fixed layouts]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)，它必须按照[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)的规定处理尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）  
-+ 它必须忽略和布局表达相关的那些归属（proprietary）元数据，假如它们在行为上和[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所规定的属性语义相冲突的话。  
+	 它对包文件的处理必须与[Package Document Definition](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里说明的所有约束相一致。  
+	它应该按照[General Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-layout-general) 所说的处理元数据表达。   
+	它必须按照[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所说的处理固定格式元数据。   
+	对于使用rendition:layout属性加以表达的[fixed layouts]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)，它必须按照[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)的规定处理尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）  
+	它必须忽略和布局表达相关的那些归属（proprietary）元数据，假如它们在行为上和[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所规定的属性语义相冲突的话。  
 
 ## 包文件定义  
 
@@ -342,47 +338,35 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 ### package元素  
 package元素是包文件的根容器，它给Rendition封装元数据和资源信息。  
 
-元素名称  
+#### 元素名称  
 Package  
 
-用法   
+#### 用法   
     package元素是包文件的根容器。
 
-属性  
-    version [需要]
+#### 属性  
+	version [需要]
         指定Rendition所符合的EPUB规范版本。  
-        属性必须有3.0的值以表明满足本规范。  
-    unique-identifier [需要]  
-
-        指定dc:identifier元素的[IDREF](http://idpf.org/epub/301/spec/epub-publications.html#refXML XML)，提供包的优先或首要识别符。
-
-        详情请看[Publication Identifiers](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-identifiers)。
-
-    prefix [可选]
-
-        本规范没有保留对前缀的声明机制。
-
-        详情请看[he prefix Attribute]( http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)。
-
-    xml:lang [可选]
-
-        指定使用内容的语言和运载元素以及子元素的属性值，见[XML]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXML)2.12节的定义[Language Identification](http://www.w3.org/TR/REC-xml/#sec-lang-tag)。
-
-    dir [可选]
-
+        属性必须有3.0的值以表明满足本规范。   
+	unique-identifier [需要]  
+     指定dc:identifier元素的[IDREF](http://idpf.org/epub/301/spec/epub-publications.html#refXML XML)，提供包的优先或首要识别符。
+        详情请看[Publication Identifiers](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-identifiers)。  
+	    prefix [可选]   
+        本规范没有保留对前缀的声明机制。  
+        详情请看[he prefix Attribute]( http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)。  
+	    xml:lang [可选]  
+        指定使用内容的语言和运载元素以及子元素的属性值，见[XML]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXML)2.12节的定义[Language Identification](http://www.w3.org/TR/REC-xml/#sec-lang-tag)。   
+	    dir [可选]  
         指定内容的基本文本方向和运载元素以及子元素的属性值。 
-
         按[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)确定的固有方向优先级高于本属性。
-
-        许可值为ltr(从左到右)或rtl（从右到左）。
-
-    id [可选]
+        许可值为ltr(从左到右)或rtl（从右到左）。  
+	    id [可选]
 
         本元素的ID[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)，在全文内部必须唯一。  
 
-内容模式
+#### 内容模式
 
-    按照这个次序: metadata[需要], manifest[需要], spine[需要], guide[可选/弃用], bindings[可选]
+    按照这个次序: metadata[需要]，manifest[需要]，spine[需要]，guide[可选/弃用]，bindings[可选]，collection[0~多个]。
 
 ### metadata元素 
 
@@ -399,13 +383,11 @@ metadata元素封装出版物元数据信息。
 
 属性
 
-   本规范没有定义metadata元素的属性。
-
+   本规范没有定义metadata元素的属性。  
 
 内容模式：
 
 按如下次序： dc:identifier [1或多个], dc:title [1或多个], dc:language [1或多个], DCMES Optional Elements [0或多个], meta [1或多个], OPF2 meta [0或多个], link [0或多个]
-
 
 要求出版物必须包含的最少元数据，其构成是[http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]（Dublin Core Metadata Element Set）的三个元素——[http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcidentifier title],[http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dcidentifier identifier]和[http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dclanguage language]——以及[http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS DCTERMS]（DCMI Metadata Terms）的[http://idpf.org/epub/301/spec/epub-publications.html#last-modified-date modified]属性。一个最小元数据组、但完整的出版物实例请看节尾的[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-elem-examples 例子]。
 
@@ -2164,7 +2146,7 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
 
 所有基于XML的媒体类型出版物都必须满足下列限制要求：
 
-*    它必须是符合[http://www.w3.org/TR/REC-xml-names/#Conformance Conformance of Documents]（[http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces XMLNS]）规定的XML1.0文件；
+*    它必须是符合[http://www.w3.org/TR/REC-xml-names/#Conformance Conformance of Documents]([http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces XMLNS])规定的XML1.0文件；
 *    外部识别符[http://www.w3.org/TR/2008/PER-xml-20080205/#NT-ExternalID External identifiers]不得出现在文件类型声明里面[http://idpf.org/epub/301/spec/epub-publications.html#refXML [XML]]；
 *    不得使用XInclude[http://idpf.org/epub/301/spec/epub-publications.html#refXInclude [XInclude]]；
 *    必须按照UTF-8或UTF-16[http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5 [Unicode]]编码。
