@@ -297,15 +297,15 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 
 下面的清单小结包文件所含的信息：  
-*Rendition（渲染）元数据（Publication metadata）——元数据的收录和/或引用机制，适用于整个出版物和/或其特定Rendition，包括Rendition（渲染）里面的具体资源；  
+	Rendition（渲染）元数据（Publication metadata）——元数据的收录和/或引用机制，适用于整个出版物和/或其特定Rendition，包括Rendition（渲染）里面的具体资源；  
 
-*仓单（manifest）——确定（通过IRI）和描述（通过MIME媒体类型）共同组成出版物之给定Rendition的一组资源；  
+	仓单（manifest）——确定（通过IRI）和描述（通过MIME媒体类型）共同组成出版物之给定Rendition的一组资源；  
 
-*书脊（spine）——对顶级资源引用的ID序列，通过它可以访问或利用组中所有其它资源。spine 定义给定Rendition的默认阅读顺序。   
+	书脊（spine）——对顶级资源引用的ID序列，通过它可以访问或利用组中所有其它资源。spine 定义给定Rendition的默认阅读顺序。   
 
-*备选链（fallback chains）—— 为出版物定义顶级资源有序列表的备选措施，可以看作是阅读系统能够选来用于渲染的内容等价物。  
+	备选链（fallback chains）—— 为出版物定义顶级资源有序列表的备选措施，可以看作是阅读系统能够选来用于渲染的内容等价物。  
 
-*绑定（bindings）—— 将基于脚本的实施与常用媒体类型进行关联的可选手段。
+	绑定（bindings）—— 将基于脚本的实施与常用媒体类型进行关联的可选手段。
 
 ## 内容合规要求  
 一个包文件必须满足以下所有指标：  
@@ -329,67 +329,56 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 处理(processing)  
 
-
-它对包文件的处理必须与[Package Document Definition](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里说明的所有约束相一致。 
-它应该按照[General Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-layout-general) 所说的处理元数据表达。  
-它必须按照[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所说的处理固定格式元数据。   
-对于使用rendition:layout属性加以表达的[fixed layouts]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)，它必须按照[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)的规定处理尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）
-它必须忽略和布局表达相关的那些归属（proprietary）元数据，假如它们在行为上和[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所规定的属性语义相冲突的话。  
++ 它对包文件的处理必须与[Package Document Definition](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里说明的所有约束相一致。  
++ 它应该按照[General Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-layout-general) 所说的处理元数据表达。  
++ 它必须按照[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所说的处理固定格式元数据。   
++ 对于使用rendition:layout属性加以表达的[fixed layouts]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)，它必须按照[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)的规定处理尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）  
++ 它必须忽略和布局表达相关的那些归属（proprietary）元数据，假如它们在行为上和[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所规定的属性语义相冲突的话。  
 
 ## 包文件定义  
 
 除非另外有说明，本节定义的所有元素[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)都在http://www.idpf.org/2007/opf 命名空间[XMLNS](http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces)。
 
-### package元素 
+### package元素  
+package元素是包文件的根容器，它给Rendition封装元数据和资源信息。  
 
-package元素是包文件的根容器，它封装出版物元数据和资源信息。 
+元素名称  
+Package  
 
-
-元素名称
-
-    package
-
-
-用法
+用法   
     package元素是包文件的根容器。
 
-
-属性
-
+属性  
     version [需要]
+        指定Rendition所符合的EPUB规范版本。  
+        属性必须有3.0的值以表明满足本规范。  
+    unique-identifier [需要]  
 
-        指定出版物所符合的EPUB规范版本。
+        指定dc:identifier元素的[IDREF](http://idpf.org/epub/301/spec/epub-publications.html#refXML XML)，提供包的优先或首要识别符。
 
-        属性必须有3.0的值以表明满足本规范。
-
-    unique-identifier [需要]
-
-        指定dc:identifier元素的IDREF[[http://idpf.org/epub/301/spec/epub-publications.html#refXML XML]]，提供包的优先或首要识别符。
-
-        详情请看[http://idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-identifiers Publication Identifiers]。
+        详情请看[Publication Identifiers](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-identifiers)。
 
     prefix [可选]
 
         本规范没有保留对前缀的声明机制。
 
-        详情请看[http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr The prefix Attribute]。
+        详情请看[he prefix Attribute]( http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)。
 
     xml:lang [可选]
 
-        指定使用内容的语言和运载元素以及子元素的属性值，见[XML]2.12节的定义[http://www.w3.org/TR/REC-xml/#sec-lang-tag Language Identification]。
+        指定使用内容的语言和运载元素以及子元素的属性值，见[XML]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXML)2.12节的定义[Language Identification](http://www.w3.org/TR/REC-xml/#sec-lang-tag)。
 
     dir [可选]
 
         指定内容的基本文本方向和运载元素以及子元素的属性值。 
 
-        按[http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5 Unicode]确定的固有方向优先级高于本属性。
+        按[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)确定的固有方向优先级高于本属性。
 
         许可值为ltr(从左到右)或rtl（从右到左）。
 
     id [可选]
 
-        本元素的ID[http://idpf.org/epub/301/spec/epub-publications.html#refXML XML]，在全文内部必须唯一。  
-
+        本元素的ID[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)，在全文内部必须唯一。  
 
 内容模式
 
@@ -399,11 +388,9 @@ package元素是包文件的根容器，它封装出版物元数据和资源信�
 
 metadata元素封装出版物元数据信息。
 
-
 元素名称
 
    metadata
-
 
 用法
 
