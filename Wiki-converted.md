@@ -411,7 +411,8 @@ metadata元素为给定的Rendition封装元数据信息。
 
 ''下面的例子是所有出版物必须包含的最小元数据组。'' 
 
-`<XML>  
+`
+<XML>  
 
 <package … unique-identifier="pub-id">  
 …     
@@ -434,7 +435,8 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 
 </package>  
 
-</XML>`
+</XML>  
+`
 
 ### DCMES的 identifier元素 
 
@@ -455,6 +457,7 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 >     属性  
 
 >     id[可选]  
+
       本元素的ID[XML]( http://idpf.org/epub/301/spec/epub-publications.html#ref)，必须全文唯一。  
 
 >     id是包含唯一识别符的identifier元素所要求的。见下文。  
@@ -469,7 +472,8 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 
 ''下面的例子说明出版物的唯一识别符元素。''  
 
-`<XML>  
+`
+<XML>  
 
 <package … unique-identifier="pub-id">  
 
@@ -485,7 +489,8 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 
 </package>  
 
-</XML>`  
+</XML>   
+`
 
 本规范把EPUB出版物的唯一标识符与唯一指定其某个版本的标识符加以区分（即，能够区分相同EPUB出版物的不同版本）。Rendition一经修改，就必须包含一个新的[last modified date]( http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-meta)。 
 
@@ -499,18 +504,20 @@ Rendition不同，标示符也得要不同。
 阅读系统在处理元素值之前，必须按照XML规范的定义去掉值前后的空白。
 
 
-要确定一个identifier是否符合某个建立的系统，或者已获发行人的许可，阅读系统应该解析属性的值。如果从这个值不能确定构造，或可能导致模糊的结果，作者可以通过加[http://idpf.org/epub/301/spec/epub-publications.html#identifier-type identifier-type]属性来增加精度，以便于阅读系统识别。加过之后，identifier-type属性优先级高于identifier解析值。
+要确定一个identifier是否符合某个建立的系统，或者已获发行人的许可，阅读系统应该解析属性的值。如果从这个值不能确定构造，或可能导致模糊的结果，作者可以通过加[identifier-type]( http://idpf.org/epub/301/spec/epub-publications.html#identifier-type)属性来增加精度，以便于阅读系统识别。加过之后，identifier-type属性优先级高于identifier解析值。
 
 ''下面的例子说明怎样利用identifier-type属性把identifier另标为一个DOI。''  
-`
-<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">  
 
-<dc:identifier id="pub-id">urn:doi:10.1016/j.iheduc.2008.03.001</dc:identifier>  
+`  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">   
+
+<dc:identifier id="pub-id">urn:doi:10.1016/j.iheduc.2008.03.001</dc:identifier>   
 
 <meta refines="#pub-id" property="identifier-type" scheme="onix:codelist5">06</meta>   
 
-    … 
-</metadata>  `
+… 
+
+</metadata>  
+`
 
 本规范不要求或背书各标识符必须使用何种具体的构造，也不在属性定义之外对identifier-type标识符强加限制或要求。 
 
