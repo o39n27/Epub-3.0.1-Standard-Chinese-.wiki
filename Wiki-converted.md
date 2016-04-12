@@ -266,7 +266,7 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 >   建议阅读系统至少支持[H.264]( http://www.idpf.org/epub/301/spec/epub-publications.html#refH264)的和[VP8]( http://www.idpf.org/epub/301/spec/epub-publications.html#refVP8)视频编解码器其中的一个，但是这不作为合规的要求。    
 
->       内容创作者和阅读系统开发人员在决定按照某个（或二个）格式来采用或实施视频的时候，应考虑带宽、播放质量、技术使用版税要求等因素。
+>   内容创作者和阅读系统开发人员在决定按照某个（或二个）格式来采用或实施视频的时候，应考虑带宽、播放质量、技术使用版税要求等因素。
    
 
 ### 向后（Backward）兼容 
@@ -302,10 +302,15 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 下面的清单小结包文件所含的信息：  
 
-	Rendition（渲染）元数据（Publication metadata）——元数据的收录和/或引用机制，适用于整个出版物和/或其特定Rendition，包括Rendition（渲染）里面的具体资源；  
-	仓单（manifest）——确定（通过IRI）和描述（通过MIME媒体类型）共同组成出版物之给定Rendition的一组资源；  
-	书脊（spine）——对顶级资源引用的ID序列，通过它可以访问或利用组中所有其它资源。spine 定义给定Rendition的默认阅读顺序。   
-	备选链（fallback chains）—— 为出版物定义顶级资源有序列表的备选措施，可以看作是阅读系统能够选来用于渲染的内容等价物。  
+	 1 Rendition（渲染）元数据（Publication metadata）——元数据的收录和/或引用机制，适用于整个出版物和/或其特定Rendition，包括Rendition（渲染）里面的具体资源；  
+	 2仓单（manifest）——确定（通过IRI）和描述（通过MIME媒体类型）共同组成出版物之给定Rendition的一组资源；  
+	 3仓单（manifest）——确定（通过IRI）和描述（通过MIME媒体类型）共同组成出版物之给定Rendition的一组资源；  
+	 4书脊（spine）——对顶级资源引用的ID序列，通过它可以访问或利用组中所有其它资源。spine 定义给定Rendition的默认阅读顺序。   
+	 5备选链（fallback chains）—— 为出版物定义顶级资源有序列表的备选措施，可以看作是阅读系统能够选来用于渲染的内容等价物。  
+	 
+	  绑定（bindings）—— 将基于脚本的实施与常用媒体类型进行关联的可选手段。
+	 书脊（spine）——对顶级资源引用的ID序列，通过它可以访问或利用组中所有其它资源。spine 定义给定Rendition的默认阅读顺序。   
+	 备选链（fallback chains）—— 为出版物定义顶级资源有序列表的备选措施，可以看作是阅读系统能够选来用于渲染的内容等价物。  
 	绑定（bindings）—— 将基于脚本的实施与常用媒体类型进行关联的可选手段。
 
 ## 内容合规要求  
@@ -347,20 +352,26 @@ package元素是包文件的根容器，它给Rendition封装元数据和资源�
 >      package元素是包文件的根容器。
 
 >   属性  
-> 	version [需要]
+
+> 	version [需要]  
 >       指定Rendition所符合的EPUB规范版本。  
 >       属性必须有3.0的值以表明满足本规范。   
+
 > 	unique-identifier [需要]  
      指定dc:identifier元素的[IDREF](http://idpf.org/epub/301/spec/epub-publications.html#refXML XML)，提供包的优先或首要识别符。详情请看[Publication Identifiers](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-identifiers)。  
+
 >    prefix [可选]   
 >        本规范没有保留对前缀的声明机制。  
         详情请看[he prefix Attribute]( http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)。  
+
 >    xml:lang [可选]  
         指定使用内容的语言和运载元素以及子元素的属性值，见[XML]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXML)2.12节的定义[Language Identification](http://www.w3.org/TR/REC-xml/#sec-lang-tag)。   
+
 >    dir [可选]  
 >        指定内容的基本文本方向和运载元素以及子元素的属性值。 
 >        按[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)确定的固有方向优先级高于本属性。
 >        许可值为ltr(从左到右)或rtl（从右到左）。  
+
 >    id [可选]
         本元素的ID[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)，在全文内部必须唯一。  
 
@@ -370,24 +381,22 @@ package元素是包文件的根容器，它给Rendition封装元数据和资源�
 
 ### metadata元素 
 
-metadata元素封装出版物元数据信息。
+metadata元素为给定的Rendition封装元数据信息。
 
-元素名称
+>    元素名称
+>    metadata
 
-   metadata
+>    用法  
+>   package要求的第一个子元素。
 
-用法
+>    属性  
+>   本规范没有定义metadata元素的属性。  
 
-   package要求的第一个子元素。
+>    内容模式：
 
+>    按如下次序： dc:identifier [1或多个], dc:title [1或多个], dc:language [1或多个], DCMES Optional Elements [0或多个], meta [1或多个], OPF2 meta [0或多个], link [0或多个]
 
-属性
-
-   本规范没有定义metadata元素的属性。  
-
-内容模式：
-
-按如下次序： dc:identifier [1或多个], dc:title [1或多个], dc:language [1或多个], DCMES Optional Elements [0或多个], meta [1或多个], OPF2 meta [0或多个], link [0或多个]
+>     
 
 要求出版物的每个Rendition必须包含的最少元数据，其构成是[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)（Dublin Core Metadata Element Set）的三个元素——[title]( http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcidentifier), [identifier]( http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dcidentifier)和[language]( http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dclanguage)——以及[DCTERMS]( http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)（DCMI Metadata Terms）的[modified]( http://idpf.org/epub/301/spec/epub-publications.html#last-modified-date)属性。一个最小元数据组、但完整的出版物实例请看节尾的[例子](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-elem-examples)。
 
@@ -396,17 +405,30 @@ metadata元素封装出版物元数据信息。
 例子：
 
 ''下面的例子是所有出版物必须包含的最小元数据组。'' 
-`<XML>
-<package … unique-identifier="pub-id">
-    …
-    <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-        <dc:identifier id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
-        <dc:title>Norwegian Wood</dc:title>
-        <dc:language>en</dc:language>
-        <meta property="dcterms:modified">2011-01-01T12:00:00Z</meta>
-    </metadata>
-    …
-</package>
+
+`<XML>  
+
+<package … unique-identifier="pub-id">  
+…     
+
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">  
+
+        <dc:identifier 
+
+id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>  
+
+        <dc:title>Norwegian Wood</dc:title>  
+
+        <dc:language>en</dc:language>  
+
+        <meta property="dcterms:modified">2011-01-01T12:00:00Z</meta>  
+
+</metadata>  
+
+…  
+
+</package>  
+
 </XML>`
 
 ### DCMES identifier元素 
