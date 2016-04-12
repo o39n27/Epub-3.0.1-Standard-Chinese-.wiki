@@ -263,8 +263,8 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 *   必须支持EPUB正典碎片标识符[EPUBCFI]( http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUBCFI)链接方案，并可以支持[EPUB Linking Scheme Registry]( http://www.idpf.org/epub/linking/)定义的其它链接方案。  
 
 注意  
-建议阅读系统至少支持[H.264]( http://www.idpf.org/epub/301/spec/epub-publications.html#refH264)的和[VP8]( http://www.idpf.org/epub/301/spec/epub-publications.html#refVP8)视频编解码器其中的一个，但是这不作为合规的要求。
-    内容创作者和阅读系统开发人员在决定按照某个（或二个）格式来采用或实施视频的时候，应考虑带宽、播放质量、技术使用版税要求等因素。
+	建议阅读系统至少支持[H.264]( http://www.idpf.org/epub/301/spec/epub-publications.html#refH264)的和[VP8]( http://www.idpf.org/epub/301/spec/epub-publications.html#refVP8)视频编解码器其中的一个，但是这不作为合规的要求。
+	    内容创作者和阅读系统开发人员在决定按照某个（或二个）格式来采用或实施视频的时候，应考虑带宽、播放质量、技术使用版税要求等因素。
 
 ### 向后（Backward）兼容 
 应该按照[OPF2]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOPF2)、[OPS2]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOPS2)和[OCF2]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF2)定义的处理EPUB2出版物。
@@ -284,7 +284,7 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 必须是由[XML Base]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXMLBase)定义的合规应用。
 
 注意  
-一个合规的阅读系统不必是一个专门的程序或设备，但可以作为一个发布的系统存在。
+	一个合规的阅读系统不必是一个专门的程序或设备，但可以作为一个发布的系统存在。
 
 # Package Documents 包文件  
 ## 引言  
@@ -297,14 +297,11 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 
 下面的清单小结包文件所含的信息：  
+
 	Rendition（渲染）元数据（Publication metadata）——元数据的收录和/或引用机制，适用于整个出版物和/或其特定Rendition，包括Rendition（渲染）里面的具体资源；  
-
 	仓单（manifest）——确定（通过IRI）和描述（通过MIME媒体类型）共同组成出版物之给定Rendition的一组资源；  
-
 	书脊（spine）——对顶级资源引用的ID序列，通过它可以访问或利用组中所有其它资源。spine 定义给定Rendition的默认阅读顺序。   
-
 	备选链（fallback chains）—— 为出版物定义顶级资源有序列表的备选措施，可以看作是阅读系统能够选来用于渲染的内容等价物。  
-
 	绑定（bindings）—— 将基于脚本的实施与常用媒体类型进行关联的可选手段。
 
 ## 内容合规要求  
@@ -325,11 +322,12 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 阅读系统必须满足下列所有的指标：
 
 处理(processing)  
-	 它对包文件的处理必须与[Package Document Definition](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里说明的所有约束相一致。  
-	它应该按照[General Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-layout-general) 所说的处理元数据表达。   
-	它必须按照[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所说的处理固定格式元数据。   
-	对于使用rendition:layout属性加以表达的[fixed layouts]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)，它必须按照[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)的规定处理尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）  
-	它必须忽略和布局表达相关的那些归属（proprietary）元数据，假如它们在行为上和[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所规定的属性语义相冲突的话。  
+
+\>它对包文件的处理必须与[Package Document Definition](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里说明的所有约束相一致。  
+\>它应该按照[General Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-layout-general) 所说的处理元数据表达。   
+\>它必须按照[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所说的处理固定格式元数据。   
+\>对于使用rendition:layout属性加以表达的[fixed layouts]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)，它必须按照[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)的规定处理尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）  
+\>它必须忽略和布局表达相关的那些归属（proprietary）元数据，假如它们在行为上和[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所规定的属性语义相冲突的话。  
 
 ## 包文件定义  
 
@@ -886,8 +884,8 @@ meta元素提供包含包元数据的一般手段，对包、内容，以及该�
 *   次表达式，由meta元素定义的表达式增加表达式的意义，或其refines属性引用的资源。例如，次表达式可以通过表达一个媒体剪辑的时长来细化它，或通过定义人的角色来细化作者或贡献人。 
     次表达式不限于细化主表达式和资源；它们可以用来细化其它的次表达式，由此生成信息链。
 
-    注意：
-    所有的[http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]元素都是主表达式，并且允许用meta元素次表达式进行细化。
+>    注意：
+>    所有的[http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]元素都是主表达式，并且允许用meta元素次表达式进行细化。
 
 
 本规范为property属性保留了一组词汇[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs reserves a set of vocabularies]，但是任何词汇表的术语，只要是为词汇声明了前缀[http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr prefix is declared]，都可以使用。
@@ -1075,8 +1073,9 @@ manifest元素为构成EPUB出版物的出版物资源提供一个详细清单�
    一个或多个item元素
 
 
-    注意
-    本规范支持国际化的资源命名，所有引用出版物资源的元素和属性都接受IRI和它们的值。为了兼容旧的只接受URI的阅读系统，资源名称只限于ASCII字符组。
+>    注意
+>    本规范支持国际化的资源命名，所有引用出版物资源的元素和属性都接受IRI和它们的值。  
+>   为了兼容旧的只接受URI的阅读系统，资源名称只限于ASCII字符组。
 
 ### item元素 
 item元素表示出版物资源
@@ -1146,8 +1145,8 @@ manifest里面的每个item元素通过自己的href属性提供的IRI指定一�
 manifest不是自引用的：它不能够包含指向包文件自己的item。
 
 
-     注意
-     manifest里item的次序不重要。内容文件的表达顺序由spine提供。
+>     注意
+>     manifest里item的次序不重要。内容文件的表达顺序由spine提供。
 
 
 例子
