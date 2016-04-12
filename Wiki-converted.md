@@ -411,7 +411,7 @@ metadata元素为给定的Rendition封装元数据信息。
 
 ''下面的例子是所有出版物必须包含的最小元数据组。'' 
 
-`
+```
 <XML>  
 
 <package … unique-identifier="pub-id">  
@@ -436,7 +436,7 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 </package>  
 
 </XML>  
-`
+```
 
 ### DCMES的 identifier元素 
 
@@ -458,7 +458,7 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 
 >     id[可选]  
 
-      本元素的ID[XML]( http://idpf.org/epub/301/spec/epub-publications.html#ref)，必须全文唯一。  
+本元素的ID（[XML](http://idpf.org/epub/301/spec/epub-publications.html#ref)）必须全文唯一。  
 
 >     id是包含唯一识别符的identifier元素所要求的。见下文。  
 
@@ -472,7 +472,7 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 
 ''下面的例子说明出版物的唯一识别符元素。''  
 
-`
+```
 <XML>  
 
 <package … unique-identifier="pub-id">  
@@ -490,7 +490,7 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 </package>  
 
 </XML>   
-`
+```
 
 本规范把EPUB出版物的唯一标识符与唯一指定其某个版本的标识符加以区分（即，能够区分相同EPUB出版物的不同版本）。Rendition一经修改，就必须包含一个新的[last modified date]( http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-meta)。 
 
@@ -508,7 +508,8 @@ Rendition不同，标示符也得要不同。
 
 ''下面的例子说明怎样利用identifier-type属性把identifier另标为一个DOI。''  
 
-`  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">   
+```
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">   
 
 <dc:identifier id="pub-id">urn:doi:10.1016/j.iheduc.2008.03.001</dc:identifier>   
 
@@ -517,11 +518,11 @@ Rendition不同，标示符也得要不同。
 … 
 
 </metadata>  
-`
 
+```
 本规范不要求或背书各标识符必须使用何种具体的构造，也不在属性定义之外对identifier-type标识符强加限制或要求。 
 
-当EPUB出版物来自另一个出版物的时候，源出版物的标识符可以放在出版物的元数据，而且必须用[http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcsource DCMES source]元素加以表明。
+当EPUB出版物来自另一个出版物的时候，源出版物的标识符可以放在出版物的元数据，而且必须用DCMES 的[source]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcsource)元素加以表明。
 
 ### DCMES title元素 
 [http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]的title元素代表为EPUB出版物命名的实例。
