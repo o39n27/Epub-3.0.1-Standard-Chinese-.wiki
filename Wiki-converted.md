@@ -396,7 +396,7 @@ metadata元素封装出版物元数据信息。
 例子：
 
 ''下面的例子是所有出版物必须包含的最小元数据组。'' 
-<XML>
+`<XML>
 <package … unique-identifier="pub-id">
     …
     <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
@@ -407,7 +407,7 @@ metadata元素封装出版物元数据信息。
     </metadata>
     …
 </package>
-</XML>
+</XML>`
 
 ### DCMES identifier元素 
 
@@ -442,20 +442,25 @@ metadata元素封装出版物元数据信息。
 每个metadata段都必须含有至少一个identifier元素，元素内含出版物明确的标识符。允许使用多重identifier元素，但只有一个可以通过package元素的[http://idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier unique-identifier]属性标记为[http://idpf.org/epub/301/spec/epub-publications.html#gloss-unique-identifier Unique Identifier(唯一识别符)]。
  
 
-''下面的例子说明出版物的唯一识别符元素。''
-<XML>
-<package … unique-identifier="pub-id">
+''下面的例子说明出版物的唯一识别符元素。''  
 
-    <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+`<XML>  
 
-        <dc:identifier id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
+<package … unique-identifier="pub-id">  
 
-        …
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">  
 
-    </metadata>
+        <dc:identifier  
 
-</package>
-</XML>
+id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>  
+
+        …  
+
+</metadata>  
+
+</package>  
+
+</XML>`  
 
 本规范把EPUB出版物的唯一标识符与唯一指定其某个版本的标识符加以区分（即，能够区分相同[http://idpf.org/epub/301/spec/epub-publications.html#gloss-manifestation Manifestation(布置)]EPUB出版物的不同版本）。一个EPUB的两个字字相同的拷贝是同一个版本，必须保留相同的[http://idpf.org/epub/301/spec/epub-publications.html#elemdef-meta last modified date(最后修改日期)]。如果他们不是字字相同的，就是不同的版本，必须有不同的最后修改日期。
 
@@ -472,13 +477,16 @@ metadata元素封装出版物元数据信息。
 要确定一个identifier是否符合某个建立的系统，或者已获发行人的许可，阅读系统应该解析属性的值。如果从这个值不能确定构造，或可能导致模糊的结果，作者可以通过加[http://idpf.org/epub/301/spec/epub-publications.html#identifier-type identifier-type]属性来增加精度，以便于阅读系统识别。加过之后，identifier-type属性优先级高于identifier解析值。
 
 ''下面的例子说明怎样利用identifier-type属性把identifier另标为一个DOI。''
+`
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">  
 
-<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-    <dc:identifier id="pub-id">urn:doi:10.1016/j.iheduc.2008.03.001</dc:identifier>
-    <meta refines="#pub-id" property="identifier-type" scheme="onix:codelist5">06</meta>
-    …
-</metadata>
+<dc:identifier id="pub-id">urn:doi:10.1016/j.iheduc.2008.03.001</dc:identifier>  
 
+<meta refines="#pub-id" property="identifier-type" scheme="onix:codelist5">06</meta>   
+
+
+    … 
+</metadata>  
 
 本规范不要求或背书各标识符必须使用何种具体的构造，也不在属性定义之外对identifier-type标识符强加限制或要求。 
 
