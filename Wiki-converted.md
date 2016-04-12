@@ -379,7 +379,16 @@ package元素是包文件的根容器，它给Rendition封装元数据和资源�
 
 metadata元素为给定的Rendition封装元数据信息。
 
->    元素名称
+>    元素名称>  元素名称  
+>     Package   
+    
+>  用法   
+>      package元素是包文件的根容器。
+
+>   属性  
+
+> 	version [需要]  
+
 >    metadata
 
 >    用法  
@@ -427,37 +436,35 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 
 </XML>`
 
-### DCMES identifier元素 
+### DCMES的 identifier元素 
 
-[http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]的identifier元素含有与EPUB出版物相关的单个识别符，例如：UUID、DOI、ISBN或ISSN。
+[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)的identifier元素含有与EPUB出版物的给定Rendition相关的单个识别符，例如：UUID、DOI、ISBN或ISSN。
 
-元素名称
+>     元素名称  
 
-  dc:identifier
+>       dc:identifier
 
+>     命名空间  
 
-命名空间
+>     http://purl.org/dc/elements/1.1/  
 
-  http://purl.org/dc/elements/1.1/
+>     用法  
 
-用法
+>     metadata要求的子元素，可重复。  
 
-  metadata要求的子元素，可重复。
+>     属性  
 
+>     id[可选]  
+      本元素的ID[XML]( http://idpf.org/epub/301/spec/epub-publications.html#ref)，必须全文唯一。  
 
-属性
+>     id是包含唯一识别符的identifier元素所要求的。见下文。  
 
-  id[可选]
-      本元素的ID[[http://idpf.org/epub/301/spec/epub-publications.html#ref XML]]，必须全文唯一。
-      id是包含唯一识别符的identifier元素所要求的。见下文。
+>     内容模式：  
 
-
-内容模式：
-
-  文本
+>     文本
 
 
-每个metadata段都必须含有至少一个identifier元素，元素内含出版物明确的标识符。允许使用多重identifier元素，但只有一个可以通过package元素的[http://idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier unique-identifier]属性标记为[http://idpf.org/epub/301/spec/epub-publications.html#gloss-unique-identifier Unique Identifier(唯一识别符)]。
+每个Rendition的metadata段都必须含有至少一个identifier元素，元素内含出版物明确的标识符。允许使用多重identifier元素，但只有一个可以通过package元素的[unique-identifier]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)属性标记为[Unique Identifier(唯一识别符)]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-unique-identifier)。
  
 
 ''下面的例子说明出版物的唯一识别符元素。''  
@@ -480,11 +487,11 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 
 </XML>`  
 
-本规范把EPUB出版物的唯一标识符与唯一指定其某个版本的标识符加以区分（即，能够区分相同[http://idpf.org/epub/301/spec/epub-publications.html#gloss-manifestation Manifestation(布置)]EPUB出版物的不同版本）。一个EPUB的两个字字相同的拷贝是同一个版本，必须保留相同的[http://idpf.org/epub/301/spec/epub-publications.html#elemdef-meta last modified date(最后修改日期)]。如果他们不是字字相同的，就是不同的版本，必须有不同的最后修改日期。
+本规范把EPUB出版物的唯一标识符与唯一指定其某个版本的标识符加以区分（即，能够区分相同EPUB出版物的不同版本）。Rendition一经修改，就必须包含一个新的[last modified date]( http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-meta)。 
 
+要确定一个打包出版物的特定版本，可以通过结合唯一识别符和Rendition的最后修改日期的方法构造一个发行标识符（[Release Identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-release-identifier)）。关于发行标识符的语义和要求的详细信息，请参阅[Release Identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-release-identifier)  
 
-要确定一个打包出版物的特定版本，可以通过结合唯一识别符和最后修改日期的方法构造一个包标识符（[http://idpf.org/epub/301/spec/epub-publications.html#gloss-package-identifier Package Identifier]）。版本之间的变化可包括小的排版或标记修改，而不影响唯一标识符。生成了新版本的显著内容修改，则需要改变唯一标识符。关于包标识符的语义和要求的详细信息，请参阅[http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-metadata-identifiers-pid Package Identifier]。
-
+Rendition不同，标示符也得要不同。  
 
 除了必须至少一个字符长度，本规范对标识符没有加其它的限制或要求。不过，还是强烈建议让所有的标识符都是完全合格的URI。
 
@@ -494,7 +501,7 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 
 要确定一个identifier是否符合某个建立的系统，或者已获发行人的许可，阅读系统应该解析属性的值。如果从这个值不能确定构造，或可能导致模糊的结果，作者可以通过加[http://idpf.org/epub/301/spec/epub-publications.html#identifier-type identifier-type]属性来增加精度，以便于阅读系统识别。加过之后，identifier-type属性优先级高于identifier解析值。
 
-''下面的例子说明怎样利用identifier-type属性把identifier另标为一个DOI。''
+''下面的例子说明怎样利用identifier-type属性把identifier另标为一个DOI。''  
 `
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">  
 
@@ -502,9 +509,8 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 
 <meta refines="#pub-id" property="identifier-type" scheme="onix:codelist5">06</meta>   
 
-
     … 
-</metadata>  
+</metadata>  `
 
 本规范不要求或背书各标识符必须使用何种具体的构造，也不在属性定义之外对identifier-type标识符强加限制或要求。 
 
