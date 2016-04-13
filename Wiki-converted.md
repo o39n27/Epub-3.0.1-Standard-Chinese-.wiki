@@ -528,49 +528,46 @@ Rendition不同，标示符也得要不同。
 [http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]的title元素代表为EPUB出版物命名的实例。
 
 
-元素名称
+>     元素名称
 
-   dc:title
-
-
-命名空间
-
-   http://purl.org/dc/elements/1.1/
-
-用法
-
-   metadata要求的子元素，可重复。
+>        dc:title
 
 
-属性
+>     命名空间
 
-   id[可选]
+>        http://purl.org/dc/elements/1.1/
 
-      本元素的ID[XML]，必须全文唯一。 
+>     用法
 
-   xml:lang[可选]
+>       metadata要求的子元素，可重复。
 
-      如[http://idpf.org/epub/301/spec/epub-publications.html#refXML XML]的2.12节[http://www.w3.org/TR/REC-xml/#sec-lang-tag Language Identification]所定义的，为内容、为携带元素及子元素的属性值指定语言。
+>     属性
 
-   dir[可选]
+>        id[可选]
 
-      为内容、为携带元素及子元素的属性值指定基本文本方向。
+>           本元素的ID[XML]，必须全文唯一。 
 
-      本属性让位于使用[http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5 Unicode]确定的固有方向。
+>        xml:lang[可选]
 
-      许可值为ltr（从左到右）或rtl。
+>           如[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)的2.12节[Language Identification]( http://www.w3.org/TR/REC-xml/#sec-lang-tag)所定义的，为内容、为携带元素及子元素的属性值指定语言。
+
+>        dir[可选]
+
+>           为内容、为携带元素及子元素的属性值指定基本文本方向。
+
+>           本属性让位于使用[http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5 Unicode]确定的固有方向。
+
+>           许可值为ltr（从左到右）或rtl。
 
 
-
-内容模式： 
+>     内容模式： 
    文本
 
 
-每个metadata部分都必须有一个含有出版物名称的title元素。允许有多个title元素，但要[http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-refines 附上]title-type[http://idpf.org/epub/301/spec/epub-publications.html#title-type 属性]以指明title的类型(例如，作品的主标题、小标题等等)。
+每个metadata部分都必须有一个含有出版物名称的title元素。允许有多个title元素，但要[附上]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-refines)[title-type](http://idpf.org/epub/301/spec/epub-publications.html#title-type)属性以指明title的类型(例如，作品的主标题、小标题等等)。
 
-
-''下面的例子说明如何指明各种不同的标题。''
-
+下面的例子说明如何指明各种不同的标题。
+```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
     <dc:title id="t1">A Dictionary of Modern English Usage</dc:title>
@@ -584,14 +581,16 @@ Rendition不同，标示符也得要不同。
     …
 </metadata>
 
+```
 
 当添加title-type属性的时候，作者应该只将一个title元素指定为包含出版物的主标题。如果没有提供确定标题类型的手段，或是不理解，阅读系统将第一个title元素作为主标题。在此情况下，本规范没有定义如何处理其它的title元素。
 
 可选的display-seq属性也可以添加给每个title，用于指定它们的显示优先级和其它渲染效果。
 
 
-''下面的例子说明如何指明显示顺序。''
+下面的例子说明如何指明显示顺序。
 
+```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
     <dc:title id="t1">The Red and the Black</dc:title>
@@ -606,18 +605,21 @@ Rendition不同，标示符也得要不同。
     <meta refines="#t3" property="title-type">subtitle</meta>
     <meta refines="#t3" property="display-seq">3</meta>
     …
-</metadata>
+</metadata>  
 
+```
+
+不同的Rendition的title可以不一样。
 
 除了必须至少一个字符长度，本规范对于标题没有强加另外的限制或要求。
 
 阅读系统在处理元素值之前，必须按照XML规范中定义的去掉值前后的空白。 
 
-
 例子
 
+下面的例子说明如何将标题"THE LORD OF THE RINGS, Part One: The Fellowship of the Ring"分类。
 
-''下面的例子说明如何将标题"THE LORD OF THE RINGS, Part One: The Fellowship of the Ring"分类。''
+```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:title id="t1">The Fellowship of the Ring</dc:title>
     <meta refines="#t1" property="title-type">main</meta>
@@ -631,9 +633,11 @@ Rendition不同，标示符也得要不同。
     …
 </metadata>
 
+```
 
-''下面的例子显示如何分类复杂标题"The Great Cookbooks of the World: Mon premier guide de cuisson, un Mémoire. The New French Cuisine Masters, Volume Two. Special Anniversary Edition"'' 
+下面的例子显示如何分类复杂标题”The Great Cookbooks of the World: Mon premier guide de cuisson, un Mémoire. The New French Cuisine Masters, Volume Two. Special Anniversary Edition”
 
+```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:title id="t1" xml:lang="fr">Mon premier guide de cuisson, un Mémoire</dc:title>
     <meta refines="#t1" property="title-type">main</meta>
@@ -659,6 +663,8 @@ Rendition不同，标示符也得要不同。
     <meta refines="#t5" property="title-type">extended</meta>
     …
 </metadata>
+
+```
 
 ### DCMES language元素 
 DCMES的language元素定义出版物的语言。
