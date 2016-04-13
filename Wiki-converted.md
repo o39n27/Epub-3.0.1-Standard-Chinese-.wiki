@@ -555,8 +555,7 @@ Rendition不同，标示符也得要不同。
 
 >           为内容、为携带元素及子元素的属性值指定基本文本方向。  
 
-
-本属性让位于使用[http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5 Unicode]确定的固有方向。
+本属性让位于使用[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)确定的固有方向。
 
 >           许可值为ltr（从左到右）或rtl。  
 
@@ -564,7 +563,7 @@ Rendition不同，标示符也得要不同。
    文本
 
 
-每个metadata部分都必须有一个含有出版物名称的title元素。允许有多个title元素，但要[附上]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-refines)[title-type](http://idpf.org/epub/301/spec/epub-publications.html#title-type)属性以指明title的类型(例如，作品的主标题、小标题等等)。
+每个metadata部分都必须有一个含有出版物名称的title元素。允许有多个title元素，但要把[title-type](http://idpf.org/epub/301/spec/epub-publications.html#title-type)属性[附加上]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-refines)用以指明title的类型(例如，作品的主标题、小标题等等)。
 
 下例说明如何指明各种不同的标题。
 ```
