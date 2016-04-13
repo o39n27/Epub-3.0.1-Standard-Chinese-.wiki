@@ -581,11 +581,9 @@ Rendition不同，标示符也得要不同。
 </metadata>
 
 ```
-
 当添加title-type属性的时候，作者应该只将一个title元素指定为包含出版物的主标题。如果没有提供确定标题类型的手段，或是不理解，阅读系统将第一个title元素作为主标题。在此情况下，本规范没有定义如何处理其它的title元素。
 
 可选的display-seq属性也可以添加给每个title，用于指定它们的显示优先级和其它渲染效果。
-
 
 下例说明如何指明显示顺序。
 
@@ -665,21 +663,20 @@ Rendition不同，标示符也得要不同。
 
 ```
 
-### DCMES language元素 
-DCMES的language元素定义出版物的语言。
+### DCMES的 language元素 
 
+DCMES的language元素定义给定Rendition内容的语言。
 
-元素名称
+>     元素名称
 
-  dc:language
+>       dc:language
 
+>     命名空间
 
-命名空间
+>       http://purl.org/dc/elements/1.1/
 
-  http://purl.org/dc/elements/1.1/
-
-用法
-
+>     用法
+ 
   metadata要求的子元素。
 
 
@@ -695,22 +692,25 @@ DCMES的language元素定义出版物的语言。
    文本
 
 
-每个metadata部分都必须有至少一个language元素，其值符合[http://idpf.org/epub/301/spec/epub-publications.html#refRFC5646 RFC5646]。
+每个Rendition的metadata部分都必须有至少一个language元素，其值符合[RFC5646]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC5646)。
 
 
-下例表示出版物是美式英语。
+下例表示出版物是美式英语。  
 
+```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
     <dc:language>en-US</dc:language>
     …
 </metadata>
 
-对多国文字的出版物，可以有另外的language元素，但是每个元素的值必须符合[http://idpf.org/epub/301/spec/epub-publications.html#refRFC5646 RFC5646]。
+```
+
+对多国文字的出版物，可以有另外的language元素，但是每个元素的值必须符合[RFC5646]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC5646)。
 
 阅读系统在处理元素值之前，必须按照XML规范中的定义去掉值前后的空白。
 
-### DCMES 的可选元素 
+### DCMES 的optional元素 
 
 [http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]元素组除前面定义的identifier、language和title之外的所有其它元素，划定为可选。这些元素全部符合下面的一般规定。
 
