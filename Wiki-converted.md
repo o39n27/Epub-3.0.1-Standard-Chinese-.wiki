@@ -710,57 +710,55 @@ DCMES的language元素定义给定Rendition内容的语言。
 
 阅读系统在处理元素值之前，必须按照XML规范中的定义去掉值前后的空白。
 
-### DCMES 的optional元素 
+### DCMES 的可选元素 
 
-[http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]元素组除前面定义的identifier、language和title之外的所有其它元素，划定为可选。这些元素全部符合下面的一般规定。
-
-
-元素名称
-
-  contributor | coverage | creator | date | description | format | publisher | relation | rights | source | subject | type
+[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)元素组除前面定义的identifier、language和title之外的所有其它元素，划定为可选。这些元素全部符合下面的一般规定。
 
 
-命名空间
+>     元素名称
 
-  http://purl.org/dc/elements/1.1/
+>    contributor | coverage | creator | date | description | format | publisher | relation | rights | source | subject | type
 
-用法
+>     命名空间
 
-  metadata的可选子元素，可重复。
+>       http://purl.org/dc/elements/1.1/
 
+>     用法
 
-属性
+>       metadata的可选子元素，可重复。
 
-  id[可选]
+>     属性
 
-     本元素的ID[XML]，必须全文唯一。 
+>       id[可选]  
 
-  xml:lang*[可选]
+本元素的ID（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），必须全文唯一。 
 
-     指定使用内容的语言和运载元素以及子元素的属性值，见[http://idpf.org/epub/301/spec/epub-publications.html#refXML XML]的2.12节定义[http://www.w3.org/TR/REC-xml/#sec-lang-tagLanguage Identification]。
+>       xml:lang*[可选]  
 
-  dir*[可选]
+     指定使用内容的语言和运载元素以及子元素的属性值，见[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)的2.12节定义[Language Identification](http://www.w3.org/TR/REC-xml/#sec-lang-tag)。
 
-     指定内容的基本文本方向和运载元素以及子元素的属性值。 
+>       dir*[可选]
+
+>          指定内容的基本文本方向和运载元素以及子元素的属性值。 
 
      按[http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5 Unicode]确定的固有方向优先级高于本属性。
 
-     许可值为ltr或rtl。
+>          许可值为ltr或rtl。
 
 
-内容模式
+>     内容模式
 
-   文本
+>        文本
 
-.* xml:lang和dir属性只允许加于下列元素： contributor, coverage, creator, description, publisher, relation, rights 和subject.
+>     * xml:lang和dir属性只允许加于下列元素： contributor, coverage, creator, description, publisher, relation, rights 和subject.
 
-所有的[http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]可选元素的值必须至少一个字符长度。 
+不同的rendition可以有不同的  
+
+所有的[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)可选元素的值必须至少一个字符长度。 
 
 阅读系统在处理元素值之前，必须按照XML规范中定义的去掉值前后的空白。
 
-
-除了下面的，本规范对这些元素的[http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES] 定义不做修改。
-
+除了下面的，本规范对这些元素的[DCMES](http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)定义不做修改。
 
 DCMES contributor元素
 
@@ -768,26 +766,26 @@ contributor元素用于表示人、机构等的名称，他们对出版物内容
 
 contributor元素的使用在所有其它方面和下面描述的creator元素完全一样。 
 
-
 DCMES creator元素
 
-creator元素用于表示人、机构等的名称，他们对出版物内容的生成起的是主要作用。可以为该元素添加role属性，以表示creator在生成内容方面其的作用。 
-
+creator元素用于表示人、机构等的名称，他们对出版物内容的生成起的是主要作用。可以为该元素添加role属性，以表示creator在生成内容方面起的作用。 
 
 下例说明如何用MARC relators术语把creator表示为作者。
 
+```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
     <dc:creator id="creator">Haruki Murakami</dc:creator>
     <meta refines="#creator" property="role" scheme="marc:relators" id="role">aut</meta>
     …
 </metadata>
+```
 
-creator元素应该包含作者的名称，因为阅读系统将把它显示给用户。可以添加file-as属性来包括正规化的名称，并且用[http://idpf.org/epub/301/spec/epub-publications.html#alternate-script alternate-script]属性来表示在另外一语言或脚本里的作者名称。 
-
+creator元素应该包含作者的名称，因为阅读系统将把它显示给用户。可以添加file-as属性来包括正规化的名称，并且用[alternate-script]( http://idpf.org/epub/301/spec/epub-publications.html#alternate-script)属性来表示在另外一语言或脚本里的作者名称。 
 
 下例说明作者名称的可以用来处理或渲染不同方式。
 
+```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
     <dc:creator id="creator">Haruki Murakami</dc:creator>
@@ -796,13 +794,13 @@ creator元素应该包含作者的名称，因为阅读系统将把它显示给�
     <meta refines="#creator" property="file-as">Murakami, Haruki</meta>
     …
 </metadata>
+```
 
-
-如果出版物超过一个作者，每个作者应该单独放在creator元素里。作者们名称的渲染顺序应该说明在display-seq属性里。
-
+如果一个EPUB出版物超过一个作者，每个作者应该单独放在creator元素里。作者们名称的渲染顺序应该说明在display-seq属性里。
 
 下例说明如何为creator元素指定显示顺序。
 
+```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
     <dc:creator id="creator01">Lewis Carroll</dc:creator>
@@ -814,43 +812,42 @@ creator元素应该包含作者的名称，因为阅读系统将把它显示给�
     <meta refines="#creator02" property="display-seq">2</meta>
     …
 </metadata>
+```
 
-
-如果没有提供作者顺序，阅读系统必须使用creator元素的顺序。
+如果没有手段确定作者的顺序，阅读系统必须使用metadata字段的第一个creator元素。如果阅读程序把creator元数据暴露给User，只要有可能（也就是说，不要被出于显示方面的考虑束缚了），它应该包括metadata字段所列的所有作者。
 
 次要贡献人应该使用DCMES的contributor元素。
 
-
 DCMES date元素
 
-date元素只能够用于定义EPUB出版物的出版日期。出版日期不同于last modified date(最后修改的时间), 后者应该使用[http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS DCTERMS]的modified属性。
+date元素只能够用于定义EPUB出版物的出版日期。出版日期不同于[last modified date]( http://www.idpf.org/epub/301/spec/epub-publications.html#last-modified-date)(最后修改的时间), 后者应该使用[DCTERMS]( http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)的modified属性。
 
-为了符合EPUB2的阅读系统，date字符串应该符合[http://www.w3.org/TR/NOTE-datetime Date and Time Formats]
-
+为了符合EPUB2的阅读系统，date字符串应该符合[Date and Time Formats]( http://www.w3.org/TR/NOTE-datetime)
 
 下例说明出版物日期。
 
+```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
     <dc:date>2000-01-01T00:00:00Z</dc:date>
     …
 </metadata>
+```
 
-
-其它的日期应该用[http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS DCTERMS]词汇里面的专门日期属性进行表达。 
+其它的日期应该用[DCTERMS]( http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)词汇里面的专门日期属性进行表达。 
 
 出版物日期对出版物的所有实例有可能是共同的，也有可能随实例改变（例如，出版物按照需要生成）。
 
 只允许一个date元素。
 
-
 DCMES source元素
 
 source元素只能够用来指定出版物源的识别符，本EPUB出版物由它而来。
-
+当一个Rendition含有页面标示符—使用来自EPUB Structural Semantics Vocabulary[StructureVocab](http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUBStructureVocab)的[pagebreak]( http://www.idpf.org/epub/vocab/structure/epub30-vocab-structure.html#pagebreak)属性--的时候，就应该把细化的source-of属性附加到在源分页上做标示的source元素上。
 
 下例说明出版物的ISBN标识符以及它所出源的ISBN标识符。
 
+```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
     <dc:identifier id="isbn-id">urn:isbn:9780101010101</dc:identifier>
@@ -860,18 +857,17 @@ source元素只能够用来指定出版物源的识别符，本EPUB出版物由�
     <meta refines="#src-id" property="identifier-type" scheme="onix:codelist5">15</meta>
     …
 </metadata>
+```
 
 source元素允许确定出版物的打印源分页（allows the print source of the pagination of a Publication to be determined）。
 
 只允许一个source元素。
-
 
 DCMES type元素
 
 type元素用于表明给定的出版物是某个特殊类型(例如：EPUB格式打包的注释或字典)。
 
 不过，本规范不规定该元素的值。开发特殊出版物类型，以及为表达它们而赋予规范的标识符，将独立于本规范。
-
 
 只允许一个type元素。
 
