@@ -409,7 +409,7 @@ metadata元素为给定的Rendition封装元数据信息。
 
 例子：
 
-''下面的例子是所有出版物必须包含的最小元数据组。'' 
+下例是所有出版物必须包含的最小元数据组。
 
 ```
 <XML>  
@@ -470,7 +470,7 @@ id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
 每个Rendition的metadata段都必须含有至少一个identifier元素，元素内含出版物明确的标识符。允许使用多重identifier元素，但只有一个可以通过package元素的[unique-identifier]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)属性标记为[Unique Identifier(唯一识别符)]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-unique-identifier)。
  
 
-''下面的例子说明出版物的唯一识别符元素。''  
+下例说明出版物的唯一识别符元素。
 
 ```
 <XML>  
@@ -506,7 +506,7 @@ Rendition不同，标示符也得要不同。
 
 要确定一个identifier是否符合某个建立的系统，或者已获发行人的许可，阅读系统应该解析属性的值。如果从这个值不能确定构造，或可能导致模糊的结果，作者可以通过加[identifier-type]( http://idpf.org/epub/301/spec/epub-publications.html#identifier-type)属性来增加精度，以便于阅读系统识别。加过之后，identifier-type属性优先级高于identifier解析值。
 
-''下面的例子说明怎样利用identifier-type属性把identifier另标为一个DOI。''  
+下例说明怎样利用identifier-type属性把identifier另标为一个DOI。  
 
 ```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">   
@@ -525,7 +525,7 @@ Rendition不同，标示符也得要不同。
 当EPUB出版物来自另一个出版物的时候，源出版物的标识符可以放在出版物的元数据，而且必须用DCMES 的[source]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcsource)元素加以表明。
 
 ### DCMES title元素 
-[http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]的title元素代表为EPUB出版物命名的实例。
+[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)的title元素代表为EPUB出版物命名的实例。
 
 
 >     元素名称
@@ -547,18 +547,18 @@ Rendition不同，标示符也得要不同。
 
 >           本元素的ID[XML]，必须全文唯一。 
 
->        xml:lang[可选]
+>        xml:lang[可选]  
 
->           如[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)的2.12节[Language Identification]( http://www.w3.org/TR/REC-xml/#sec-lang-tag)所定义的，为内容、为携带元素及子元素的属性值指定语言。
+如[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)的2.12节[Language Identification](http://www.w3.org/TR/REC-xml/#sec-lang-tag)所定义的，为内容、为携带元素及子元素的属性值指定语言。
 
 >        dir[可选]
 
->           为内容、为携带元素及子元素的属性值指定基本文本方向。
+>           为内容、为携带元素及子元素的属性值指定基本文本方向。  
 
->           本属性让位于使用[http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5 Unicode]确定的固有方向。
 
->           许可值为ltr（从左到右）或rtl。
+本属性让位于使用[http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5 Unicode]确定的固有方向。
 
+>           许可值为ltr（从左到右）或rtl。  
 
 >     内容模式： 
    文本
@@ -566,7 +566,7 @@ Rendition不同，标示符也得要不同。
 
 每个metadata部分都必须有一个含有出版物名称的title元素。允许有多个title元素，但要[附上]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-refines)[title-type](http://idpf.org/epub/301/spec/epub-publications.html#title-type)属性以指明title的类型(例如，作品的主标题、小标题等等)。
 
-下面的例子说明如何指明各种不同的标题。
+下例说明如何指明各种不同的标题。
 ```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
@@ -588,7 +588,7 @@ Rendition不同，标示符也得要不同。
 可选的display-seq属性也可以添加给每个title，用于指定它们的显示优先级和其它渲染效果。
 
 
-下面的例子说明如何指明显示顺序。
+下例说明如何指明显示顺序。
 
 ```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
@@ -617,7 +617,7 @@ Rendition不同，标示符也得要不同。
 
 例子
 
-下面的例子说明如何将标题"THE LORD OF THE RINGS, Part One: The Fellowship of the Ring"分类。
+下例说明如何将标题"THE LORD OF THE RINGS, Part One: The Fellowship of the Ring"分类。
 
 ```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
@@ -635,7 +635,7 @@ Rendition不同，标示符也得要不同。
 
 ```
 
-下面的例子显示如何分类复杂标题”The Great Cookbooks of the World: Mon premier guide de cuisson, un Mémoire. The New French Cuisine Masters, Volume Two. Special Anniversary Edition”
+下例显示如何分类复杂标题”The Great Cookbooks of the World: Mon premier guide de cuisson, un Mémoire. The New French Cuisine Masters, Volume Two. Special Anniversary Edition”
 
 ```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
@@ -699,7 +699,7 @@ DCMES的language元素定义出版物的语言。
 每个metadata部分都必须有至少一个language元素，其值符合[http://idpf.org/epub/301/spec/epub-publications.html#refRFC5646 RFC5646]。
 
 
-''下面的例子表示出版物是美式英语。''
+下例表示出版物是美式英语。
 
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
@@ -775,7 +775,7 @@ DCMES creator元素
 creator元素用于表示人、机构等的名称，他们对出版物内容的生成起的是主要作用。可以为该元素添加role属性，以表示creator在生成内容方面其的作用。 
 
 
-下面的例子说明如何用MARC relators术语把creator表示为作者。
+下例说明如何用MARC relators术语把creator表示为作者。
 
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
@@ -787,7 +787,7 @@ creator元素用于表示人、机构等的名称，他们对出版物内容的�
 creator元素应该包含作者的名称，因为阅读系统将把它显示给用户。可以添加file-as属性来包括正规化的名称，并且用[http://idpf.org/epub/301/spec/epub-publications.html#alternate-script alternate-script]属性来表示在另外一语言或脚本里的作者名称。 
 
 
-下面的例子说明作者名称的可以用来处理或渲染不同方式。
+下例说明作者名称的可以用来处理或渲染不同方式。
 
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
@@ -802,7 +802,7 @@ creator元素应该包含作者的名称，因为阅读系统将把它显示给�
 如果出版物超过一个作者，每个作者应该单独放在creator元素里。作者们名称的渲染顺序应该说明在display-seq属性里。
 
 
-下面的例子说明如何为creator元素指定显示顺序。
+下例说明如何为creator元素指定显示顺序。
 
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
@@ -829,7 +829,7 @@ date元素只能够用于定义EPUB出版物的出版日期。出版日期不同
 为了符合EPUB2的阅读系统，date字符串应该符合[http://www.w3.org/TR/NOTE-datetime Date and Time Formats]
 
 
-下面的例子说明出版物日期。
+下例说明出版物日期。
 
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
@@ -850,7 +850,7 @@ DCMES source元素
 source元素只能够用来指定出版物源的识别符，本EPUB出版物由它而来。
 
 
-下面的例子说明出版物的ISBN标识符以及它所出源的ISBN标识符。
+下例说明出版物的ISBN标识符以及它所出源的ISBN标识符。
 
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
@@ -932,7 +932,7 @@ meta元素提供包含包元数据的一般手段，对包、内容，以及该�
 
 scheme属性可以用来识别meta元素值取值的系统或方案。 
 
-''下面的例子说明怎样把subexpression加到creator来指明它代表作者。scheme指明值取自MARC relators术语。''
+下例说明怎样把subexpression加到creator来指明它代表作者。scheme指明值取自MARC relators术语。
 
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
@@ -957,7 +957,8 @@ scheme属性可以用来识别meta元素值取值的系统或方案。
 
 例子
 
-''下面的例子代表一组更完整的、典型的出版物将包含的metadata组。'' 
+下例代表一组更完整的、典型的出版物将包含的metadata组。
+ 
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
     <dc:identifier id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
@@ -984,7 +985,7 @@ scheme属性可以用来识别meta元素值取值的系统或方案。
 </metadata>
 
 
-''下面的例子显示metadata当局发布的一个标识符。'' 
+下例显示metadata当局发布的一个标识符。
 
 <package version="3.0" 
          unique-identifier="pub-id"
@@ -1076,7 +1077,7 @@ link元素引用metadata记录时，如果有冲突，优先级必须给予定�
 
 例子
 
-''下面的例子说明link元素用于关联出版物的三个metadata资源：一个ONIX记录、一个XMP记录和一个到信息网页的link。注意，由于foaf不是[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs 预先定义的前缀predefined prefix]，使用了metadata扩展机制[http://idpf.org/epub/301/spec/epub-publications.html#attrdef-package-prefix metadata extensibility mechanism]来联系词汇表。'' 
+下例说明link元素用于关联出版物的三个metadata资源：一个ONIX记录、一个XMP记录和一个到信息网页的link。注意，由于foaf不是[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs 预先定义的前缀predefined prefix]，使用了metadata扩展机制[http://idpf.org/epub/301/spec/epub-publications.html#attrdef-package-prefix metadata extensibility mechanism]来联系词汇表。
 
 <package … prefix="foaf: http://xmlns.com/foaf/spec/">
     <metadata>
@@ -1191,7 +1192,7 @@ manifest不是自引用的：它不能够包含指向包文件自己的item。
 
 例子
 
-''下面的例子说明只含有核心媒体类型资源的manifest。''
+下例说明只含有核心媒体类型资源的manifest。
 
 <manifest>
     <item id="nav" 
@@ -1241,8 +1242,8 @@ manifest不是自引用的：它不能够包含指向包文件自己的item。
 </manifest>
 
 
-''下面的例子说明含有两个外来资源的manifest，因此需要使用[http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifestfallback chain mechanism]来提供备选内容。fallback链以核心媒体类型结束。
-[http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifestfallback chain mechanism]''
+下例说明含有两个外来资源的manifest，因此需要使用[http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifestfallback chain mechanism]来提供备选内容。fallback链以核心媒体类型结束。
+[http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifestfallback chain mechanism]
 
 <manifest>
     <item id="item1" 
@@ -1375,7 +1376,7 @@ itemref元素的linear属性说明spine里面所引用的项目被设置为主(y
 
 例子
 
-''下面的例子说明spine元素和上面的manifest例子[http://idpf.org/epub/301/spec/epub-publications.html#example-manifest-cmt（manifest example above]。''
+下例说明spine元素和上面的manifest例子[http://idpf.org/epub/301/spec/epub-publications.html#example-manifest-cmt（manifest example above]。
 
 <spine page-progression-direction="ltr">
     <itemref idref="intro"/>
@@ -1669,7 +1670,7 @@ space = #x20 ;
 whitespace = (#x20 | #x9 | #xD | #xA) ;   
 
 
-''下面的例子说明用prefix属性声明foaf（朋友的朋友）的前缀以及DBPedia(dbp)。''
+下例说明用prefix属性声明foaf（朋友的朋友）的前缀以及DBPedia(dbp)。
 
 <package … 
 
@@ -1703,7 +1704,7 @@ reference	=	? irelative-ref ? ;	/* as defined in [RFC3987] */
 
 property数据类型，衍生自CURIE数据类型，是CURIE的子集。 CURIE定义在[http://idpf.org/epub/301/spec/epub-publications.html#refRDFa [RDFa10]]。
 
-''下面的例子显示由前缀dcterms和modified引用构成的属性值。''
+下例显示由前缀dcterms和modified引用构成的属性值。
 
 <meta property="dcterms:modified">2011-01-01T12:00:00Z</meta>
 
@@ -1716,7 +1717,7 @@ http://purl.org/dc/terms/modified
 
 当一个前缀从属性值里被省略掉，所表达的引用表示来自默认词汇[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab default vocabulary]的术语。
 
-''下面的例子显示属性值从[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab default vocabulary]得到。'' 
+下例显示属性值从[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab default vocabulary]得到。 
 
 <meta … property="role">aut</meta>
 
@@ -2028,15 +2029,15 @@ title-type属性
 
 例子：
 
-''下面的例子显示一个代表EPUB导航文件的manifest的item元素。'' 
+下例显示一个代表EPUB导航文件的manifest的item元素。
 
 <item properties="nav" id="c1" href="c1.xhtml" media-type="application/xhtml+xml" />
 
-''下面的例子显示一个代表出版物封面图像的manifest的item元素。'' 
+下例显示一个代表出版物封面图像的manifest的item元素。
 
 <item properties="cover-image" id="ci" href="cover.svg" media-type="image/svg+xml" />
 
-''下面的例子显示一个代表脚本化内容文件的manifest的item元素，内容文件也含有嵌入的MathML。''
+下例显示一个代表脚本化内容文件的manifest的item元素，内容文件也含有嵌入的MathML。
 
 <item properties="scripted mathml" id="c2" href="c2.xhtml" media-type="application/xhtml+xml" />
 
@@ -2066,7 +2067,7 @@ title-type属性
 
 例子：
 
-''下面的例子说明一副两页的地图如何在spine里进行指明。'' 
+下例说明一副两页的地图如何在spine里进行指明。
 
 <spine>
 	<itemref idref="title"/>
