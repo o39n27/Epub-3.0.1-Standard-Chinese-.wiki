@@ -929,14 +929,16 @@ refines元素视被表达的元数据类型是可选的。如果被省略，meta
 
 scheme属性可以用来识别meta元素值取值的系统或方案。 
 
-下例说明怎样把subexpression加到creator来指明它代表作者。scheme指明值取自MARC relators术语。
+下例说明怎样把subexpression加到creator来指明它代表作者。scheme指明值取自MARC relators术语。   
 
+```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
     <dc:creator id="creator">Haruki Murakami</dc:creator>
     <meta refines="#creator" property="role" scheme="marc:relators" id="role">aut</meta>
     …
 </metadata>
+```
 
 如果不认识scheme的属性值，阅读系统就应该把元素的值处理为字符串。
 
@@ -1005,78 +1007,69 @@ scheme属性可以用来识别meta元素值取值的系统或方案。
 
 ```
 
-### meta元素 (OPF2) [废弃] 
-[http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 OPF2]定义的meta元素已经废弃、被新的meta元素所取代，但可以加为metadata的备选、可重复子元素，用作向前兼容。 
+### OPF2的meta元素[已废弃]  
+
+[OPF2]( http://idpf.org/epub/301/spec/epub-publications.html#refOPF2)定义的meta元素已经废弃、被新的meta元素所取代，但可以加为metadata的备选、可重复子元素，用作向前兼容。 
 
 EPUB3阅读系统必须忽略此元素。
 
-### link元素 
-link元素用于关联资源和出版物，比如元数据记录。
+### link元素  
 
+link元素用于关联资源和出版物的给定rendition，比如元数据记录。
 
-元素名称
+>    元素名称
 
-   link
+>       link
 
+>    用法
 
-用法
+>       metadata的子元素，可重复。
 
-   metadata的子元素，可重复。
+>    属性   
 
-
-属性
-   href [要求]
+>       href [要求]
 
       对资源的绝对或相对IRI引用[http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987 RFC3987]。
 
-   rel [要求]
+>       rel [要求]
 
-      空格隔开的属性值列表。
+>          空格隔开的属性值列表。
 
+>       id[可选]
 
-   id[可选]
+>    本元素的ID，必须全文唯一。  
+ 
+>       refines [可选]  
 
-      本元素的ID（[http://idpf.org/epub/301/spec/epub-publications.html#refXML XML]），必须全文唯一。 
+识别本元素添加的表达或资源。本属性的值必须是指向它所描述的资源或元素的相对IRI（[http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987 RFC3987]）。 
 
+>       如果refines元素被省略了，表达式用于整个EPUB出版物。  
 
-   refines [可选]
+>       media-type [可选]  
 
-      识别本元素添加的表达或资源。本属性的值必须是指向它所描述的资源或元素的相对IRI[http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987 RFC3987]。 
+媒体类型[RFC2046]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)，指定本链接所引用的资源类型、格式。 
 
-      如果refines元素被省略了，表达式用于整个EPUB出版物。  
+>       内容模式
 
-
-
-   media-type [可选]
-
-      媒体类型[http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046 RFC2046]，指定本链接所引用的资源类型、格式。 
-
-内容模式
-
-   空
-
+>          空
 
 metadata元素可以包含0或多个link元素。
 
+link元素的href属性确定资源的位置——在容器文件里可选——rel属性定义资源的性质(即它与定义在refines属性的出版物或属性的关系)。不需要阅读系统获取这些资源的位置。要了解本规范承认的资源类型清单，请参看[Metadata link Properties](http://idpf.org/epub/301/spec/epub-publications.html#sec-link-rel-values)。 
 
-link元素的href属性确定资源的位置——在容器文件里可选——rel属性定义资源的性质(即它与定义在refines属性的出版物或属性的关系)。不需要阅读系统获取这些资源的位置。要了解本规范承认的资源类型清单，请参看[http://idpf.org/epub/301/spec/epub-publications.html#sec-link-rel-values Metadata link Properties]。 
+不得把link元素的href属性所确定的资源列在[manifest]( http://idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)里。
 
+link元素引用metadata记录时，如果有冲突，优先采纳定义在包文件metadata元素里面的嵌入元数据。
 
-link元素的href属性确定的资源不得表达为[http://idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem manifest]里面的item。
-
-
-link元素引用metadata记录时，如果有冲突，优先级必须给予定义在包文件的metadata元素。
-
-
-当引用的资源应用到另一个metadata项，可以附上refines可选项（也就是把XML签名[http://idpf.org/epub/301/spec/epub-publications.html#refXMLDSIGCORE XML DSIG Core]附加到一个metadata）。在没有这个属性的时候，资源应用到整个出版物。 
+当引用的资源应用到另一个metadata项，可以附上refines可选项（也就是把XML签名[XML DSIG Core]( http://idpf.org/epub/301/spec/epub-publications.html#refXMLDSIGCORE)附加到一个metadata）。在没有这个属性的时候，资源应用到整个出版物。 
 
 如果不认识rel属性所定义的资源关系，阅读系统应该忽略这个link元素。 
 
-
 例子
 
-下例说明link元素用于关联出版物的三个metadata资源：一个ONIX记录、一个XMP记录和一个到信息网页的link。注意，由于foaf不是[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs 预先定义的前缀predefined prefix]，使用了metadata扩展机制[http://idpf.org/epub/301/spec/epub-publications.html#attrdef-package-prefix metadata extensibility mechanism]来联系词汇表。
+下例说明link元素用于关联出版物的三个metadata资源：一个ONIX记录、一个XMP记录和一个到信息网页的link。注意，由于foaf不是[预先定义的前缀（predefined prefix）]( http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)，使用了metadata扩展机制[metadata extensibility mechanism]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-package-prefix)来联系词汇表。   
 
+```
 <package … prefix="foaf: http://xmlns.com/foaf/spec/">
     <metadata>
         … 
@@ -1087,30 +1080,28 @@ link元素引用metadata记录时，如果有冲突，优先级必须给予定�
     </metadata> 
     …
 </package>
+```
 
 ### manifest元素 
 manifest元素为构成EPUB出版物的出版物资源提供一个详细清单，每个资源一个item元素。
 
-元素名称
+>    元素名称
 
-  manifest
+>      manifest
 
+>    用法
 
-用法
+>      package要求的二级子元素，位于metadata之后。 
 
-  package要求的二级子元素，位于metadata之后。 
+>    属性
 
+>      id[可选]
 
-属性
+     本元素的ID（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），必须全文唯一。 
 
-  id[可选]
+>     内容模式
 
-     本元素的ID[http://idpf.org/epub/301/spec/epub-publications.html#refXML XML]，必须全文唯一。 
-
- 内容模式
-
-   一个或多个item元素
-
+>       一个或多个item元素
 
 >    注意
 >    本规范支持国际化的资源命名，所有引用出版物资源的元素和属性都接受IRI和它们的值。  
