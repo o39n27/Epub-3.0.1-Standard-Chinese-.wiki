@@ -545,7 +545,7 @@ Rendition不同，标示符也得要不同。
 
 >        id[可选]
 
->           本元素的ID[XML]，必须全文唯一。 
+>           本元素的ID（XML），必须全文唯一。 
 
 >        xml:lang[可选]  
 
@@ -749,7 +749,7 @@ DCMES的language元素定义给定Rendition内容的语言。
 
 >        文本
 
-     * xml:lang和dir属性只允许加于下列元素： contributor, coverage, creator, description, publisher, relation, rights 和subject.
+* xml:lang和dir属性只允许加于下列元素： contributor, coverage, creator, description, publisher, relation, rights 和subject.
 
 不同的rendition可以有不同的可选元数据。  
 
@@ -862,62 +862,70 @@ DCMES type元素
 
 type元素用于表明给定的出版物是某个特殊类型(例如：EPUB格式打包的注释或字典)。
 
-和本元素一同使用的注册信息，IDPF维护有专门链接：http://www.idpf.org/epub/vocab/package/types .
-› 3.4.7 The meta Element
+和本元素一同使用的注册信息，IDPF维护有专门链接：http://www.idpf.org/epub/vocab/package/types . 
 
 ### meta元素  
 meta元素提供包含包元数据的一般手段，对包、内容，以及该元数据细化的主元数据进行表达是允许的。
 
-元素名称
+>     元素名称
 
-  meta
+>       meta
 
+>     用法
 
-用法
+>       metadata的子元素，可重复。
 
-  metadata的子元素，可重复。
+>     属性
 
+>       property [要求]  
 
-属性
+一个[property](http://idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)（属性）  
 
-  property [要求]
+详情请看词汇关联机制（[Vocabulary Association Mechanisms](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-assoc)）
 
-    一个属性（[http://idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype property]）
+>       refines [取决于上下文]  
 
-    详情请看词汇关联机制（[Vocabulary Association Mechanisms]( http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-assoc)）
+确定由本元素增加的表达或资源。本属性的值必须是相对的IRI[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)，指向它所描述的资源或元素。  
 
-  refines [取决于上下文]
+refines元素视被表达的元数据类型是可选的。如果被省略，meta元素定义主表达式[（primary expression)]( http://idpf.org/epub/301/spec/epub-publications.html#primary-expression)。  
 
-    确定由本元素增加的表达或资源。本属性的值必须是相对的IRI[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)，指向它所描述的资源或元素。 
+>       id[可选]
 
-    refines元素视被表达的元数据类型是可选的。如果被省略，meta元素定义主表达式[（primary expression)]( http://idpf.org/epub/301/spec/epub-publications.html#primary-expression)。  
+>          本元素的ID（XML），必须全文唯一。 
 
-  id[可选]
+>       scheme [可选]  
 
-    本元素的ID[XML]，必须全文唯一。 
+[property]( http://idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)数据类型的值，表明元素值所出之源。 
 
-  scheme [可选]
+>        xml:lang[可选]  
 
-    [http://idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype property]数据类型的值，表明元素值所出之源。 
+如[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)的2.12节[Language Identification](http://www.w3.org/TR/REC-xml/#sec-lang-tag)所定义的，为内容、为携带元素及子元素的属性值指定语言。
 
-内容模式
+>        dir[可选]
 
-   文本
+>           为内容、为携带元素及子元素的属性值指定基本文本方向。  
 
+本属性让位于使用[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)确定的固有方向。
+
+>           许可值为ltr（从左到右）或rtl。  
+
+>        内容模式
+
+>          文本
 
 每个meta元素定义一个metadata表达式，其中property属性定义该表达式里所作的声明，而元素的文本内容表达断言。 
 
 本规范定义了两类可以用meta元素来定义的metadata表达式：  
 
-*   主表达式，由meta元素定义的表达式建立EPUB出版物的某个方面。省略掉refines属性的meta元素定义主表达式。
+*   主表达式，由meta元素定义的表达式建立[EPUB出版物](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-epub-publication)的某个方面。省略掉refines属性的meta元素定义主表达式。
 *   次表达式，由meta元素定义的表达式增加表达式的意义，或其refines属性引用的资源。例如，次表达式可以通过表达一个媒体剪辑的时长来细化它，或通过定义人的角色来细化作者或贡献人。 
     次表达式不限于细化主表达式和资源；它们可以用来细化其它的次表达式，由此生成信息链。
 
 >    注意：
->    所有的[http://idpf.org/epub/301/spec/epub-publications.html#refDCMES DCMES]元素都是主表达式，并且允许用meta元素次表达式进行细化。
+>    所有的[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)元素都是主表达式，并且允许用meta元素次表达式进行细化。
 
 
-本规范为property属性保留了一组词汇[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs reserves a set of vocabularies]，但是任何词汇表的术语，只要是为词汇声明了前缀[http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr prefix is declared]，都可以使用。
+本规范为property属性保留了一组词汇[reserves a set of vocabularies]( http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)，但是任何词汇表的术语，只要是为词汇声明了前缀[prefix is declared]( http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)，都可以使用。
 
 scheme属性可以用来识别meta元素值取值的系统或方案。 
 
@@ -930,24 +938,22 @@ scheme属性可以用来识别meta元素值取值的系统或方案。
     …
 </metadata>
 
-
 如果不认识scheme的属性值，阅读系统就应该把元素的值处理为字符串。
 
 如果meta元素的property属性定义了阅读系统不认识的表达式，就应该忽略所有的meta元素。遇到不认识的表达式的时候，阅读系统不得崩溃。
-为了保证[http://idpf.org/epub/301/spec/epub-publications.html#gloss-package-identifier Package Identifier]能够构造，metadata元素必须正好包含一个meta元素，为出版物定义一个[http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS DCTERMS]modified属性。 
+为了保证[Rendition Identifier]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-package-identifier)能够构造，metadata元素必须正好包含一个meta元素，为出版物定义一个[DCTERMS]( http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)的modified属性。 
 
 还可以另外加modified属性，但是它们必须具有不同的主体(也就是说，它们必须包含refines属性，指向某个元素或资源)。
 
-
 每个meta元素都必须表达一个值，其长度在空格规范化之后至少是一个字符。 
 
-除非某个单独属性明确定义空格规范化的算法，阅读系统在进一步处理meta元素值之前，必须按照[http://idpf.org/epub/301/spec/epub-publications.html#refXML XML]规范裁剪它们前后的空格。 
+除非某个单独属性明确定义空格规范化的算法，阅读系统在进一步处理meta元素值之前，必须按照[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)规范裁剪它们前后的空格。 
  
-
 例子
 
-下例代表一组更完整的、典型的出版物将包含的metadata组。
- 
+下例代表一组更完整的、典型的Rendition将包含的metadata组。  
+
+``` 
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     …
     <dc:identifier id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
@@ -972,10 +978,11 @@ scheme属性可以用来识别meta元素值取值的系统或方案。
     <meta property="dcterms:modified">2011-01-01T12:00:00Z</meta>
     
 </metadata>
+```
 
+下例显示metadata当局发布的一个标识符。  
 
-下例显示metadata当局发布的一个标识符。
-
+```
 <package version="3.0" 
          unique-identifier="pub-id"
          xmlns="http://www.idpf.org/2007/opf">
@@ -995,6 +1002,8 @@ scheme属性可以用来识别meta元素值取值的系统或方案。
         …
     </Signature>
 </signatures>
+
+```
 
 ### meta元素 (OPF2) [废弃] 
 [http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 OPF2]定义的meta元素已经废弃、被新的meta元素所取代，但可以加为metadata的备选、可重复子元素，用作向前兼容。 
