@@ -39,7 +39,7 @@ item元素表示出版物资源
 
 >         media-overlay [可选]
 
-      IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），指定本item所描述资源的[ (Media Overlay Document)媒体叠加文件]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-media-overlay-document)。
+IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），指定本item所描述资源的媒体叠加文件[ (Media Overlay Document)]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-media-overlay-document)。
 
 更多信息请看[Packaging]( http://idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-package)。
 
@@ -49,13 +49,13 @@ item元素表示出版物资源
 
 manifest里面的每个item元素通过自己的href属性提供的IRI指定一个出版物资源。IRI可以是绝对的，也可以是相当的。对相对IRI，阅读系统在把它们变成绝对IRI时，必须用包文件的IRI作为基础。因此产生的绝对IRI在整个manifest范围内必须是唯一的。
 
-所有的出版物资源，不论是EPUB容器所含的，还是远程的，都必须引自manifest。关于具体媒体类型资源的位置要求，请参看[http://idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations Publication Resource Locations]。
+所有的出版物资源，不论是EPUB容器所含的，还是远程的，都必须引自manifest。关于具体媒体类型资源的位置要求，请参看[Publication Resource Locations]( http://idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)。
 
-由item元素指定的出版物资源，必须符合由media-type属性提供的MIME媒体类型推定出来的适用规范。核心媒体类型（[http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-cmt Core Media Type Resources]）必须使用[http://idpf.org/epub/301/spec/epub-publications.html#tbl-core-media-types EPUB Core Media Types]指定的媒体类型。
+由item元素指定的出版物资源，必须符合由media-type属性提供的MIME媒体类型推定出来的适用规范。核心媒体类型（[Core Media Type Resources]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-cmt)）必须使用[EPUB Core Media Types]( http://idpf.org/epub/301/spec/epub-publications.html#tbl-core-media-types)指定的媒体类型。
 
-所有的外来资源[http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-foreign Foreign Resources]都必须按照[http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow Restrictions and Fallbacks]定义的提供fallback。
+所有的外来资源[Foreign Resources]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-foreign)都必须按照[Restrictions and Fallbacks]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)定义的提供fallback。
 
-所有资源都必须按照[http://idpf.org/epub/301/spec/epub-publications.html#sec-item-property-values Manifest item Properties]里面的定义，通过item元素[properties](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-item-properties)属性来声明适用的元数据。用nav属性声明正好一个item，作为出版物导航文件（[EPUB Navigation Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav)）。 
+所有资源都必须按照[Manifest item Properties]( http://idpf.org/epub/301/spec/epub-publications.html#sec-item-property-values)里面的定义，通过item元素[properties](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-item-properties)属性来声明适用的元数据。用nav属性声明正好一个item，作为出版物导航文件（[EPUB Navigation Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav)）。 
 
 阅读系统必须忽略所有它们不认识的描述性元数据属性。
 
@@ -136,8 +136,9 @@ manifest不是自引用的：它不能够包含指向包文件自己的item。
 </manifest>
 ```
 
->         注
->         properties属性的使用也可以参考[Manifest item properties]( http://idpf.org/epub/301/spec/epub-publications.html#examples-item-properties)的例子。
+>         注  
+
+properties属性的使用也可以参考[Manifest item properties]( http://idpf.org/epub/301/spec/epub-publications.html#examples-item-properties)的例子。
 
 ### spine元素  
 
@@ -155,30 +156,30 @@ manifest不是自引用的：它不能够包含指向包文件自己的item。
 
 >       id[要求]
 
-本元素的ID[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)，必须全文唯一。  
+本元素的ID（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），必须全文唯一。  
 
 >       toc [可选]
 
-IDREF[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)，为manifest定义取代NCX的item。
+IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），为manifest定义取代NCX的item。
 更多信息请参看[Superseded]( http://idpf.org/epub/301/spec/epub-publications.html#ncx-superseded NCX)。
 
 >       page-progression-direction [可选]
 
 >          出版物内容流动的全局方向。  
 >          许可的值所ltr（从左到右）、rtl和default.
->          当指定值为default的时候，作者不说明优先级，阅读系统可以选择渲染方向。当该属性没有确定的时候，要假定值为default。 
+>          当指定值为default的时候，作者不说明优先级，阅读系统可以选择渲染方向。
+>          当该属性没有确定的时候，要假定值为default。 
 
 >       内容模式
 
-     一个或者多个[itemref]( http://idpf.org/epub/301/spec/epub-publications.html#elemdef-spine-itemref)元素[要求]
+一个或者多个[itemref]( http://idpf.org/epub/301/spec/epub-publications.html#elemdef-spine-itemref)元素[要求]
 
 spine表示manifest所列出版物资源的有序子集，没有引用的内容项目是有引用项目的补充。  
 
 阅读系统必须提供手段按照spine定义的顺序渲染出版物，包括：1)将spine里面的第一个主要(linear='yes') item作为出版物主阅读顺序的开始；且，2)按照spine所给的顺序渲染接下来的项目。 
 
 >          注：
->          尽管page-progression-direction属性设定了出版物的全局流动方向，单个内容文件或内容文件的部分可以覆盖这个设置
->          (如通过CSS的direction和writing-mode属性)。阅读系统也可以提供覆盖默认方向的机制(例如，允许使用可选样式表的按钮和设置）。
+>          尽管page-progression-direction属性设定了出版物的全局流动方向，单个内容文件或内容文件的部分可以覆盖这个设置(如通过CSS的direction和writing-mode属性)。阅读系统也可以提供覆盖默认方向的机制(例如，允许使用可选样式表的按钮和设置）。
 
 NCX被取代
 
