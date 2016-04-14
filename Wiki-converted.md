@@ -1027,9 +1027,9 @@ link元素用于关联资源和出版物的给定rendition，比如元数据记�
 
 >    属性   
 
->       href [要求]
+>       href [要求]  
 
-      对资源的绝对或相对IRI引用[http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987 RFC3987]。
+对资源的绝对或相对IRI引用[RFC3987]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)。
 
 >       rel [要求]
 
@@ -1041,7 +1041,7 @@ link元素用于关联资源和出版物的给定rendition，比如元数据记�
  
 >       refines [可选]  
 
-识别本元素添加的表达或资源。本属性的值必须是指向它所描述的资源或元素的相对IRI（[http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987 RFC3987]）。 
+识别本元素添加的表达或资源。本属性的值必须是指向它所描述的资源或元素的相对IRI（[RFC3987]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）。 
 
 >       如果refines元素被省略了，表达式用于整个EPUB出版物。  
 
@@ -1083,7 +1083,8 @@ link元素引用metadata记录时，如果有冲突，优先采纳定义在包�
 ```
 
 ### manifest元素 
-manifest元素为构成EPUB出版物的出版物资源提供一个详细清单，每个资源一个item元素。
+
+manifest元素为构成给定Rendition的出版物资源提供一个详细清单，每个资源一个item元素。
 
 >    元素名称
 
@@ -1095,64 +1096,65 @@ manifest元素为构成EPUB出版物的出版物资源提供一个详细清单�
 
 >    属性
 
->      id[可选]
+>      id[可选]  
 
-     本元素的ID（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），必须全文唯一。 
+本元素的ID（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），必须全文唯一。 
 
 >     内容模式
 
->       一个或多个item元素
+>       一个或多个item元素[要求]
 
 >    注意
 >    本规范支持国际化的资源命名，所有引用出版物资源的元素和属性都接受IRI和它们的值。  
 >   为了兼容旧的只接受URI的阅读系统，资源名称只限于ASCII字符组。
 
-### item元素 
+### item元素   
+
 item元素表示出版物资源
 
+>     元素名称
 
-元素名称
+>        item
 
-   item
+>     用法
 
+>        metadata的子元素，可重复。
 
-用法
+>     属性
 
-   metadata的子元素，可重复。
+>        id[要求]
 
+本元素的ID[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)，必须全文唯一。 
 
-属性
+>        href [要求]  
 
+指定本item所描述的出版物资源位置的IRI[RFC3987]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)。
 
-   id[要求]
+>        media-type [要求]
 
-      本元素的ID[[http://idpf.org/epub/301/spec/epub-publications.html#refXML XML]]，必须全文唯一。 
+指定本item所描述出版物资源的资源类型、格式[RFC2046]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)。
 
-   href [要求]
+>         fallback [有条件的要求]
 
-      指定本item所描述的出版物资源位置的IRI[[http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987 RFC3987]]。
+为非核心媒体类型定义备选的IDREF[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)。
 
-   media-type [要求]
+更多信息请看[Manifest Fallbacks]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)。
 
-      指定本item所描述出版物资源的资源类型、格式[http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046 RFC2046]。
+>           properties [可选]
 
-   fallback [有条件的要求]
+空格隔开的[property]( http://idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)值列表。
 
-      为非核心媒体类型定义备选的IDREF[[http://idpf.org/epub/301/spec/epub-publications.html#refXML XML]]。
-      更多信息请看[http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest Manifest Fallbacks]。
+本规范的属性组：[Manifest item Properties]( http://idpf.org/epub/301/spec/epub-publications.html#sec-item-property-values).
 
-   properties [可选]
+>         media-overlay [可选]
 
-      空格隔开的[http://idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype property]值列表。
-      本规范的属性组：[http://idpf.org/epub/301/spec/epub-publications.html#sec-item-property-values Manifest item Properties].
+      IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），指定本item所描述资源的[ (Media Overlay Document)媒体叠加文件]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-media-overlay-document)。
 
-   media-overlay [可选]
+更多信息请看[Packaging]( http://idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-package)。
 
-      IDREF[[http://idpf.org/epub/301/spec/epub-publications.html#refXML XML]]，指定本item所描述资源的[http://idpf.org/epub/301/spec/epub-publications.html#gloss-media-overlay-document (Media Overlay Document)媒体叠加文件].
-      更多信息请看[http://idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-package Packaging]
-内容模式
+>         内容模式
 
-   空
+>            空
 
 
 manifest里面的每个item元素通过自己的href属性提供的IRI指定一个出版物资源。IRI可以是绝对的，也可以是相当的。对相对IRI，阅读系统在把它们变成绝对IRI时，必须用包文件的IRI作为基础。因此产生的绝对IRI在整个manifest范围内必须是唯一的。
