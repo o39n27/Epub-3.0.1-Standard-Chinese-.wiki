@@ -174,23 +174,25 @@ IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)）�
 
 一个或者多个[itemref]( http://idpf.org/epub/301/spec/epub-publications.html#elemdef-spine-itemref)元素[要求]
 
-spine表示manifest所列出版物资源的有序子集，没有引用的内容项目是有引用项目的补充。  
+spine表示manifest所列出版物资源的有序子集，为给定的rendition提供默认的阅读顺序。  
 
-阅读系统必须提供手段按照spine定义的顺序渲染出版物，包括：1)将spine里面的第一个主要(linear='yes') item作为出版物主阅读顺序的开始；且，2)按照spine所给的顺序渲染接下来的项目。 
+阅读系统必须提供手段按照spine定义的顺序渲染rendition，包括：1），将spine里面的第一个主要itemref作为默认阅读顺序的开始；2），按照spine所给的顺序渲染接下来的项目。 
+彼此连接？组成？spine里面的？EPUB内容文件的全部EPUB内容文件，自身必须列在spine里【All EPUB Content Documents that are linked to from EPUB Content Documents in the spine MUSTthemselves be listed in the spine.】。连接的文件包括引用自a元素以及area元素的href属性，也包括脚本链接（比如使用DOM事件和/或表格元素（form elements）。彼此连接？组成？spine里面的？EPUB内容文件的全部EPUB导航文件，无论导航文件是否含在spine元素里，也必须列在spine里【All EPUB Content Documents linked to from the EPUB Navigation Document MUST be listed in the spine, as well, regardless of whether the Navigation Document has been included in the spine.】。列出连接文件的要求得递归应用（即，所有的连接？组成？spine里面的？内容文件的全部也得列出，如此等等）。 
 
->          注：
->          尽管page-progression-direction属性设定了出版物的全局流动方向，单个内容文件或内容文件的部分可以覆盖这个设置(如通过CSS的direction和writing-mode属性)。阅读系统也可以提供覆盖默认方向的机制(例如，允许使用可选样式表的按钮和设置）。
+尽管page-progression-direction属性设定了出版物的全局流动方向，单个内容文件或内容文件的部分可以覆盖这个设置(如通过CSS的direction和writing-mode属性)。阅读系统也可以提供覆盖默认方向的机制(例如，允许使用可选样式表的按钮和设置）。
+阅读系统必须忽略XHTML Content Documents里pre-paginated定义的页面进行方向。page-progression-direction属性定义从一个固定页面到下一个固定页面的方向。 
 
-NCX被取代
+### NCX被取代
 
-[OPF2](http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 )里定义的NCX为EPUB的导航文件所取代了。为了向前兼容的目的，EPUB出版物可以包含NCX，但是EPUB3阅读系统必须优选导航文件、舍弃NCX。
+[OPF2](http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 )里定义的NCX为EPUB的导航文件所取代了。为了向前兼容的目的，EPUB出版物可以包含NCX，但是EPUB3阅读系统必须忽略NCX。
 
 >         注：
->         由于EPUB2的NCX和EPUB3的导航文件采用不同的机制确定包文件(分别是toc属性和manifest清单里item元素的nav属性)，它们可以在EPUB3出版物里不冲突地共存。
+>         由于EPUB2的NCX和EPUB3的导航文件采用不同的机制确定包文件(分别是toc属性  
+>         和manifest清单里item元素的nav属性)，它们可以在EPUB3出版物里不冲突地共存。
 
 ### itemref元素 
 
-spine的itemref子元素表达出版物资源（典型的EPUB内容文件）的顺序列表。itemref元素的次序定义出版物的默认阅读顺序。
+spine的itemref子元素表达出版物资源（典型的EPUB内容文件）的顺序列表。itemref元素的次序定义出版物给定rendition的默认阅读顺序。
 
 >          元素名称
 
@@ -204,7 +206,8 @@ spine的itemref子元素表达出版物资源（典型的EPUB内容文件）的�
 
 >            idref [要求]
 
->                  IDREF，定义manifest的item。
+对manifest的[item]( http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-package-item) 
+加以标示的IDREF（[XML(http://www.idpf.org/epub/301/spec/epub-publications.html#refXML)），。
  
 >            linear [可选]
 
