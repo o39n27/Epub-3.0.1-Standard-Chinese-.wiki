@@ -184,7 +184,7 @@ spine表示manifest所列出版物资源的有序子集，为给定的rendition�
 
 ### NCX被取代
 
-[OPF2](http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 )里定义的NCX为EPUB的导航文件所取代了。为了向前兼容的目的，EPUB出版物可以包含NCX，但是EPUB3阅读系统必须忽略NCX。
+[OPF2](http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 )里定义的NCX为EPUB的导航文件（[EPUB Navigation Documeent）(http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)）所取代了。为了向前兼容的目的，EPUB出版物可以包含NCX，但是EPUB3阅读系统必须忽略NCX。
 
 >         注：
 >         由于EPUB2的NCX和EPUB3的导航文件采用不同的机制确定包文件(分别是toc属性  
@@ -192,7 +192,7 @@ spine表示manifest所列出版物资源的有序子集，为给定的rendition�
 
 ### itemref元素 
 
-spine的itemref子元素表达出版物资源（典型的EPUB内容文件）的顺序列表。itemref元素的次序定义出版物给定rendition的默认阅读顺序。
+spine的itemref子元素表达出版物资源（尤其是EPUB内容文件）的顺序列表。itemref元素的次序定义出版物给定rendition的默认阅读顺序。
 
 >          元素名称
 
@@ -238,7 +238,8 @@ b) 另一个类型的出版物资源，且不论它是核心媒体类型资源�
 >               注
 >               虽然EPUB出版物里要求有EPUB导航文件，在spine则是可选的。
 
-itemref元素的linear属性说明spine里面所引用的项目被设置为主(yes)还是辅助(no)。本属性可用来使阅读系统把主体内容的表达从辅助内容区分开来。例如，辅助内容可以显示在弹出窗口，或者从有声渲染里省略掉。
+itemref元素的linear属性说明spine里面所引用的项目被设置为主(yes)还是辅助(no)。每个rendition至少需要有一个主itemref。本属性可用来使阅读系统把主体内容的表达从辅助内容区分开来。例如，辅助内容可以显示在弹出窗口，或者从有声渲染里省略掉。
+阅读系统应该让用户能够控制是否把非线性内容以默认的阅读顺序进行渲染。
 
 所有可应用的描述性元数据属性，比如那些定义在[Spine itemref Properties](http://idpf.org/epub/301/spec/epub-publications.html#sec-itemref-property-values)里的，都应该通过properties属性加以声明。 
 
@@ -267,7 +268,7 @@ OPF2的guide元素被废弃了，代之以EPUB导航文件的landmarks特性。�
 为了向前兼容EPUB2阅读系统，作者可以在包文件里包括guide元素。如果EPUB导航文件含有landmarks特性，EPUB3阅读系统必须忽略EPUB3里面提供的guide元素。
 
 ### bindings元素 
-对于本规范不支持的媒体类型，bindings元素为它们定义一组定制的操作（a set of custom handlers)。
+对于本规范不支持的媒体类型，bindings元素为它们定义一组定制的操柄（a set of custom handlers)。
 
 >     元素名称
 
@@ -296,7 +297,8 @@ bindings元素的每个mediaType子元素为出版物的[XHTML Content Documents
 
 src
 
-其值必须是指向资源的IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）(就是object元素的data属性值)。
+其值必须是指向资源的IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）(就是object元素的data属性值)。  
+
 type
 
     其值必须是资源媒体类型(就是object元素的media-type属性值)。 
@@ -309,13 +311,14 @@ type
 <object data="horse.ogg" media-type="audio/ogg"/>
     <param name="autoplay" value="false">
 </object>
-        ```
 
-将导致下面的查询字符串在处理后被发送给XHTML Content Document的操作：
+```
+
+将导致下面的查询字符串在处理后被发送给XHTML Content Document操柄：
 
 src=horse.ogg&type=audio/ogg&autoplay=false
 
-生成的查询字符串里面所有的IRI保留字符，包括<, >, ", 空格, {, }, |, \, ^ 和 `都必须根据[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)来编码、解码。
+生成的查询字符串里面所有的IRI保留字符，包括\<，\>，\"，空格，\{，\}，\|，\\，\^和\`都必须根据[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)来编码、解码。
 
 引用交由bindings元素处理的媒体类型的object元素，只在spine引用的XHTML内容文件里对它们进行处理(也就是，在[container-constrained scripting contexts](http://idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-models)里忽略它们)。
 
@@ -323,8 +326,7 @@ src=horse.ogg&type=audio/ogg&autoplay=false
 
 下面的部分例子表明怎样利用bindings来提供一个幻灯片。
 
-考虑具有下面包文件的出版物：  
-
+考虑具有下面包文件的EPUB出版物的Rendition：  
 ```
 <package …>
     …
@@ -351,9 +353,10 @@ src=horse.ogg&type=audio/ogg&autoplay=false
     </bindings>
     …
 </package>
+
 ```
 
-以及content.xhtml文件里面下面的内容：
+以及content.xhtml文件里面下面的内容：  
 
 ```
 <html …>
@@ -369,8 +372,8 @@ src=horse.ogg&type=audio/ogg&autoplay=false
         </object>
         …
     </body>
-</html>
-```
+</html>  
+
 
 以及slideshow.xml文件里面下面的内容：   
 
@@ -388,8 +391,9 @@ src=horse.ogg&type=audio/ogg&autoplay=false
 *    如果阅读系统不支持幻灯片媒体类型，但支持脚本，它能够检查包文件里面的bindings元素，来寻找脚本化备选处理。在那里它将引用含有handler的文件(impl.xhtml)。阅读系统现在可以加载这个文件来渲染幻灯片的JavaScript化的对等物（未显示源代码）。  
 *    如果阅读系统不支持幻灯片媒体类型，也不支持脚本，它将使用object元素所指定的备选图片来显示所有图片的静态组。
 
-### mediaType元素 
-mediaType元素为[Foreign Resource]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-foreign)（外来资源）媒体类型赋予一个handler（[XHTML Content Document](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）。
+### mediaType元素  
+
+mediaType元素为[Foreign Resource](http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-foreign)（外来资源）媒体类型赋予一个操柄（[XHTML Content Document](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）。
 
 >     元素名称
 
@@ -397,18 +401,18 @@ mediaType元素为[Foreign Resource]( http://idpf.org/epub/301/spec/epub-publica
 
 >     用法
 
- [bindings](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-bindings)的子元素，可重复。
+[bindings](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-bindings)的子元素，可重复。
 
 
 >     属性
 
 >        media-type [要求]
 
->           媒体类型[（RFC2046）](http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046 )，指定待操作资源的类型、格式。
+>        媒体类型[（RFC2046）](http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)，指定待操作资源的类型、格式。
 
 >        handler [要求]
 
-IDREF （[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)），标识待调用的XHTML内容文件的manifest，以操作本元素所指定的类型的内容。 
+IDREF（[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)），标识待调用的XHTML内容文件的manifest，以操作本元素所指定的类型的内容。 
  
 >     内容模式
 
