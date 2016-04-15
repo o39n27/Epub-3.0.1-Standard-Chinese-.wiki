@@ -184,7 +184,7 @@ spine表示manifest所列出版物资源的有序子集，为给定的rendition�
 
 ### NCX被取代
 
-[OPF2](http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 )里定义的NCX为EPUB的导航文件（[EPUB Navigation Documeent）(http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)）所取代了。为了向前兼容的目的，EPUB出版物可以包含NCX，但是EPUB3阅读系统必须忽略NCX。
+[OPF2](http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 )里定义的NCX为EPUB的导航文件（[EPUB Navigation Documeent](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)）所取代了。为了向前兼容的目的，EPUB出版物可以包含NCX，但是EPUB3阅读系统必须忽略NCX。
 
 >         注：
 >         由于EPUB2的NCX和EPUB3的导航文件采用不同的机制确定包文件(分别是toc属性  
@@ -385,9 +385,10 @@ src=horse.ogg&type=audio/ogg&autoplay=false
 </slides>  
 
 ```
-取决于用户的阅读系统的能力，它们将能够看见幻灯片下面的渲染之一：
-	如果阅读系统支持本地的幻灯片格式，它将按slideshow.xml滚动渲染一组图片。
-	如果阅读系统不支持幻灯片媒体类型，但支持脚本，它能够检查包文件里面的bindings元素，来寻找脚本化备选处理。在那里它将引用含有handler的文件(impl.xhtml)。阅读系统现在可以加载这个文件来渲染幻灯片的JavaScript化的对等物（未显示源代码）。
+取决于用户的阅读系统的能力，它们将能够看见幻灯片下面的渲染之一：  
+
+	如果阅读系统支持本地的幻灯片格式，它将按slideshow.xml滚动渲染一组图片。  
+	如果阅读系统不支持幻灯片媒体类型，但支持脚本，它能够检查包文件里面的bindings元素，来寻找脚本化备选处理。在那里它将引用含有handler的文件(impl.xhtml)。阅读系统现在可以加载这个文件来渲染幻灯片的JavaScript化的对等物（未显示源代码）。  
 	如果阅读系统不支持幻灯片媒体类型，也不支持脚本，它将使用object元素所指定的备选图片来显示所有图片的静态组。
 
 ### mediaType元素  
