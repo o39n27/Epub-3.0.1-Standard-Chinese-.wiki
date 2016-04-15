@@ -318,7 +318,7 @@ type
 
 src=horse.ogg&type=audio/ogg&autoplay=false
 
-生成的查询字符串里面所有的IRI保留字符，包括\<，\>，\"，空格，\{，\}，\|，\\，\^和\`都必须根据[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)来编码、解码。
+生成的查询字符串里面所有的IRI保留字符，包括\<，\>，”，空格，\{，\}，\|，\\，\^和\`都必须根据[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)来编码、解码。
 
 引用交由bindings元素处理的媒体类型的object元素，只在spine引用的XHTML内容文件里对它们进行处理(也就是，在[container-constrained scripting contexts](http://idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-models)里忽略它们)。
 
@@ -377,19 +377,18 @@ src=horse.ogg&type=audio/ogg&autoplay=false
 
 以及slideshow.xml文件里面下面的内容：   
 
-```
-<slides>
+```<slides>
     <slide src="images/Pict1.jpg" dur="3"/>
     <slide src="images/Pict2.jpg" dur="3"/>
     <slide src="images/Pict3.jpg" dur="3"/>
     <slide src="images/Pict4.jpg" dur="3"/>
-</slides>
-```
+</slides>  
 
+```
 取决于用户的阅读系统的能力，它们将能够看见幻灯片下面的渲染之一：
-*    如果阅读系统支持本地的幻灯片格式，它将按slideshow.xml滚动渲染一组图片。
-*    如果阅读系统不支持幻灯片媒体类型，但支持脚本，它能够检查包文件里面的bindings元素，来寻找脚本化备选处理。在那里它将引用含有handler的文件(impl.xhtml)。阅读系统现在可以加载这个文件来渲染幻灯片的JavaScript化的对等物（未显示源代码）。  
-*    如果阅读系统不支持幻灯片媒体类型，也不支持脚本，它将使用object元素所指定的备选图片来显示所有图片的静态组。
+	如果阅读系统支持本地的幻灯片格式，它将按slideshow.xml滚动渲染一组图片。
+	如果阅读系统不支持幻灯片媒体类型，但支持脚本，它能够检查包文件里面的bindings元素，来寻找脚本化备选处理。在那里它将引用含有handler的文件(impl.xhtml)。阅读系统现在可以加载这个文件来渲染幻灯片的JavaScript化的对等物（未显示源代码）。
+	如果阅读系统不支持幻灯片媒体类型，也不支持脚本，它将使用object元素所指定的备选图片来显示所有图片的静态组。
 
 ### mediaType元素  
 
