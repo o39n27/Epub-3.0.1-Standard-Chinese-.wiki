@@ -206,8 +206,8 @@ spine的itemref子元素表达出版物资源（典型的EPUB内容文件）的�
 
 >            idref [要求]
 
-对manifest的[item]( http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-package-item) 
-加以标示的IDREF（[XML(http://www.idpf.org/epub/301/spec/epub-publications.html#refXML)），。
+对manifest的[item](http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-package-item) 
+加以标示的IDREF（[XML](http://www.idpf.org/epub/301/spec/epub-publications.html#refXML)），。
  
 >            linear [可选]
 
