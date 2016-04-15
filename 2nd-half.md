@@ -269,42 +269,34 @@ OPF2的guide元素被废弃了，代之以EPUB导航文件的landmarks特性。�
 ### bindings元素 
 对于本规范不支持的媒体类型，bindings元素为它们定义一组定制的操作（a set of custom handlers)。
 
+>     元素名称
 
-元素名称
+>     bindings
 
-    bindings
+>     用法
 
+>         package的可选第四、第五子元素，在spine或guide后面。
 
-用法
+>     属性
 
-    package的可选第四、第五子元素，在spine或guide后面。
+>         无 
 
+>     内容模式
 
-属性
-
-    无 
-
-内容模式
-    一个或多个[mediaType](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-mediaType)元素（要求）。
-
+一个或多个[mediaType](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-mediaType)元素（要求）。
 
 package元素最多可以包含一个bindings元素。
 
-
 bindings元素给作者提供包含fallbacks的手段，否则只有靠[HTML5](http://idpf.org/epub/301/spec/epub-publications.html#refHTML5)的object元素的内在fallback机制才能够实现。bindings实现的fallbacks更加复杂。有bindings元素的时候，阅读系统必须利用bindings元素来处理那些引用了不支持的媒体类型的object元素。
 
-
-bindings元素的每个mediaType子元素为出版物的[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml XHTML Content Documents]里面引用的外来媒体类型之一定义一个专有操作。 
-
+bindings元素的每个mediaType子元素为出版物的[XHTML Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)里面引用的外来媒体类型之一定义一个专有操作。 
 
 当在处理文件的过程中遇到不支持的媒体类型的时候，阅读系统为了找到相匹配的操作，必须在bindings元素里查找handler，检查每个mediaType元素的[media-type](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-mediaType-media-type)属性(在尝试进行任何fallback处理之前)。如果找到相配的，元素的[handler](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-mediaType-handler)属性所指向的XHTML内容文件必须被实例化以取代所指向的资源。如果找不到相配的，阅读系统应该继续正常的fallback处理(例如，为object寻找内在的fallback）。
-
-
 阅读系统必须实例化指定的操作，就仿佛它是用下面的参数从object元素的data属性引用的：
 
 src
 
-    其值必须是指向资源的IRI[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)(就是object元素的data属性值)。
+其值必须是指向资源的IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）(就是object元素的data属性值)。
 type
 
     其值必须是资源媒体类型(就是object元素的media-type属性值)。 
@@ -323,11 +315,9 @@ type
 
 src=horse.ogg&type=audio/ogg&autoplay=false
 
-
 生成的查询字符串里面所有的IRI保留字符，包括<, >, ", 空格, {, }, |, \, ^ 和 `都必须根据[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)来编码、解码。
 
 引用交由bindings元素处理的媒体类型的object元素，只在spine引用的XHTML内容文件里对它们进行处理(也就是，在[container-constrained scripting contexts](http://idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-models)里忽略它们)。
-
 
 例子
 
@@ -394,41 +384,35 @@ src=horse.ogg&type=audio/ogg&autoplay=false
 ```
 
 取决于用户的阅读系统的能力，它们将能够看见幻灯片下面的渲染之一：
-
 *    如果阅读系统支持本地的幻灯片格式，它将按slideshow.xml滚动渲染一组图片。
-
 *    如果阅读系统不支持幻灯片媒体类型，但支持脚本，它能够检查包文件里面的bindings元素，来寻找脚本化备选处理。在那里它将引用含有handler的文件(impl.xhtml)。阅读系统现在可以加载这个文件来渲染幻灯片的JavaScript化的对等物（未显示源代码）。  
-
 *    如果阅读系统不支持幻灯片媒体类型，也不支持脚本，它将使用object元素所指定的备选图片来显示所有图片的静态组。
 
 ### mediaType元素 
-mediaType元素将[http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-foreign 外来资源]媒体类型和[XHTML Content Document](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)操作联系起来。
+mediaType元素为[Foreign Resource]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-foreign)（外来资源）媒体类型赋予一个handler（[XHTML Content Document](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）。
 
-元素名称
+>     元素名称
 
-   mediaType
+>        mediaType
+
+>     用法
+
+ [bindings](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-bindings)的子元素，可重复。
 
 
-用法
+>     属性
 
-   [bindings](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-bindings)的子元素，可重复。
+>        media-type [要求]
 
+>           媒体类型[（RFC2046）](http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046 )，指定待操作资源的类型、格式。
 
-属性
+>        handler [要求]
 
-   media-type [要求]
-
-      媒体类型[（RFC2046）](http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046 )，指定待操作资源的类型、格式。
-
-   handler [要求]
-
-      IDREF （[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)），标识待调用的XHTML内容文件的manifest，以操作本元素所指定的类型的内容。 
+IDREF （[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)），标识待调用的XHTML内容文件的manifest，以操作本元素所指定的类型的内容。 
  
+>     内容模式
 
-内容模式
-
-   无
-
+>        无
 
 bindings元素的每个子mediaType必须在其media-type属性里定义一个唯一的内容类型。而且所指定的媒体类型不得为核心媒体类型。  
 
@@ -449,8 +433,6 @@ bindings元素的每个子mediaType必须在其media-type属性里定义一个�
 EPUB出版物的唯一标识符通常不应该因为每个包或其内容的轻微修订就改变，希望唯一标识符为了引用和发行的缘故都尽量能够持久。然而，出版物每次发行一般都要求新版本可以唯一识别，这就导致了矛盾的需求，即可靠又可变的唯一标识符。
 
 为了解决这个问题，就是不改变唯一标识符，而又识别小的修改和发布，本规范定义了包标识符的语义，也就是对具有相同唯一识别符的各出版物加以区分和按序排列的手段。包标识符不是包中metadata段的实际属性，而是一个可以从元数据要求的两个数据得到的值：唯一标识符和出版物的最后修改日期。
-
-
 放在一起，合并后的值代表一个唯一的身份，可以用来区分某个EPUB布置的任一特定版本。为了确保包标识符可以构建，出版物必须包含正好一个含有最后修改日期（见[meta](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-meta)）的[DCTERMS](http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)modified属性。这个属性的值必须是一个XML Schema [XSD-DATATYPES](http://idpf.org/epub/301/spec/epub-publications.html#refXSDDatatypes)
  dateTime，符合下面的日期格式：
 
@@ -472,7 +454,6 @@ CCYY-MM-DDThh:mm:ssZ
 results in the Package ID:
 
 urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809@2011-01-01T12:00:00Z
-
 
 请注意，有可能分隔符出现在唯一标识符里，因为这些标识符可以是任何字符串值。因此，在把包标识符分解成组件的时候，必须在它的最后一个@处进行分开。
 
@@ -512,21 +493,15 @@ property、properties、rel和scheme等属性使用属性数据类型]（[proper
 
 Prefix                    IRI 
 
-
 dcterms                   http://purl.org/dc/terms/ 
-
 
 marc                      http://id.loc.gov/vocabulary/ 
 
-
 media                     http://www.idpf.org/epub/vocab/overlays/# 
-
 
 onix                      http://www.editeur.org/ONIX/book/codelists/current.html# 
 
-
 xsd                       http://www.w3.org/2001/XMLSchema#
-
 
 在上表中列出的前缀不得使用prefix属性声明机制进行重新声明。同样，和每个prefix关联过的IRI，不能被分配给另一个prefix 。
 
@@ -535,7 +510,7 @@ prefix属性定义本规范未[保留词汇](http://idpf.org/epub/301/spec/epub-
 
 prefix属性的值是由空格隔开的表，有一个或多个如下格式的prefix-IRI映射：
  
- 
+
 (EBNF作品 [ISO/IEC 14977](http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=26153) )
 
 prefixes = mapping , { whitespace, { whitespace } , mapping } ; 
