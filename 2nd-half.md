@@ -9,25 +9,25 @@ item元素表示出版物资源
 
 >     用法
 
->        metadata的子元素，可重复。
+>        manifest的子元素，可重复。
 
 >     属性
 
 >        id[要求]
 
-本元素的ID[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)，必须全文唯一。 
+本元素的ID[（XML）]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)，必须全文唯一。 
 
 >        href [要求]  
 
-指定本item所描述的出版物资源位置的IRI[RFC3987]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)。
+指定本item所描述的出版物资源位置的IRI[（RFC3987）]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)。
 
 >        media-type [要求]
 
-指定本item所描述出版物资源的资源类型、格式[RFC2046]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)。
+指定本item所描述出版物资源的资源类型、格式[（RFC2046）]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)。
 
 >         fallback [有条件的要求]
 
-为非核心媒体类型定义备选的IDREF[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)。
+为非核心媒体类型定义备选的IDREF[（XML）]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)。
 
 更多信息请看[Manifest Fallbacks]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)。
 
@@ -35,13 +35,13 @@ item元素表示出版物资源
 
 空格隔开的[property]( http://idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)值列表。
 
-本规范的属性组：[Manifest item Properties]( http://idpf.org/epub/301/spec/epub-publications.html#sec-item-property-values).
+本规范定义的一组属性请看：[Manifest item Properties]( http://idpf.org/epub/301/spec/epub-publications.html#sec-item-property-values).
 
 >         media-overlay [可选]
 
 IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），指定本item所描述资源的媒体叠加文件[ (Media Overlay Document)]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-media-overlay-document)。
 
-更多信息请看[Packaging]( http://idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-package)。
+更多信息请看（[MEdiaOverlays301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)）之[Packaging]( http://idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-package)。
 
 >         内容模式
 
@@ -161,7 +161,7 @@ properties属性的使用也可以参考[Manifest item properties]( http://idpf.
 >       toc [可选]
 
 IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），为manifest定义取代NCX的item。
-更多信息请参看[Superseded]( http://idpf.org/epub/301/spec/epub-publications.html#ncx-superseded NCX)。
+更多信息请参看[NCX Superseded]( http://idpf.org/epub/301/spec/epub-publications.html#ncx-superseded NCX)。
 
 >       page-progression-direction [可选]
 
@@ -177,14 +177,17 @@ IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)）�
 spine表示manifest所列出版物资源的有序子集，为给定的rendition提供默认的阅读顺序。  
 
 阅读系统必须提供手段按照spine定义的顺序渲染rendition，包括：1），将spine里面的第一个主要itemref作为默认阅读顺序的开始；2），按照spine所给的顺序渲染接下来的项目。 
-彼此连接？组成？spine里面的？EPUB内容文件的全部EPUB内容文件，自身必须列在spine里【All EPUB Content Documents that are linked to from EPUB Content Documents in the spine MUSTthemselves be listed in the spine.】。连接的文件包括引用自a元素以及area元素的href属性，也包括脚本链接（比如使用DOM事件和/或表格元素（form elements）。彼此连接？组成？spine里面的？EPUB内容文件的全部EPUB导航文件，无论导航文件是否含在spine元素里，也必须列在spine里【All EPUB Content Documents linked to from the EPUB Navigation Document MUST be listed in the spine, as well, regardless of whether the Navigation Document has been included in the spine.】。列出连接文件的要求得递归应用（即，所有的连接？组成？spine里面的？内容文件的全部也得列出，如此等等）。 
+彼此连接？组成？spine里面的？EPUB内容文件的全部EPUB内容文件，自身必须列在spine里【All EPUB Content Documents that are linked to from EPUB Content Documents in the spine MUSTthemselves be listed in the spine.】。  
 
-尽管page-progression-direction属性设定了出版物的全局流动方向，单个内容文件或内容文件的部分可以覆盖这个设置(如通过CSS的direction和writing-mode属性)。阅读系统也可以提供覆盖默认方向的机制(例如，允许使用可选样式表的按钮和设置）。
+连接的文件包括引用自a元素以及area元素的href属性，也包括脚本链接（比如使用DOM事件和/或表格元素（form elements）。彼此连接？组成？spine里面的？EPUB内容文件的全部EPUB导航文件，无论导航文件是否含在spine元素里，也必须列在spine里【All EPUB Content Documents linked to from the EPUB Navigation Document MUST be listed in the spine, as well, regardless of whether the Navigation Document has been included in the spine.】。列出连接文件的要求得递归应用（即，所有的连接？组成？spine里面的？内容文件的全部也得列出，如此等等）。 
+
+尽管page-progression-direction属性设定了出版物的全局流动方向，单个内容文件或内容文件的部分可以覆盖这个设置(如通过CSS的direction和writing-mode属性)。阅读系统也可以提供覆盖默认方向的机制(例如，允许使用可选样式表的按钮和设置）。  
+
 阅读系统必须忽略XHTML Content Documents里pre-paginated定义的页面进行方向。page-progression-direction属性定义从一个固定页面到下一个固定页面的方向。 
 
 ### NCX被取代
 
-[OPF2](http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 )里定义的NCX为EPUB的导航文件（[EPUB Navigation Documeent](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)）所取代了。为了向前兼容的目的，EPUB出版物可以包含NCX，但是EPUB3阅读系统必须忽略NCX。
+[OPF2](http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 )里定义的NCX为（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)的）EPUB的导航文件（[EPUB Navigation Documeent](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)）所取代了。为了向前兼容的目的，EPUB出版物可以包含NCX，但是EPUB3阅读系统必须忽略NCX。
 
 >         注：
 >         由于EPUB2的NCX和EPUB3的导航文件采用不同的机制确定包文件(分别是toc属性  
@@ -192,7 +195,7 @@ spine表示manifest所列出版物资源的有序子集，为给定的rendition�
 
 ### itemref元素 
 
-spine的itemref子元素表达出版物资源（尤其是EPUB内容文件）的顺序列表。itemref元素的次序定义出版物给定rendition的默认阅读顺序。
+spine的itemref子元素表达出版物资源[（尤其）]( http://www.idpf.org/epub/301/spec/epub-publications.html#confreq-spine-itemtypes)是EPUB内容文件）的顺序列表。itemref元素的次序定义出版物给定rendition的默认阅读顺序。
 
 >          元素名称
 
@@ -424,6 +427,33 @@ bindings元素的每个子mediaType必须在其media-type属性里定义一个�
 
 所有指定为handler的XHTML内容文件，在[manifest](http://idpf.org/epub/301/spec/epub-publications.html#gloss-manifest)的[item](http://idpf.org/epub/301/spec/epub-publications.html#sec-item-elem)的[properties](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-item-properties)属性里，都必须设置[scripted](http://idpf.org/epub/301/spec/epub-publications.html#scripted)属性。
 
+
+### collection元素  
+
+collection元素定义一组相关资源。
+
+>     元素名称
+
+>        collection
+
+>     用法
+
+Package元素的第六个子元素，可重复。
+
+>     属性
+
+>       xml:lang [可选]
+
+指定使用内容的语言和运载元素以及子元素的属性值，见XML的2.12节所定义的Language Identification。
+
+dir*[可选]
+
+     指定内容的基本文本方向和运载元素以及子元素的属性值。 
+按Unicode确定的固有方向优先级高于本属性。
+  id[可选]
+本元素的ID（XML），必须全文唯一。
+
+Role[需要]
 # Package Metadata 包元数据
 ## 出版物识别符  
 ### 唯一识别符 
