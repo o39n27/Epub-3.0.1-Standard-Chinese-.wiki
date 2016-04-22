@@ -512,18 +512,18 @@ Collection的可选link子元素是对metadata的link元素的改编，在语法
 
 # Package Metadata 包元数据
 ## 出版物识别符  
-### 唯一识别符 
+### Unique Identifier 唯一识别符 
 
 包文件出版物的作者有责任包含一个基本标识符，它对某个具体EPUB出版物是独特且唯一的。该唯一标识符，不管是选择的还是赋值的，必须存放在包元素据的[dc:identifier](http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcidentifier)元素里，并且在package元素的package element属性里被引用为Unique Identifier。
 
 虽然不是静态的，应该尽量不要改动出版物的唯一识别符。在为出版物更新元素据、修理勘误表或其它小更改的时候，不要发新的标识符。
 
-### 包识别符 
+### Release Identifier 发行识别符 
 
 EPUB出版物的唯一标识符通常不应该因为每个包或其内容的轻微修订就改变，希望唯一标识符为了引用和发行的缘故都尽量能够持久。然而，出版物每次发行一般都要求新版本可以唯一识别，这就导致了矛盾的需求，即可靠又可变的唯一标识符。
 
-为了解决这个问题，就是不改变唯一标识符，而又识别小的修改和发布，本规范定义了包标识符的语义，也就是对具有相同唯一识别符的各出版物加以区分和按序排列的手段。包标识符不是包中metadata段的实际属性，而是一个可以从元数据要求的两个数据得到的值：唯一标识符和出版物的最后修改日期。
-放在一起，合并后的值代表一个唯一的身份，可以用来区分某个EPUB布置的任一特定版本。为了确保包标识符可以构建，出版物必须包含正好一个含有最后修改日期（见[meta](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-meta)）的[DCTERMS](http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)modified属性。这个属性的值必须是一个XML Schema [XSD-DATATYPES](http://idpf.org/epub/301/spec/epub-publications.html#refXSDDatatypes)
+为了解决这个问题，就是不改变唯一标识符，而又识别小的修改和发布，本规范定义了发行标识符的语义，也就是对具有相同唯一识别符的各出版物加以区分和按序排列的手段。发行标识符不是包中metadata段的实际属性，而是一个可以从元数据要求的两个数据得到的值：唯一标识符和Rendition的最后修改日期。
+放在一起，合并后的值代表一个唯一的身份，可以用来区分某个EPUB布置的任一特定版本。为了确保发行标识符可以构建，出版物必须包含正好一个含有最后修改日期（见[meta](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-meta)）的[DCTERMS](http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)modified属性。这个属性的值必须是一个XML Schema [XSD-DATATYPES](http://idpf.org/epub/301/spec/epub-publications.html#refXSDDatatypes)
  dateTime，符合下面的日期格式：
 
 CCYY-MM-DDThh:mm:ssZ
@@ -532,25 +532,28 @@ CCYY-MM-DDThh:mm:ssZ
 
 虽然不是包元数据的一部分，为了引用和其它用途，本规范要求使用@作为分隔（即“id@date”），来构建标识符的所有字符串。连接字符串时不得包含空格。
 
-''以下示例显示唯一标识符和修改日期如何结合起来，形成“包标识符”。''
+''以下示例显示唯一标识符和修改日期如何结合起来，形成“发行标识符”。''
 
 ```
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:identifier id="pub-id">urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809</dc:identifier>
     <meta property="dcterms:modified">2011-01-01T12:00:00Z</meta>
     …
-</metadata>
+</metadata>   
+
 ```
 results in the Package ID:
 
 urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809@2011-01-01T12:00:00Z
 
-请注意，有可能分隔符出现在唯一标识符里，因为这些标识符可以是任何字符串值。因此，在把包标识符分解成组件的时候，必须在它的最后一个@处进行分开。
+请注意，有可能分隔符出现在唯一标识符里，因为这些标识符可以是任何字符串值。因此，在把发行标识符分解成组件的时候，必须在它的最后一个@处进行分开。
 
-包标识符不取代唯一标识符，但它代表一个手段，通过它同一出版物的不同版本可以被区分，也可以为销售渠道和阅读系统所识别。所要求的时间戳以其固有的时间顺序，无需知道此前的确切标识符，即可把出版物按照顺序排列。
+发行标识符不取代唯一标识符，但它代表一个手段，通过它同一出版物的不同版本可以被区分，也可以为销售渠道和阅读系统所识别。所要求的时间戳以其固有的时间顺序，无需知道此前的确切标识符，即可把出版物按照顺序排列。
 
-因此，包标识符允许对一套出版物进行检查，以确定它们是相同出版物的同一版本、单一出版物的不同版本，抑或相异和类似出版物的组合。
+因此，发行标识符允许对一套出版物进行检查，以确定它们是相同出版物的同一版本、单一出版物的不同版本，抑或相异和类似出版物的组合。   
 
+	注
+	在EPUB容器（[EPUB Container]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)）包含EPUB出版物的一个或多个Rendition的时候，对每个默认渲染（[Default Rendition]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition-default)）更新最后修改日期——即便是没有更新——有助于保证EPUB出版物不会看起来还是上一个发行版本。原因在于阅读系统只需要处理默认渲染。
 ## 词汇关联机制  
 ### 概述 
 本节为说明性文字。
