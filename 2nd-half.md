@@ -448,12 +448,25 @@ Package元素的第六个子元素，可重复。
 
 dir*[可选]
 
-     指定内容的基本文本方向和运载元素以及子元素的属性值。 
-按Unicode确定的固有方向优先级高于本属性。
+     指定内容的基本文本方向和载体元素及其子元素的属性值。 
+由Unicode确定的固有方向优先级高于本属性。
+许可值是ltr（从左到右）和rtl（从右到左）
   id[可选]
-本元素的ID（XML），必须全文唯一。
+本元素的ID（XML），必须全文唯一。  
+Role[需要]  
+指定collections的性质，定义见后。  
 
-Role[需要]
+内容模式  
+按照如下顺序：metadata[可选]，(collection[1或者多个]，或者(collection[0到1]，link[1]))  
+
+Collection元素使得资源可以分成合乎逻辑的单位（group），作各样的用途：使得散布在多个EPUB内容文件上面的内容重新拼凑到一个有意义的单元（例如，散裂在多个文件里的索引）；确定用作专门目的的资源（例如预览内容）；或者是把关于特定rendition的额外信息搜集在一起。  
+本节所定义的collection元素，表示一个框架类，得从其中做具体的实施（如借着IDPF的次级规范）。这样的实施必须定义collection在rendition里面的目的，还有让它能够合宜地生成并且使用的全部要求（尤其是有别于下面通用框架的一切具体要求）。  
+每个实施都得定义一个role值，唯一地确定全部合规的collection元素。包文件里面每个collection元素的作用，必须得由其role属性确定，其值必须是一个或者多个NMTOKEN（[XSD-DATATYPES]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXSDDatatypes)），且/或是完整的IRI（[FRC3987]( http://www.idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）。NMTOKEN值的使用，保留给为IDPF所定义的role。它们都注册在http://www.idpf.org/epub/vocab/package/roles。没有在这里注册的NMTOKEN值都是非法的。本节没有对role进行定义。  
+第三方也许会为collection元素定义定制的role，这些role必须使用完整的IRI加以确定。定制的role，在确定IRI的时候，在主元素里不得含有“idpf.org”字符串。  
+
+	  注  
+	为了确保定制role在阅读系统上面的交互可操作性，强烈期望实施人员把对collection的使用建档在http://www.idpf.org/epub/extensions/roles。
+
 # Package Metadata 包元数据
 ## 出版物识别符  
 ### 唯一识别符 
