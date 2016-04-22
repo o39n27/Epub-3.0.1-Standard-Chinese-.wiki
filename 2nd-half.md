@@ -465,7 +465,45 @@ Collection元素使得资源可以分成合乎逻辑的单位（group），作�
 第三方也许会为collection元素定义定制的role，这些role必须使用完整的IRI加以确定。定制的role，在确定IRI的时候，在主元素里不得含有“idpf.org”字符串。  
 
 	  注  
-	为了确保定制role在阅读系统上面的交互可操作性，强烈期望实施人员把对collection的使用建档在http://www.idpf.org/epub/extensions/roles。
+	为了确保定制role在阅读系统上面的交互可操作性，强烈期望实施人员把对collection的使用建档在http://www.idpf.org/epub/extensions/roles。  
+
+Collection的可选子元素metadata是对包文件metadata元素的改编，在语法和语义方面有下列不同：  
+	默认的情形，不需要metadata；  
+	包文件级别所限制的对metadata元素，可以在这里改写；  
+	所有的主要metadata表达式，都应用于collection；  
+	Refines属性不得引用所在collection之外的元素；  
+	不得包含[OPF2的meta元素]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-meta-elem)。  
+
+Collection可以通过包含一到多个子级collection元素来定义子集合。  
+
+Collection的可选link子元素是对metadata的link元素的改编，在语法和语义方面有下列不同：  
+	属性href可以引用所有的资源，包括manifest所列的；
+	属性href的IRI值可以有一个碎片组件，用以指明collection只包括资源的一部分或者一小块；  
+	属性rel是可选的；  
+	不得包含refines属性；  
+
+每个link必须引用一个组成员。各link元素的顺序不重要。  
+对collection元素的具体实施，可以剪裁上面所定义的要求，以更好地反映它们的需要（即，要求metadata，对元素和属性的使用添加更多的限制，或者让link元素的顺序成为要素。不过，由此产生的内容模式必须是合乎本节规定的良好子集（也就是说，具体的实施不能够引入新的元素或者属性，也不得重新引入上面明确禁止的）。具体的实施，定义collection的时候不得改写manifest和spine的要求。  
+依本规范，阅读系统对collection的支持是可选的。阅读系统必须忽略那些定义了不可识别的role的collection。  
+对Rendition的渲染不得依赖于对collection元素的识别。内容必须对用户是完全可消费的，不得有任何的信息丢失或者是显著的恶化。  
+
+例子  
+下例显示两个XHTML内容文件的组合，生成一个单个单元。  
+```
+<package …>
+    …
+    <collection role="http://example.org/roles/unit">
+        <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+            <dc:title>Foo Bar</dc:title>
+        </metadata>
+        <link href="EPUB/xhtml/foo-1.xhtml"/>
+        <link href="EPUB/xhtml/foo-2.xhtml"/>
+    </collection>
+    …
+</package>
+
+
+```
 
 # Package Metadata 包元数据
 ## 出版物识别符  
