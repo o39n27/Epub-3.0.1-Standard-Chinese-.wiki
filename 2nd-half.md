@@ -446,7 +446,7 @@ Package元素的第六个子元素，可重复。
 
 指定使用内容的语言和运载元素以及子元素的属性值，见XML的2.12节所定义的Language Identification。
 
-dir*[可选]
+dir[可选]
 
      指定内容的基本文本方向和载体元素及其子元素的属性值。 
 由Unicode确定的固有方向优先级高于本属性。
@@ -457,7 +457,7 @@ Role[需要]
 指定collections的性质，定义见后。  
 
 内容模式  
-按照如下顺序：metadata[可选]，(collection[1或者多个]，或者(collection[0到1]，link[1]))  
+按照如下顺序：metadata[可选]，(collection[1或者多个]，或者(collection[0到1]，link[1或者多个]))  
 
 Collection元素使得资源可以分成合乎逻辑的单位（group），作各样的用途：使得散布在多个EPUB内容文件上面的内容重新拼凑到一个有意义的单元（例如，散裂在多个文件里的索引）；确定用作专门目的的资源（例如预览内容）；或者是把关于特定rendition的额外信息搜集在一起。  
 本节所定义的collection元素，表示一个框架类，得从其中做具体的实施（如借着IDPF的次级规范）。这样的实施必须定义collection在rendition里面的目的，还有让它能够合宜地生成并且使用的全部要求（尤其是有别于下面通用框架的一切具体要求）。  
@@ -468,19 +468,24 @@ Collection元素使得资源可以分成合乎逻辑的单位（group），作�
 	为了确保定制role在阅读系统上面的交互可操作性，强烈期望实施人员把对collection的使用建档在http://www.idpf.org/epub/extensions/roles。  
 
 Collection的可选子元素metadata是对包文件metadata元素的改编，在语法和语义方面有下列不同：  
-	默认的情形，不需要metadata；  
-	包文件级别所限制的对metadata元素，可以在这里改写；  
-	所有的主要metadata表达式，都应用于collection；  
-	Refines属性不得引用所在collection之外的元素；  
-	不得包含[OPF2的meta元素]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-meta-elem)。  
+* 默认的情形，不需要metadata；  
+* 包文件级别所限制的对metadata元素，可以在这里改写；  
+* 所有的主要metadata表达式，都应用于collection；  
+
+* Refines属性不得引用所在collection之外的元素；  
+* 不得包含[OPF2的meta元素]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-meta-elem)。  
 
 Collection可以通过包含一到多个子级collection元素来定义子集合。  
 
 Collection的可选link子元素是对metadata的link元素的改编，在语法和语义方面有下列不同：  
-	属性href可以引用所有的资源，包括manifest所列的；
-	属性href的IRI值可以有一个碎片组件，用以指明collection只包括资源的一部分或者一小块；  
-	属性rel是可选的；  
-	不得包含refines属性；  
+
+*属性href可以引用所有的资源，包括manifest所列的；
+
+*属性href的IRI值可以有一个碎片组件，用以指明collection只包括资源的一部分或者一小块；  
+
+*属性rel是可选的；  
+
+*不得包含refines属性；  
 
 每个link必须引用一个组成员。各link元素的顺序不重要。  
 对collection元素的具体实施，可以剪裁上面所定义的要求，以更好地反映它们的需要（即，要求metadata，对元素和属性的使用添加更多的限制，或者让link元素的顺序成为要素。不过，由此产生的内容模式必须是合乎本节规定的良好子集（也就是说，具体的实施不能够引入新的元素或者属性，也不得重新引入上面明确禁止的）。具体的实施，定义collection的时候不得改写manifest和spine的要求。  
