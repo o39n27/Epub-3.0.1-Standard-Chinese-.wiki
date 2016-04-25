@@ -736,15 +736,14 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 	总数：	在元数据段：0或多个；附到其它元数据：0或1个。      
 	延伸:		Belongs-to-collection   
 	例子:  
-```<meta property="belongs-to-collection" id="c02">Harry Potter</meta>
-<meta refines="#c02" property="collection-type">set</meta>
-   
+```
+<meta property="belongs-to-collection" id="c02">Harry Potter</meta>
+<meta refines="#c02" property="collection-type">set</meta>  
+
 ```
 
-
-
 	 display-seq  
-	 	说明:	display-seq属性指示一个数字位置，在此位置把当前的属性相对于同样metadata属性显示出来（即，指明多个titles的渲染顺序）。原文：The display-seq property indicates the numeric position in which to display the current property relative to identical metadata properties.   
+	 	说明:	display-seq属性指示一个数字位置，在此位置把当前的属性相对于同样metadata属性显示出来（即，指明多个titles的渲染顺序）。    
 	 	当一组成员不都附有display-seq属性时，只对标记有顺序的进行渲染。  
 	 许可值:      xsd:unsignedInt  
 	 总数:    在元数据段：0或多个；附到其它元数据：0或1个  
