@@ -627,24 +627,25 @@ prefix属性的值是由空格隔开的表，有一个或多个如下格式的pr
 
 ### property数据类型 
 
-#### 句法 
+#### 句法   
+
 property数据类型是表达IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）的紧凑手段，含一个可选的前缀，被冒号与所引用的地址分开。
 
 
-(EBNF作品 [ISO/IEC 14977](http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=26153))
+(EBNF作品 [ISO/IEC 14977](http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=26153))。所有的终止符号都位于Unicode的“Basic Latin”区块(U+0000 to U+007F)。  
 
-property	=	[ prefix , ":" ] , reference;	 
+property	=	[ prefix , ":" ] , reference;  
 
-prefix	=	? xsd:NCName ? ;	 
+prefix	=	? xsd:NCName ? ;  
 
 reference	=	? irelative-ref ? ;	/* as defined in [RFC3987] */
 
-
 property数据类型，衍生自CURIE数据类型，是CURIE的子集。 CURIE定义在[RDFa10](http://idpf.org/epub/301/spec/epub-publications.html#refRDFa)。
 
-下例显示由前缀dcterms和modified引用构成的属性值。
-
-<meta property="dcterms:modified">2011-01-01T12:00:00Z</meta>
+下例显示由前缀dcterms和modified引用构成的属性值。  
+```
+<meta property="dcterms:modified">2011-01-01T12:00:00Z</meta>  
+```
 
 处理之后，属性应该扩展到下面的IRI:
 
@@ -652,12 +653,12 @@ http://purl.org/dc/terms/modified
 
 理由就在于dcterms:prefix是保留前缀，映射到IRI http://purl.org/dc/terms/。
 
+当一个前缀从属性值里被省略掉，所表达的引用表示来自默认词汇[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab default vocabulary]的术语。  
 
-当一个前缀从属性值里被省略掉，所表达的引用表示来自默认词汇[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab default vocabulary]的术语。
-
-下例显示属性值从[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab default vocabulary]得到。 
-
-<meta … property="role">aut</meta>
+下例显示属性值从[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab default vocabulary]得到。   
+```
+<meta … property="role">aut</meta>   
+```
 
 当默认词汇的IRI和引用串接起来，该属性扩展到： 
 
