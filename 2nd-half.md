@@ -762,22 +762,17 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 <meta refines="#creator" property="file-as">Murakami, Haruki</meta>  
 ```
 
-group-position 
-          
-            :	group-position属性指示出版物（无论是否都是EPUB）在同组作品中相对其它作品的数字位置。 
-     说明    :	group-position属性可以附到任何生成新组的元数据属性（如系列的标题）。 
-            :	一个出版物可以属于不止一个group。
-
-     许可值  ：   单个xsd:unsignedInt，或一系列小数点分开的数字（如1，2.2.1）。
-
-     总数    :   在元数据段：0或多个
-            :	附到其它元数据：0或多个 
-
-     延伸    :	所有属性
-
-     例子    :	<meta refines="#t3" property="group-position">2</meta>
-
-
+	 group-position  
+	 	说明： 	group-position属性指示出版物（无论是否都是EPUB）在同组作品中相对其它作品的数字位置。  
+	 	group-position属性可以附到任何生成新组的元数据属性，但是最典型的还是和belongs-to-collection属性相关。  
+	 	一个出版物可以属于不止一个group。  
+	 许可值：单个xsd:unsignedInt，或一系列小数点分开的数字（如1，2.2.1）。  
+	 总数：		在元数据段：0或多个；附到其它元数据：0或1个  
+	 延伸：	所有属性  
+	 例子：  
+```
+<meta refines="#t3" property="group-position">2</meta>  
+```
 
 identifier-type属性
           
