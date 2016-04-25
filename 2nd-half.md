@@ -694,8 +694,8 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 
 #### 出版物  
 
-	alternate-script属性  
-	说明：	alternate-script属性提供一个备用表达式，用于xml:lang属性确定的语言和脚本里的相关的属性值。
+	alternate-script   
+	说明：	alternate-script属性提供一个备用表达式，用于xml:lang属性确定的语言和脚本里的相关的属性值。  
 			此属性通常附加到creator和title属性，用于国际化目的。  
 	   
 	许可值：	xsd:string  
@@ -705,6 +705,44 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 	延伸:		所有属性   
 	例子:  
 ```<meta refines="#creator" property="alternate-script" xml:lang="ja">村上 春樹</meta>```
+
+	Belongs-to-collection   
+	说明：	Belongs-to-collection属性确定EPUB出版物所属集合（collection）的名称。一个EPUB出版物可以属于一个或者多个集合。  
+			借助于refines属性，也可以指明某个集合自身是另一个集合的成员。
+	 	为了允许阅读系统组织集合并且避免撞名（即不相关的集合有近似的名字，或者方便发行一个集合的不同版本），应该提供一个标示符唯一地确认集合的实例。  
+	 	集合可以通过附加一个collection-type属性来更加精确地定义自己的性质。  
+	 	可以通过附加一个group-position属性来提供EPUB出版物在集合里的位置。
+	   
+	许可值：	xsd:string  
+	    
+	总数：	在元数据段：0或多个；附到其它元数据：0或多个。  
+	    
+	延伸:		适用于EPUB出版物，也可以精细化自己的实例   
+	例子:  
+``` <meta property="belongs-to-collection" id="c01">The New French Cuisine Masters</meta>
+<meta refines="#c01" property="collection-type">series</meta>
+<meta refines="#c01" property="dcterms:identifier">urn:uuid:11111111-2222-3333-4444-555555555555</meta>
+
+<meta property="belongs-to-collection" id="c02">Harry Potter</meta>
+<meta refines="#c02" property="collection-type">set</meta>
+<meta refines="#c02" property="group-position">2</meta>
+<meta refines="#c02" property="dcterms:identifier">urn:uuid:99999999-8888-7777-6666-555555555555</meta>  
+```
+
+	collection-type   
+	说明：	collection-type。  
+			此属      国际化目的。  
+	   
+	许可值：	xsd:string  
+	    
+	总数：	在元数据段：0或多个；附到其它元数据：0或多个。  
+	    
+	延伸:		所有属性   
+	例子:  
+```    ```
+
+
+
 
 display-seq属性
             :	display-seq属性指示多个titles的渲染顺序。 
