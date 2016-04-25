@@ -595,21 +595,21 @@ prefix属性定义本规范未[保留词汇](http://idpf.org/epub/301/spec/epub-
 prefix属性的值是由空格隔开的表，有一个或多个如下格式的prefix-IRI映射：
  
 
-(EBNF作品 [ISO/IEC 14977](http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=26153) )
+(EBNF作品 [ISO/IEC 14977](http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=26153) )。所有的终止符号都位于Unicode的“Basic Latin”区块(U+0000 to U+007F)。
 
-prefixes = mapping , { whitespace, { whitespace } , mapping } ; 
+[Prefixes]( http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.def) = [mapping](http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.mapping), { whitespace[](), { whitespace } , mapping } ; 
   
-mapping = prefix , ":" , space , { space } , ? xsd:anyURI ? ;   
+[mapping]( http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.mapping) = prefix , ":" , space , { space } , ? xsd:anyURI ? ;   
 
-prefix = ? xsd:NCName ? ;   
+[prefix]( http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.prefix) = ? xsd:NCName ? ;   
 
-space = #x20 ;   
+[space]( http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.space) = #x20 ;   
 
-whitespace = (#x20 | #x9 | #xD | #xA) ;   
+[whitespace]( http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.whitespace) = (#x20 | #x9 | #xD | #xA) ;   
 
 
-下例说明用prefix属性声明foaf（朋友的朋友）的前缀以及DBPedia(dbp)。
-
+下例说明用prefix属性声明foaf（朋友的朋友）的前缀以及DBPedia(dbp)。  
+```
 <package … 
 
 	prefix="foaf: http://xmlns.com/foaf/spec/
@@ -618,12 +618,12 @@ whitespace = (#x20 | #x9 | #xD | #xA) ;
 
 	…
 
-</package>
+</package>   
+```
 
+为了避免冲突，不得使用prefix属性定义映射到默认词汇（[default vocabulary]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab)）的前缀。如果prefix含有对预定义前缀（[pre-defined prefix]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)）的声明，阅读系统必须使用prefix attribute里定义的URI映射，不必管它是不是映射到和预定义前缀相同的URI。  
 
-不得使用prefix属性重新定义默认词汇或已经定义的前缀。 
-
-保留了'_'前缀用于将来和RDFa（[RDFa10](http://idpf.org/epub/301/spec/epub-publications.html#refRDFa)）处理兼容，因此不得被定义。
+保留了'_'前缀用于将来和RDFa（[RDFa11](http://idpf.org/epub/301/spec/epub-publications.html#refRDFa)）处理兼容，因此不得被定义。
 
 ### property数据类型 
 
