@@ -575,30 +575,19 @@ property、properties、rel和scheme等属性使用属性数据类型]（[proper
 由于包文件之于metadata术语有多个用法，就没有定义一个单独的默认词汇。相反，定义了多个默认词汇，以供接受
 [Property data type]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)的各属性之用。具体是:
 
-	为meta property, meta scheme, item properties和itemrefproperties定义了[Package Metadata Vocabulary](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-vocab)默认词汇。如果这些属性有任何一个的属性值不含前缀，则应该使用IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）柄http://idpf.org/epub/vocab/package/＃ 来生成IRI。；
+	为meta property, meta scheme, item properties和itemrefproperties定义了[Package Metadata Vocabulary](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-vocab)默认词汇。如果这些属性有任何一个的属性值不含前缀，则应该使用IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）柄http://idpf.org/epub/vocab/package/＃ 来生成IRI。  
 	为link rel属性定义了默认词汇[Package Relationship Vocabulary]( http://www.idpf.org/epub/vocab/package/link/)。如果这个属性的属性值不含前缀，则应该使用IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）柄http://idpf.org/epub/vocab/package/link/＃ 来生成IRI。
 
 与Package Metadata Vocabulary和Package Relationship Vocabulary相关的IRI，不得使用[prefix](http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)属性给它加前缀。
 
-### 保留词汇 
+### 保留前缀 
 
-本规范专门定义了下面一组前缀供包元数据之用：
+本规范专门保留了一组前缀，作者可以用在包元数据里。这些前缀定义在规范文件里[EPUB Package Document Reserved Prefixes]( http://www.idpf.org/epub/vocab/package/pfx)。  
+这个文件里定义的这些前缀单独维护更新，有别于本规范，而且随时修改。  
+借助于预定义的URI，阅读系统必须落实包文件里用到的所有保留前缀。在[prefix attribute](http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)里不得改写保留前缀，但是阅读系统在遇到这些本地改写的时候则要使用它们。  
 
-元数据保留前缀
-
-Prefix                    IRI 
-
-dcterms                   http://purl.org/dc/terms/ 
-
-marc                      http://id.loc.gov/vocabulary/ 
-
-media                     http://www.idpf.org/epub/vocab/overlays/# 
-
-onix                      http://www.editeur.org/ONIX/book/codelists/current.html# 
-
-xsd                       http://www.w3.org/2001/XMLSchema#
-
-在上表中列出的前缀不得使用prefix属性声明机制进行重新声明。同样，和每个prefix关联过的IRI，不能被分配给另一个prefix 。
+由于对阅读系统的保留前缀和更新所做的修改并不总是同步的，在遇到不识别（也就是说，非保留的、也没有借着prefix attrribute声明的）的前缀的时候，阅读系统不可以挂掉。  
+ 
 
 ### prefix属性 
 prefix属性定义本规范未[保留词汇](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs) 保留其它前缀映射。 
