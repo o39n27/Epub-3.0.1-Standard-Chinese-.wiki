@@ -647,15 +647,15 @@ property数据类型，衍生自CURIE数据类型，是CURIE的子集。 CURIE�
 <meta property="dcterms:modified">2011-01-01T12:00:00Z</meta>  
 ```
 
-处理之后，属性应该扩展到下面的IRI:
+[处理]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-processing)之后，属性应该扩展到下面的IRI:
 
 http://purl.org/dc/terms/modified
 
-理由就在于dcterms:prefix是保留前缀，映射到IRI http://purl.org/dc/terms/。
+理由就在于dcterms:prefix是[保留前缀]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)，映射到IRI http://purl.org/dc/terms/。
 
-当一个前缀从属性值里被省略掉，所表达的引用表示来自默认词汇[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab default vocabulary]的术语。  
+当一个前缀从属性值里被省略掉，所表达的引用表示来自默认词汇[default vocabulary](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab)的术语。  
 
-下例显示属性值从[http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab default vocabulary]得到。   
+下例显示属性值从[default vocabulary](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab)得到。   
 ```
 <meta … property="role">aut</meta>   
 ```
@@ -669,7 +669,7 @@ http://idpf.org/epub/vocab/package/#role
 #### 处理 
 阅读系统必须使用下面的规则从某个属性来生成IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）：
 
-* 如果属性只由一个引用构成，IRI的获得方法是把与默认词汇相关的IRI柄串接到引用。 
+* 如果属性只由一个引用构成，IRI的获得方法是把与默认词汇（[default vocabulary](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab)）相关的IRI柄串接到引用。 
 * 如果属性由引用和前缀构成，IRI的获得方法是把与prefix相关的IRI柄串接到引用。如果没有定义相配的prefix，这个属性将不合法。
 
 由此产生的IRI必须符合[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)。不过，不要求阅读系统落实本IRI。
@@ -678,8 +678,7 @@ http://idpf.org/epub/vocab/package/#role
 ### 概述 
 本节是说明 
 
-
-下面各节既定义一组用于包元数据的属性，同时也构成可引用的词汇。这些词汇就是本规范保留的默认词汇，用于包元数据里无前缀的术语。
+下面各节既定义一组用于包元数据的属性，同时也构成可引用的词汇。这些词汇就是本规范保留的默认词汇（[default vocabulary](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab)），用于包元数据里无前缀的术语。
 
 通过基础IRI http://idpf.org/epub/vocab/package/# 可以引用本词汇里定义的属性。
 
@@ -687,10 +686,9 @@ http://idpf.org/epub/vocab/package/#role
 
 ### 元数据meta的属性 
 
-meta元素的各属性，通过提供额外的细节来增强出版物元数据。
+meta元素的各属性，通过提供额外的细节来增强Rendition的元数据。
 
-这些属性必须指向它们在refines（meta的子元素）属性里添加的表达式或资源。
-
+这些属性必须指向它们在[refines]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-refines)（meta的子元素）属性里添加的表达式或资源。
 
 下表详细列出可用的属性。
 
