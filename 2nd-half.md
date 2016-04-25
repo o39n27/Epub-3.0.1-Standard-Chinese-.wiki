@@ -573,12 +573,12 @@ property、properties、rel和scheme等属性使用属性数据类型]（[proper
 默认词汇是不需要加前缀就能够用其术语的词汇，而且其术语必须始终没有前缀。  
 
 由于包文件之于metadata术语有多个用法，就没有定义一个单独的默认词汇。相反，定义了多个默认词汇，以供接受
-[Property data type]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)的各属性之用。
-为了方便列入包元数据，本规范定义[Package Metadata Vocabulary]( http://idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-vocab)为默认的包文件元数据词汇。
+[Property data type]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)的各属性之用。具体是:
 
-如果property 值不含前缀，则应该使用IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）柄http://idpf.org/epub/vocab/package/＃ 来生成IRI。
+	为meta property, meta scheme, item properties和itemrefproperties定义了[Package Metadata Vocabulary](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-vocab)默认词汇。如果这些属性有任何一个的属性值不含前缀，则应该使用IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）柄http://idpf.org/epub/vocab/package/＃ 来生成IRI。；
+	为link rel属性定义了默认词汇[Package Relationship Vocabulary]( http://www.idpf.org/epub/vocab/package/link/)。如果这个属性的属性值不含前缀，则应该使用IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）柄http://idpf.org/epub/vocab/package/link/＃ 来生成IRI。
 
-与Package Metadata Vocabulary相关的IRI，不得使用[prefix attribute](http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)加前缀。
+与Package Metadata Vocabulary和Package Relationship Vocabulary相关的IRI，不得使用[prefix](http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)属性给它加前缀。
 
 ### 保留词汇 
 
