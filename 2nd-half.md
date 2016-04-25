@@ -708,7 +708,7 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 
 	Belongs-to-collection   
 	说明：	Belongs-to-collection属性确定EPUB出版物所属集合（collection）的名称。一个EPUB出版物可以属于一个或者多个集合。  
-			借助于refines属性，也可以指明某个集合自身是另一个集合的成员。
+			借助于refines属性，也可以指明某个集合自身是另一个集合的成员。  
 	 	为了允许阅读系统组织集合并且避免撞名（即不相关的集合有近似的名字，或者方便发行一个集合的不同版本），应该提供一个标示符唯一地确认集合的实例。  
 	 	集合可以通过附加一个collection-type属性来更加精确地定义自己的性质。  
 	 	可以通过附加一个group-position属性来提供EPUB出版物在集合里的位置。
@@ -719,27 +719,41 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 	    
 	延伸:		适用于EPUB出版物，也可以精细化自己的实例   
 	例子:  
-``` <meta property="belongs-to-collection" id="c01">The New French Cuisine Masters</meta>
+	
+
+```
+ <meta property="belongs-to-collection" id="c01">The New French Cuisine Masters</meta>
 <meta refines="#c01" property="collection-type">series</meta>
 <meta refines="#c01" property="dcterms:identifier">urn:uuid:11111111-2222-3333-4444-555555555555</meta>
 
 <meta property="belongs-to-collection" id="c02">Harry Potter</meta>
 <meta refines="#c02" property="collection-type">set</meta>
 <meta refines="#c02" property="group-position">2</meta>
-<meta refines="#c02" property="dcterms:identifier">urn:uuid:99999999-8888-7777-6666-555555555555</meta>  
+<meta refines="#c02" property="dcterms:identifier">urn:uuid:99999999-8888-7777-6666-555555555555</meta>   
+
 ```
 
 	collection-type   
-	说明：	collection-type。  
-			此属      国际化目的。  
+	说明：	collection-type指明集合的形式或者性质。  
+	 	当collection-type值取自代码项或者其它正式的序列，应该附加scheme属性以确定其来源。  
+	 	如果没有指定scheme，阅读系统应该认识下面的集合类型值：  
+	 			Series  
+	 				相关作品的序列，形式上作为一组来确定。典型的例子是不同时期单独发表的作品，末端开发。  
+	 			Set  
+	 				作品的有限集合，一起构成单个知识单元。尤其是一起发表可以作为单元出售。 
 	   
 	许可值：	xsd:string  
 	    
-	总数：	在元数据段：0或多个；附到其它元数据：0或多个。  
+	总数：	在元数据段：0或多个；附到其它元数据：0或1个。  
 	    
-	延伸:		所有属性   
+	延伸:		Belongs-to-collection   
 	例子:  
-```    ```
+	
+```
+<meta property="belongs-to-collection" id="c02">Harry Potter</meta>
+<meta refines="#c02" property="collection-type">set</meta>
+   
+```
 
 
 
