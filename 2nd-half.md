@@ -570,8 +570,10 @@ property、properties、rel和scheme等属性使用属性数据类型]（[proper
 
 ### 默认词汇 
  
-默认词汇就是不需要加前缀就能够将其术语用于包元数据的词汇，而且其术语必须始终没有前缀。
+默认词汇是不需要加前缀就能够用其术语的词汇，而且其术语必须始终没有前缀。  
 
+由于包文件之于metadata术语有多个用法，就没有定义一个单独的默认词汇。相反，定义了多个默认词汇，以供接受
+[Property data type]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)的各属性之用。
 为了方便列入包元数据，本规范定义[Package Metadata Vocabulary]( http://idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-vocab)为默认的包文件元数据词汇。
 
 如果property 值不含前缀，则应该使用IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）柄http://idpf.org/epub/vocab/package/＃ 来生成IRI。
