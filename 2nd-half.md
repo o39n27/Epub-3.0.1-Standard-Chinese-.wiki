@@ -690,23 +690,22 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 
 这些属性必须指向它们在[refines]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-refines)（meta的子元素）属性里添加的表达式或资源。
 
-下表详细列出可用的属性。
+下表详细列出可用的属性。  
 
-alternate-script属性
-            :	alternate-script属性提供一个备用表达式，用于xml:lang属性确定的语言和脚本里的相关的属性值。
-     说明    :	 
-            :	此属性通常附加到creator和title属性，用于国际化目的。
-   
-     许可值  ：   xsd:string
+#### 出版物  
 
-     总数    :   在元数据段：0或多个
-            :	附到其它元数据：0或多个 
+	alternate-script属性  
+	说明：	alternate-script属性提供一个备用表达式，用于xml:lang属性确定的语言和脚本里的相关的属性值。
+			此属性通常附加到creator和title属性，用于国际化目的。  
+	   
+	许可值：	xsd:string  
+	    
+	总数：	在元数据段：0或多个；附到其它元数据：0或多个。  
+	    
+	延伸:		所有属性   
+	例子:  
+```<meta refines="#creator" property="alternate-script" xml:lang="ja">村上 春樹</meta>```
 
-     延伸    :	所有属性
-
-     例子    :	<meta refines="#creator" property="alternate-script" xml:lang="ja">村上 春樹</meta>
-
- 
 display-seq属性
             :	display-seq属性指示多个titles的渲染顺序。 
      说明    :	当一组成员不都是附有display-seq属性时，只对标记有顺序的进行渲染。 
