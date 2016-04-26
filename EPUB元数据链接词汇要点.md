@@ -2,60 +2,79 @@
 
 下表定义一些属性，以用于metadata的link元素的rel属性。 
 
-用作metadata的[link]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem)元素[rel]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-link-rel)属性的各个属性，定义在[Link Relationships Vocabulary]( http://www.idpf.org/epub/vocab/package/link/)规范里。  
+用作metadata的[link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem)元素[rel]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-link-rel)属性的各个属性，定义在[Link Relationships Vocabulary]( http://www.idpf.org/epub/vocab/package/link/)规范里。  
 
 （这里是中文要点、未更新）  
 
 › marc21xml-record
 
-    说明    :	marc21xml-record属性说明引用的资源是MARC21记录 [MARC21XML](http://idpf.org/epub/301/spec/epub-publications.html#refMARC21XML)。
+说明:  
+marc21xml-record属性说明引用的资源是MARC21记录 [MARC21XML](http://idpf.org/epub/301/spec/epub-publications.html#refMARC21XML)。
 
-    总数    :    0个或1个
+    总数:    0个或1个
 
-    延伸    :	仅仅适用于出版物。有[refines](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-link-refines )属性的时候不得使用。
+延伸:  
+仅仅适用于出版物。有[refines](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-link-refines )属性的时候不得使用。
 
-    例子    :	<link rel="marc21xml-record" href="pub/meta/nor-wood-marc21.xml"/>
+例子:  
+```
+<link rel="marc21xml-record" href="pub/meta/nor-wood-marc21.xml"/>  
+```
 
+› mods-record  
 
-› mods-record
+说明:  
+mods-record属性说明引用的资源是MODS记录[MODS](http://idpf.org/epub/301/spec/epub-publications.html#refMODS)。  
 
-    说明    :	mods-record属性说明引用的资源是MODS记录[MODS](http://idpf.org/epub/301/spec/epub-publications.html#refMODS )。
+总数:    0个或1个  
 
-    总数    :    0个或1个
+延伸:  
+仅仅适用于出版物。有[refines](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-link-refines)属性的时候不得使用。 
 
-    延伸    :	仅仅适用于出版物。有[refines](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-link-refines )属性的时候不得使用。
+例子:  
+```
+<link rel="mods-record" href="pub/meta/nor-wood-mods.xml"/>  
+```
 
-    例子    :	<link rel="mods-record" href="pub/meta/nor-wood-mods.xml"/>
+› onix-record  
 
+说明:  
+onix-record属性说明引用的资源是ONIX记录 [ONIX](http://idpf.org/epub/301/spec/epub-publications.html#refONIX)。
 
-› onix-record
+    总数:    0个或1个  
 
-    说明    :	onix-record属性说明引用的资源是ONIX记录 [ONIX](http://idpf.org/epub/301/spec/epub-publications.html#refONIX)。
+延伸:  
+仅仅适用于出版物。有[refines](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-link-refines )属性的时候不得使用。
 
-    总数    :    0个或1个
-
-    延伸    :	仅仅适用于出版物。有[refines](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-link-refines )属性的时候不得使用。
-
-    例子    :	<link rel="onix-record" href="pub/meta/nor-wood-onix.xml"/>
-
+例子:  
+```
+<link rel="onix-record" href="pub/meta/nor-wood-onix.xml"/>  
+```
 
 › xml-signature 
 
-    说明    :	xml-signature属性说明引用的资源含有对相关属性或出版物的XML签名[http://idpf.org/epub/301/spec/epub-publications.html#refXMLDSIGCORE [XML DSIG Core]]。
+说明:  
+xml-signature属性说明引用的资源含有对相关属性或出版物的XML签名[http://idpf.org/epub/301/spec/epub-publications.html#refXMLDSIGCORE [XML DSIG Core]]。
 
-    总数    :    0个或1个
+总数:    0个或1个  
 
-    延伸    :	所有的属性。
+    延伸: 所有的属性。
 
-    例子    :	<link refines="#meta-authority-01" rel="xml-signature" href="../META-INF/signatures.xml#MAI-Signature"/>
-
+例子:  
+```
+<link refines="#meta-authority-01" rel="xml-signature" href="../META-INF/signatures.xml#MAI-Signature"/>  
+```
 
 › xmp-record 
 
-    说明    :	xmp-record属性说明引用的资源是XMP记录[XMP](http://idpf.org/epub/301/spec/epub-publications.html#refXMP)。
+说明:  
+xmp-record属性说明引用的资源是XMP记录[XMP](http://idpf.org/epub/301/spec/epub-publications.html#refXMP)。
 
-    总数    :    0个或1个
+    总数:    0个或1个  
 
-    延伸    :	仅仅适用于出版物。有[refines](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-link-refines)属性的时候不得使用。
+延伸:  
+仅仅适用于出版物。有[refines](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-link-refines)属性的时候不得使用。  
 
-    例子    :	<link rel="xmp-record" href="pub/meta/nor-wood-xmp.xml"/>
+例子:  
+```<link rel="xmp-record" href="pub/meta/nor-wood-xmp.xml"/>  
+```
