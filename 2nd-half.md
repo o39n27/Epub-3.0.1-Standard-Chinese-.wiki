@@ -829,6 +829,15 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 
 ## 渲染（Rendering）  
 
+	 Rendition:flow   
+	   说明：指定作者所希望的阅读系统处理内容（的顺序）。   
+	许可值  :paginated|scrooled-contious|scrolled-doc|auto。默认值是auto。  
+	总数：0或1个   
+	延伸：为给定的rendition设置全局值。不得使用refines属性在meta标签上进行设置。  
+	例子   
+``` 
+<meta property="rendition:flow">scrolled-doc</meta>   
+```
 
 	 Rendition:flow   
 	   说明：指定作者所希望的阅读系统处理内容（的顺序）。   
@@ -840,6 +849,18 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 <meta property="rendition:flow">scrolled-doc</meta>   
 ```
 
+	 Rendition:layout   
+	   说明：指明所给定的rendition是流式的还是预分页的。   
+	许可值  :pre-paginated|reflowable。默认值是reflowable。  
+	总数：0或1个   
+	延伸：为给定的rendition设置全局值。不得使用refines属性在meta标签上进行设置。  
+	例子   
+``` 
+
+<meta property="rendition:layout">pre-paginated</meta>
+   
+```
+
 	 Rendition:orientation   
 	   说明：指定作者所希望的方向，给定的rendition渲染在这个方向。  
 	许可值  :portrait|landscape|auto。默认值是auto。  
@@ -847,7 +868,7 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 	延伸：为给定的rendition设置全局值。不得使用refines属性在meta标签上进行设置。  
 	例子   
 ``` 
-<meta property="rendition:flow">scrolled-doc</meta>   
+<meta property="rendition:flow">landscape</meta>   
 ```
 
 	 Rendition:spread   
@@ -860,11 +881,10 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 <meta property="rendition:spread">both</meta>   
 ```
 
-
 	 Rendition:viewport   
-	   说明：为预分页的XHTML和SVG内容文件所在的显示框指定CSS。   
+	   说明：为预分页（[pre-paginated]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout)）的XHTML和SVG内容文件所在的显示框指定CSS。   
 	需要的值  : width=x, height=y   
-	总数：没有refines属性：0或1个（[全局设置]( http://www.idpf.org/epub/301/spec/epub-publications.html#property-viewport-global)）；有refines属性：0或多个（[书脊改写）(http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport-local)）   
+	总数：没有refines属性：0或1个（[全局设置]( http://www.idpf.org/epub/301/spec/epub-publications.html#property-viewport-global)）；有refines属性：0或多个（[书脊改写](http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport-local)）   
 	延伸：在没有refines属性时为给定的rendition设置全局值。否则用于从refines属性引来的itemref元素。   
 	例子   
 ``` 
@@ -874,7 +894,6 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
          
 ### metadata的link的属性 
 下表定义一些属性，以用于metadata的link元素的rel属性。 
-
 
 › marc21xml-record
 
