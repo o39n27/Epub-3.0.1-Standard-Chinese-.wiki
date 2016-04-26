@@ -774,67 +774,59 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 <meta refines="#t3" property="group-position">2</meta>  
 ```
 
-identifier-type属性
-          
-            :	identifier-type属性指示identifier的形式或性质。 
-     说明    :	当从代码清单或哈希提取identifier-type属性值的时候，应加上[http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-scheme scheme]以确定其来源。
+	 identifier-type  
+	 说明： identifier-type属性指示identifier的形式或性质。  
+	 	当从代码清单或哈希提取identifier-type属性值的时候，应加上[scheme]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-scheme)以确定其来源。  
+	  许可值:   xsd:string  
+	 总数:   在元数据段：0或多个；附到其它元数据：0或1个   
+	 延伸：  identifier  
+	 例子  
+```
+ <meta refines="#src-id" property="identifier-type" scheme="onix:codelist5">15</meta>  
+```
 
-     许可值  ：   xsd:string
+	 meta-auth   
+	 说明: meta-auth属性提供包元数据实例的作者名称。  
+	 许可值: xsd:string  
+	 总数: 在元数据段：0或多个；附到其它元数据：0或1个   
+	 延伸：  identifier  
+	 例子  
+```
+<meta refines="isbn-id" property="meta-auth" id="meta-authority-01">Metadata Authority Inc.</meta>  
+```
 
-     总数    :   在元数据段：0或多个
-            :	附到其它元数据：0或多个 
+	 Role 
+	说明: role属性描述creator或contributor所进行的工作的性质(如，此人是作者还是编辑）。  
+	 许可值: xsd:string  
+	 总数: 在元数据段：0或多个；附到其它元数据：0或1个   
+	 延伸：  contributor, creator  
+	 例子           
+ ```
+<meta refines="#creator" property="role" scheme="marc:relators">aut</meta>  
+```
 
-     延伸    :	identifier
+	 Source-of  
+	说明: EPUB出版物的给定[Rendition]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)所保留的资源，其出自何处由source-of属性指明一个独特的方面。  
+	 	本规范定义一个值pagination，用于指明所引用的[source]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcsource)元素，乃是内容里面所定义的[pagebreak]( http://www.idpf.org/epub/vocab/structure/epub30-vocab-structure.html#pagebreak)属性的来源。   
+	 许可值: pagination  
+	 总数: 在元数据段：0或多个；附到其它元数据：0或1个   
+	 延伸：source    
+	 例子           
+ ```
+<meta refines="#isbn" property="source-of">pagination</meta>   
+```
 
-     例子    :	<meta refines="#src-id" property="identifier-type" scheme="onix:codelist5">15</meta>
-
-
-meta-auth属性
-          
- 
-     说明    :	meta-auth属性提供包元数据实例的作者名称。
-
-     许可值  ：   xsd:string
-
-     总数    :   在元数据段：0或多个
-            :	附到其它元数据：0或多个 
-
-     延伸    :	identifier
-
-     例子    :	<meta refines="isbn-id" property="meta-auth" id="meta-authority-01">Metadata Authority Inc.</meta>
-
-
-role属性
-          
- 
-     说明    :	role属性描述creator或contributor所进行的工作的性质(如，此人是作者还是编辑）。
-            :	当从代码清单或哈希提取role属性的值的时候，应加上[http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-scheme scheme]以确定其来源。
-
-     许可值  ：   xsd:string
-
-     总数    :   在元数据段：0或多个
-            :	附到其它元数据：0或多个 
-
-     延伸    :	contributor, creator
-
-     例子    :	<meta refines="#creator" property="role" scheme="marc:relators">aut</meta>
-
-
-title-type属性
-          
-            :	title-type属性指明title的性质或形式。
-     说明    :	当从代码清单或哈希提取title-type属性值的时候，应加上[http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-scheme scheme]以确定其来源。
-            :	在没有指定scheme的时候，阅读系统应该能识别下列title类型值：main、subtitle、short、collection、edition和expanded。
-
-     许可值  ：   xsd:string
-
-     延伸    :	title
-
-     总数    :   在元数据段：0或多个
-            :	附到其它元数据：0或多个 
-
-     例子    :	<meta refines="#title" property="title-type">main</meta>
-
+	 title-type   
+	   说明：  title-type属性指明title的性质或形式。当从代码清单或哈希提取title-type属性值的时候，应加上[scheme]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-scheme)以确定其来源。  
+	 	在没有指定scheme的时候，阅读系统应该能识别下列title类型值：main、subtitle、short、collection、edition和expanded。    
+	许可值  ：   xsd:string       
+	总数    :   在元数据段：0或多个;附到其它元数据：0或1个   
+	延伸    :	title      
+	例子   
+``` 
+<meta refines="#title" property="title-type">main</meta>  
+```
+         
 ### metadata的link的属性 
 下表定义一些属性，以用于metadata的link元素的rel属性。 
 
