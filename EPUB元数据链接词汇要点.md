@@ -4,7 +4,7 @@
 
 用作metadata的[link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem)元素[rel]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-link-rel)属性的各个属性，定义在[Link Relationships Vocabulary]( http://www.idpf.org/epub/vocab/package/link/)规范里。  
 
-（这里是中文要点、未更新）  
+（这里是中文要点、未更新）(点击看[原文全文](http://www.idpf.org/epub/vocab/package/link/))  
 
 › marc21xml-record
 
