@@ -54,7 +54,7 @@ onix-record属性说明引用的资源是ONIX记录 [ONIX](http://idpf.org/epub/
 › xml-signature 
 
 说明:  
-xml-signature属性说明引用的资源含有对相关属性或出版物的XML签名[http://idpf.org/epub/301/spec/epub-publications.html#refXMLDSIGCORE [XML DSIG Core]]。
+xml-signature属性说明引用的资源含有对相关属性或出版物的XML签名[XML DSIG Core]( http://idpf.org/epub/301/spec/epub-publications.html#refXMLDSIGCORE)。
 
 总数:    0个或1个  
 
@@ -76,5 +76,7 @@ xmp-record属性说明引用的资源是XMP记录[XMP](http://idpf.org/epub/301/
 仅仅适用于出版物。有[refines](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-link-refines)属性的时候不得使用。  
 
 例子:  
-```<link rel="xmp-record" href="pub/meta/nor-wood-xmp.xml"/>  
+```
+<link rel="xmp-record" href="pub/meta/nor-wood-xmp.xml"/>   
+
 ```
