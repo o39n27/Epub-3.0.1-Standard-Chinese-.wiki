@@ -24,7 +24,7 @@
     说明    :	mathml属性表示所描述的出版物资源有一个或多个MathML标记实例。
 
 应用于  :     EPUB内容文件（EPUB Content Documents）。  
-[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub EPUB Content Documents]  
+[EPUB Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)  
 基数    :	0个或1个。  
 用法    :	当且仅当满足上面的“说明”时必须设定。  
    
@@ -36,69 +36,59 @@
 
 
     应用于  :     EPUB导航文件（EPUB Navigation Document）。  
-[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav EPUB Navigation Document]  
-基数    :	0个或1个。  
+[EPUB Navigation Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav)  
+基数    :	1个。  
     用法    :	要求   
 
 › remote-resources
 
 说明    :	remote-resources属性表示所描述的出版物资源包含一个或多个对位于EPUB容器外的其它资源的内部引用。（详细情况请看Publication Resource Locations）。  
 [Publication Resource Locations]( http://idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)  
-
 应用于  :     所有具备内部引用能力的出版物资源（如HTML，SVG内容文件，EPUB样式表，媒体覆盖文件）。  
-
 基数    :	0个或1个。  
     用法    :	当且仅当满足上面的“说明”时必须设定。  
 
 › scripted
 
-    说明    :     scripted属性表示所描述的出版物资源为[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-scripted Scripted Content Document（脚本内容文件）]（即含有脚本文件和/或html5表单元素）。
-
-    应用于  :     EPUB内容文件。
-
-    基数    :	0个或1个。
-
-    用法    :	当且仅当满足上面的“说明”时必须设定。
-
+    说明    :     scripted属性表示所描述的出版物资源为[Scripted Content Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-scripted)（脚本内容文件）（即含有脚本文件和/或html5表单元素）。  
+    应用于  :     EPUB内容文件。  
+    基数    :	0个或1个。  
+    用法    :	当且仅当满足上面的“说明”时必须设定。  
 
 › svg
 
 说明    :     svg属性表示所描述的出版物资源有一个或多个SVG标记实例。  
-This property MUST be set when SVG markup is included directly in the resource and MAY be set when the SVG is referenced from the resource (e.g., from an[HTML5] img, object oriframe element).  
+如果SVG标记直接包含在资源里，则必须设置本属性。如果SVG标记是从资源引用而来（如引自HTML5的img对象，或者 是iframe元素），则可以设置本属性。  
 
-    应用于  :     [http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml XHTML Content Documents]，其值用于[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg SVG Content Documents]。
-
-    基数    :	0个或1个。
-
-    用法    :	当且仅当满足上面的“说明”时必须设定。
-
+    应用于  :     [XHTML Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)，其值用于[SVG Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg)。  
+    基数    :	0个或1个。  
+    用法    :	当且仅当满足上面的“说明”时必须设定。  
 
 › switch
 
-    说明    :	switch属性表示所描述的出版物资源有一个或多个[http://idpf.org/epub/301/spec/epub-contentdocs.html#elemdef-switch epub:switch]元素的实例。
-
-    应用于  :     [http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml XHTML Content Documents]。
-
-    基数    :	0个或1个。
-
-    用法    :	当且仅当满足上面的“说明”时必须设定。
-
-只要是由item引用的资源与它们各自的定义相符合，就必须指定mathml, remote-resources, scripted, svg和switch属性。这些属性并不传递到加进资源的内容(如：通过HTML5的iframe元素)。 例如，如果非脚本化的XHTML内容文件入嵌脚本化的内容文件，仅仅是嵌入（有脚本的）文件的manifest的item properties属性才拥有scripted值。 
-
+说明    :	switch属性表示所描述的出版物资源有一个或多个[epub:switch]元素的实例。  
+[epub:switch]( http://idpf.org/epub/301/spec/epub-contentdocs.html#elemdef-switch)  
+    应用于  :     [XHTML Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)。  
+    基数    :	0个或1个。  
+    用法    :	当且仅当满足上面的“说明”时必须设定。  
+只要是由item引用的资源与它们各自的定义相符合，就必须指定mathml, remote-resources, scripted, svg和switch属性。这些属性并不传递到加进资源的内容(如：通过HTML5的iframe元素)。 例如，如果非脚本化的XHTML内容文件入嵌脚本化的内容文件，仅仅是嵌入（有脚本的）文件的manifest的item properties属性才拥有scripted值。  
 
 例子：
 
-下例显示一个代表EPUB导航文件的manifest的item元素。
+下例显示一个代表EPUB导航文件的manifest的item元素。  
+```
+<item properties="nav" id="c1" href="c1.xhtml" media-type="application/xhtml+xml" />  
+```
 
-<item properties="nav" id="c1" href="c1.xhtml" media-type="application/xhtml+xml" />
+下例显示一个代表出版物封面图像的manifest的item元素。   
+```
+<item properties="cover-image" id="ci" href="cover.svg" media-type="image/svg+xml" />  
+```
 
-下例显示一个代表出版物封面图像的manifest的item元素。
-
-<item properties="cover-image" id="ci" href="cover.svg" media-type="image/svg+xml" />
-
-下例显示一个代表脚本化内容文件的manifest的item元素，内容文件也含有嵌入的MathML。
-
-<item properties="scripted mathml" id="c2" href="c2.xhtml" media-type="application/xhtml+xml" />
+下例显示一个代表脚本化内容文件的manifest的item元素，内容文件也含有嵌入的MathML。  
+```
+<item properties="scripted mathml" id="c2" href="c2.xhtml" media-type="application/xhtml+xml" />  
+``` 
 
 ### spine的itemref的属性 
 下表定义一些属性，以用于itemref的property属性。 
