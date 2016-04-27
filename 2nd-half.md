@@ -89,33 +89,115 @@
 <item properties="scripted mathml" id="c2" href="c2.xhtml" media-type="application/xhtml+xml" />  
 ``` 
 
-### spine的itemref的属性 
-下表定义一些属性，以用于itemref的property属性。 
+### spine的itemref的属性   
 
-“基数”指的是在包文件范围内必须出现的次数；“用法”指的是使用的条件。
+下表定义一些属性，以用于itemref的property属性。   
+“基数”指的是在包文件范围内必须出现的次数；“用法”指的是使用的条件。  
 
-› page-spread-left
+› rendition:align-x-center  
 
-   说明    :	page-spread-left属性指示与item相关的EPUB内容文件的第一页是两页的左边。
+说明    :	page-spread-left属性指示与item相关的EPUB内容文件的第一页是两页的左边。  
+基数    :	0个或1个。  
+用法    :	可选。  
 
-   基数    :	0个或1个。
+› rendition:flow-auto  
 
-   用法    :	可选。不能将本属性指定给已经指定了page-spread-right属性的temref。 
+说明    :	page-spread-left属性指示与item相关的EPUB内容文件的第一页是两页的左边。  
+基数    :	0个或1个。  
+用法    :	可选。  
 
+› rendition:flow-paginated  
+
+说明    :	page-spread-left属性指示与item相关的EPUB内容文件的第一页是两页的左边。  
+基数    :	0个或1个。  
+用法    :	可选。  
+
+› rendition:flow-scrolled-continuous  
+
+说明    :	page-spread-left属性指示与item相关的EPUB内容文件的第一页是两页的左边。  
+基数    :	0个或1个。  
+用法    :	可选。  
+
+› rendition:flow-scrolled-doc  
+
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
+› rendition:layout-pre-paginated  
+
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
+› rendition:layout-reflowable  
+
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
+
+› rendition:orientation-auto  
+
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
+› rendition:orientation-landscape  
+
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
+
+› rendition:orientation-portrait  
+
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
+› rendition:page-spread-center  
+
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
+
+› page-spread-left  
+
+说明    :	page-spread-left属性指示与item相关的EPUB内容文件的第一页是两页的左边。  
+基数    :	0个或1个。  
+用法    :	可选。不能将本属性指定给已经指定了page-spread-right或者是rendition:page-spread-center属性的itemref。 
 
 › page-spread-right
 
-   说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。不能将本属性指定给已经指定了page-spread-right或者是rendition:page-spread-center属性的temref。  
 
-   基数    :	0个或1个。
+› rendition:spread-auto  
 
-   用法    :	可选。不能将本属性指定给已经指定了page-spread-right属性的temref。  
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
+› rendition:spread-both  
 
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
+› rendition:spread-landscape  
+
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
+› rendition:spread-none
+
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
+› rendition:spread-portrait
+
+说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+基数    :	0个或1个。  
+用法    :	可选。
 
 例子：
 
-下例说明一副两页的地图如何在spine里进行指明。
-
+下例说明一副两页的地图如何在spine里进行指明。  
+```
 <spine>
 	<itemref idref="title"/>
 	<itemref idref="ps-1-l" properties="page-spread-left"/>
@@ -123,6 +205,8 @@
 	<itemref idref="toc"/>
 	…
 </spine>
+  
+```
 
 # Publication Resources 出版物资源=
 ## 核心媒体类型  
