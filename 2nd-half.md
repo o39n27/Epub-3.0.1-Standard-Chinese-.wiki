@@ -14,28 +14,26 @@
 › cover-image
 
 说明    :	cover-image属性把所描述的资源识别为封面图像。  
-    应用于  :     所有raster and vector image 类型。  
+应用于  :     所有raster and vector image 类型。  
 [raster and vector image types]( http://idpf.org/epub/301/spec/epub-publications.html#tbl-core-media-types)。  
-    基数    :	0个或1个。
+基数    :	0个或1个。
 用法    :	可选   
 
 › mathml  
 
-    说明    :	mathml属性表示所描述的出版物资源有一个或多个MathML标记实例。
-
+说明    :	mathml属性表示所描述的出版物资源有一个或多个MathML标记实例。  
 应用于  :     EPUB内容文件（EPUB Content Documents）。  
-[EPUB Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)  
+[EPUB Content Documents](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)  
 基数    :	0个或1个。  
 用法    :	当且仅当满足上面的“说明”时必须设定。  
    
-
 › nav  
 
 说明    :	nav属性表示所描述的出版物资源构成给定rendition的EPUB导航文件（EPUB Navigation Document）。  
-[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav EPUB Navigation Document]  
+[EPUB Navigation Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav)  
 
 
-    应用于  :     EPUB导航文件（EPUB Navigation Document）。  
+应用于  :     EPUB导航文件（EPUB Navigation Document）。  
 [EPUB Navigation Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav)  
 基数    :	1个。  
     用法    :	要求   
@@ -46,31 +44,32 @@
 [Publication Resource Locations]( http://idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)  
 应用于  :     所有具备内部引用能力的出版物资源（如HTML，SVG内容文件，EPUB样式表，媒体覆盖文件）。  
 基数    :	0个或1个。  
-    用法    :	当且仅当满足上面的“说明”时必须设定。  
+用法    :	当且仅当满足上面的“说明”时必须设定。  
 
 › scripted
 
-    说明    :     scripted属性表示所描述的出版物资源为[Scripted Content Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-scripted)（脚本内容文件）（即含有脚本文件和/或html5表单元素）。  
-    应用于  :     EPUB内容文件。  
-    基数    :	0个或1个。  
-    用法    :	当且仅当满足上面的“说明”时必须设定。  
+说明    :     scripted属性表示所描述的出版物资源为Scripted Content Document 。
+[Scripted Content Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-scripted) （脚本内容文件，即含有脚本文件和/或html5表单元素）。  
+应用于  :     EPUB内容文件。  
+基数    :	0个或1个。  
+用法    :	当且仅当满足上面的“说明”时必须设定。  
 
 › svg
 
-说明    :     svg属性表示所描述的出版物资源有一个或多个SVG标记实例。  
+说明    ：svg属性表示所描述的出版物资源有一个或多个SVG标记实例。  
 如果SVG标记直接包含在资源里，则必须设置本属性。如果SVG标记是从资源引用而来（如引自HTML5的img对象，或者 是iframe元素），则可以设置本属性。  
-
-    应用于  :     [XHTML Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)，其值用于[SVG Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg)。  
-    基数    :	0个或1个。  
-    用法    :	当且仅当满足上面的“说明”时必须设定。  
+应用于  ：XHTML Content Documents，其值用于SVG Content Documents。  
+[XHTML Content Documents](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)；[SVG Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg)。  
+基数    :	0个或1个。  
+用法    :	当且仅当满足上面的“说明”时必须设定。  
 
 › switch
 
 说明    :	switch属性表示所描述的出版物资源有一个或多个[epub:switch]元素的实例。  
 [epub:switch]( http://idpf.org/epub/301/spec/epub-contentdocs.html#elemdef-switch)  
-    应用于  :     [XHTML Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)。  
-    基数    :	0个或1个。  
-    用法    :	当且仅当满足上面的“说明”时必须设定。  
+应用于  :     [XHTML Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)。  
+基数    :	0个或1个。  
+用法    :	当且仅当满足上面的“说明”时必须设定。  
 只要是由item引用的资源与它们各自的定义相符合，就必须指定mathml, remote-resources, scripted, svg和switch属性。这些属性并不传递到加进资源的内容(如：通过HTML5的iframe元素)。 例如，如果非脚本化的XHTML内容文件入嵌脚本化的内容文件，仅仅是嵌入（有脚本的）文件的manifest的item properties属性才拥有scripted值。  
 
 例子：
@@ -94,7 +93,6 @@
 下表定义一些属性，以用于itemref的property属性。 
 
 “基数”指的是在包文件范围内必须出现的次数；“用法”指的是使用的条件。
-
 
 › page-spread-left
 
