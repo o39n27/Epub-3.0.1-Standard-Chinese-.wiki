@@ -13,50 +13,42 @@
 
 › cover-image
 
-    说明    :	cover-image属性把所描述的资源识别为封面图像。
-
+说明    :	cover-image属性把所描述的资源识别为封面图像。  
     应用于  :     所有raster and vector image 类型。  
 [raster and vector image types]( http://idpf.org/epub/301/spec/epub-publications.html#tbl-core-media-types)。  
     基数    :	0个或1个。
+用法    :	可选   
 
-    用法    :	可选 
-
-
-› mathml
+› mathml  
 
     说明    :	mathml属性表示所描述的出版物资源有一个或多个MathML标记实例。
 
-    应用于  :     EPUB内容文件（[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub EPUB Content Documents]）。
-
-    基数    :	0个或1个。
-
-    用法    :	当且仅当满足上面的“说明”时必须设定。
-
+应用于  :     EPUB内容文件（EPUB Content Documents）。  
+[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub EPUB Content Documents]  
+基数    :	0个或1个。  
+用法    :	当且仅当满足上面的“说明”时必须设定。  
    
 
-› nav
+› nav  
 
-    说明    :	nav属性表示所描述的出版物资源构成给定rendition的EPUB导航文件（[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav EPUB Navigation Document]）。
-
-    应用于  :     EPUB导航文件（[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav EPUB Navigation Document]）。
-
-    基数    :	0个或1个。
-
-    用法    :	要求 
+说明    :	nav属性表示所描述的出版物资源构成给定rendition的EPUB导航文件（EPUB Navigation Document）。  
+[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav EPUB Navigation Document]  
 
 
+    应用于  :     EPUB导航文件（EPUB Navigation Document）。  
+[http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav EPUB Navigation Document]  
+基数    :	0个或1个。  
+    用法    :	要求   
 
 › remote-resources
 
-    说明    :	remote-resources属性表示所描述的出版物资源包含一个或多个对位于EPUB容器外的其它资源的内部引用。(详细情况请看[http://idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations Publication Resource Locations])
+说明    :	remote-resources属性表示所描述的出版物资源包含一个或多个对位于EPUB容器外的其它资源的内部引用。（详细情况请看Publication Resource Locations）。  
+[Publication Resource Locations]( http://idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)  
 
-    应用于  :     所有具备内部引用能力的出版物资源（如HTML，SVG内容文件，EPUB样式表，媒体覆盖文件）。
+应用于  :     所有具备内部引用能力的出版物资源（如HTML，SVG内容文件，EPUB样式表，媒体覆盖文件）。  
 
-    基数    :	0个或1个。
-
-    用法    :	当且仅当满足上面的“说明”时必须设定。
-
-
+基数    :	0个或1个。  
+    用法    :	当且仅当满足上面的“说明”时必须设定。  
 
 › scripted
 
