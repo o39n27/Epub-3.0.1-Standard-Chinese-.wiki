@@ -223,9 +223,37 @@
 ##### 用法  
 当rendition:flow属性加在meta元素上面的时候，表明作者全局倾向于对内容流（作某个）处理（如，对所有的spine项目）。作者可以可以指定是偏向于动态分页还是滚屏。对滚屏内容，还可以指明连续的EPUB内容文件作为一个视点连续滚屏，还是每一个进行单独渲染（即，文件之间动态分页）。  
 如果阅读系统支持指明的渲染（方式），它就应该使用这个方法来处理内容流。但是可以给用户一个改写渲染方式的选择。  
-如果在metadata字段没有携带这个属性的meta元素，阅读系统必须默认auto是全局值。  
+如果在metadata字段没有携带这个属性的meta元素，阅读系统必须默认auto是全局值。阅读系统只能支持这一个作为默认值。  
+如果阅读系统支持rendition:layout属性，而且在spine项目上面rendition:layout的值已经被设置为pre-paginated，那么就应该忽略rendition:flow属性。  
 
+##### 许可值  
+定义了下列值供rendition:flow属性使用。  
 
+	 Paginated  
+	 	阅读系统应该动态分页所有的内容流。  
+	 Scrolled-continuous  
+	 	阅读系统渲染内容文件的方式是：内容流是滚屏的，给定rendition所代表的EPUB出版物则按照一个连续滚屏挨个展现spine项目。本地改写的情形例外。  
+[http://www.idpf.org/epub/301/spec/epub-publications.html#layout-property-flow-overrides]()  
+	 Scrolled-doc  
+	 	阅读系统渲染内容文件的方式是：内容流是滚屏的，而每个spine项目则是单独作为一个滚屏文件。  
+	 Auto  
+	 作者对内容流（的方向）没有偏好。阅读系统渲染内容既可以按照自己的默认方法，也可以按照用户的偏好，只要可行就好。  
+
+	 例子  
+
+下面的例子演示作者的意图是，用分页渲染，目录滚屏。  
+
+``` 
+<metadata>
+    <meta property="rendition:flow">paginated</meta>
+</metadata>
+
+<spine>
+    <itemref idref="toc" properties="rendition:flow-scrolled-doc"/>
+    <itemref idref="c01"/>
+</spine>
+   
+```
 # Publication Resources 出版物资源=
 ## 核心媒体类型  
  
@@ -446,4 +474,5 @@ EPUB出版物3.0标准目前没有在包文件格式里提供加密、签字或�
 # 参考文献
 
 [[category:EPUB]]
+
 
