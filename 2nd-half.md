@@ -254,22 +254,23 @@
 </spine>   
 
 ##### spine改写  
-可以在spine的itemref元素上面本地指定rendition:flow-auto，rendition:flow-paginated，rendition:flow-scrolled-continuous，rendition:flow-scrolled-doc和属性。这样的话，给定spine的全局值就要被改写。  
+可以在spine的itemref元素上面本地指定rendition:flow-auto, rendition:flow-paginated, rendition:flow-scrolled-continuous, rendition:flow-scrolled-doc和属性。这样的话，给定spine的全局值就要被改写。  
 
 #### rendition:align-x-center属性  
+
 当spine项目设有[rendition:align-x-center]( http://www.idpf.org/epub/301/spec/epub-publications.html#align-x-center)属性的时候，就表明渲染的内容应该在视口或者展开内水平居中。这个属性不影响spine项目的渲染，（影响的）只是在内容框架里面的放置（方式）。  
 对于流式内容，支持该属性的阅读系统必须居中每个虚拟页面。  
 当不支持本属性或者没有指定的时候，本规范的这个版本没有定义一个默认的渲染行为。阅读系统可以按照自己的设计来渲染spine项目。  
 
 	 	注  
-	 	开发本属性的初衷，主要是为了处理Naka-Tobira(中扉，下节标题页)，因为在内容渲染里面没有可靠的居中对齐控制。当然，随着CSS对分页媒体的演进，这个属性也许有一天被废除。建议作者可以的话尽量使用CSS。  
+开发本属性的初衷，主要是为了处理Naka-Tobira(中扉，下节标题页)，因为在内容渲染里面没有可靠的居中对齐控制。当然，随着CSS对分页媒体的演进，这个属性也许有一天被废除。建议作者可以的话尽量使用CSS解决问题。  
 
 
 ## Fixed-layout属性  
 ### 概要  
 
-本节是说明性质的
-
+本节是说明性质的  
+和纸质书或者PDF文件不一样，EPUB文件的设计就是为了变化。文件内容为了适合屏幕尺寸或者用户的需要而流动。正如[Rendering and CSS]( http://www.idpf.org/epub/301/spec/epub-overview.html#sec-rendering)（渲染与CSS）里说的，“内容展现应该适用于用户，而不是反过来”  
 
 
 ```
