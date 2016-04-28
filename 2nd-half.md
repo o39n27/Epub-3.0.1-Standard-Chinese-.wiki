@@ -96,103 +96,105 @@
 
 › rendition:align-x-center  
 
-说明    :	page-spread-left属性指示与item相关的EPUB内容文件的第一页是两页的左边。  
-基数    :	0个或1个。  
+说明    :	指示给定的书脊（spine）应该在视口或者展开（spread）里水平居中。  
+基数    :	0个或多个。  
 用法    :	可选。  
 
 › rendition:flow-auto  
 
-说明    :	page-spread-left属性指示与item相关的EPUB内容文件的第一页是两页的左边。  
-基数    :	0个或1个。  
-用法    :	可选。  
+说明    :	指示作者没有倾向于如何展开内容   
+基数    :	0个或多个。  
+用法    :	可选。如果itemref指定了rendition:flow-paginated,rendition:flow-scrolled-continuous，或者rendition:flow-scrolled-doc属性，就不能够把本属性指定给它。  
 
 › rendition:flow-paginated  
 
-说明    :	page-spread-left属性指示与item相关的EPUB内容文件的第一页是两页的左边。  
-基数    :	0个或1个。  
-用法    :	可选。  
+说明    :	指明作者希望对内容流进行动态分页。  
+基数    :	0个或多个。  
+用法    :	可选。如果itemref指定了rendition:flow-auto,rendition:flow-scrolled-continuous，或者rendition:flow-scrolled属性，就不能够把本属性指定给它。  
 
 › rendition:flow-scrolled-continuous  
 
-说明    :	page-spread-left属性指示与item相关的EPUB内容文件的第一页是两页的左边。  
-基数    :	0个或1个。  
-用法    :	可选。  
+说明    :	指明作者希望对内容流滚屏，并且连续滚屏本属性的后续spine项目。  
+	滚屏的方向定义为相对于块流动的方向（CSS3WritingModes），这里的块指的是由itemref元素引用而来的XHTML内容文件的root元素。  
+[CSS3WritingModes](http://www.idpf.org/epub/301/spec/epub-publications.html#refCSS3WritingModesModule)  
+基数    :	0个或多个。  
+用法    :	可选。如果itemref指定了rendition:flow-auto,rendition:flow-scrolled-paginated，或者rendition:flow-scrolled-doc属性，就不能够把本属性指定给它。  
 
 › rendition:flow-scrolled-doc  
 
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
-用法    :	可选。
+说明    :	指明作者希望对内容流滚屏，并且具有这个属性的每个书脊（spine）项目要作为分开的滚屏文件进行渲染。  
+基数    :	0个或多个。  
+用法    :	可选。如果itemref指定了rendition:flow-auto,rendition:flow-scrolled-continuous，或者rendition:flow-paginated属性，就不能够把本属性指定给它。  
 › rendition:layout-pre-paginated  
-
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
-用法    :	可选。
+说明    :	指明给定的书脊（spine）项是预分页的。  
+基数    :	0个或多个。  
+用法    :	可选。如果itemref指定了rendition: layout-reflowable属性，就不能够把本属性指定给它。  
 › rendition:layout-reflowable  
 
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
+基数    :	0个或多个。  
 用法    :	可选。
 
 › rendition:orientation-auto  
 
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
-用法    :	可选。
-› rendition:orientation-landscape  
+基数    :	0个或多个。  
+用法    :	可选。  
 
+› rendition:orientation-landscape  
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
-用法    :	可选。
+基数    :	0个或多个。  
+用法    :	可选。  
 
 › rendition:orientation-portrait  
-
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
-用法    :	可选。
+基数    :	0个或多个。  
+用法    :	可选。   
 › rendition:page-spread-center  
 
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
-用法    :	可选。
+基数    :	0个或多个。  
+用法    :	可选。  
+
 
 › page-spread-left  
 
 说明    :	page-spread-left属性指示与item相关的EPUB内容文件的第一页是两页的左边。  
-基数    :	0个或1个。  
+基数    :	0个或多个。  
 用法    :	可选。不能将本属性指定给已经指定了page-spread-right或者是rendition:page-spread-center属性的itemref。 
 
 › page-spread-right
 
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
+基数    :	0个或多个。  
 用法    :	可选。不能将本属性指定给已经指定了page-spread-right或者是rendition:page-spread-center属性的temref。  
 
 › rendition:spread-auto  
 
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
+基数    :	0个或多个。  
 用法    :	可选。
 › rendition:spread-both  
 
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
+基数    :	0个或多个。  
 用法    :	可选。
 › rendition:spread-landscape  
-
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
-用法    :	可选。
+基数    :	0个或多个。  
+用法    :	可选。  
+
 › rendition:spread-none
 
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
-用法    :	可选。
-› rendition:spread-portrait
+基数    :	0个或多个。  
+用法    :	可选。  
+
+› rendition:spread-portrait  
 
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
-基数    :	0个或1个。  
-用法    :	可选。
+基数    :	0个或多个。  
+用法    :	可选。  
 
 例子：
 
