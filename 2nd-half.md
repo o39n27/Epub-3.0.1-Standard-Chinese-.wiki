@@ -189,15 +189,15 @@
 
 › rendition:spread-none
 
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+说明    :	指明阅读系统对spine项目不得进行合成展开。  
 基数    :	0个或多个。  
-用法    :	可选。  
+用法    :	可选。不能将本属性指定给已经指定了rendition:spread-portrait,rendition:spread-both,rendition:spread-auto或者是rendition:spread-landscape属性的itemref。  
 
 › rendition:spread-portrait  
 
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+说明    :	指明阅读系统对spine项目的展开，只有在垂直朝向的时候进行合成展开。  
 基数    :	0个或多个。  
-用法    :	可选。  
+用法    :	可选。不能将本属性指定给已经指定了rendition:spread-landscape,rendition:spread-both,rendition:spread-auto或者是rendition:spread-none属性的itemref。  
 
 例子：
 
@@ -209,8 +209,7 @@
 	<itemref idref="ps-1-r" properties="page-spread-right"/>
 	<itemref idref="toc"/>
 	…
-</spine>
-  
+</spine>  
 ```
 
 # Publication Resources 出版物资源=
