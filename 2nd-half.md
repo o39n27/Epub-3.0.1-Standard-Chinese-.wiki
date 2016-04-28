@@ -125,6 +125,7 @@
 说明    :	指明作者希望对内容流滚屏，并且具有这个属性的每个书脊（spine）项目要作为分开的滚屏文件进行渲染。  
 基数    :	0个或多个。  
 用法    :	可选。如果itemref指定了rendition:flow-auto,rendition:flow-scrolled-continuous，或者rendition:flow-paginated属性，就不能够把本属性指定给它。  
+
 › rendition:layout-pre-paginated  
 说明    :	指明给定的书脊（spine）项是预分页的。  
 基数    :	0个或多个。  
@@ -132,30 +133,30 @@
 
 › rendition:layout-reflowable  
 
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+说明    :	指明给定的spine项是流式的。  
 基数    :	0个或多个。  
-用法    :	可选。
+用法    :	可选。指定了rendition: layout-pre-paginated属性的itemref，就不能够把本属性指定给它。
 
 › rendition:orientation-auto  
 
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+说明    :	指明阅读系统可以决定spine项目的朝向。  
 基数    :	0个或多个。  
-用法    :	可选。  
+用法    :	可选。指定有rendition:orientation-landscape或者rendition:orientation-portrait属性的itemref，就不能够把本属性指定给它  
 
 › rendition:orientation-landscape  
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+说明    :	指明给定的spine项目必须水平展现。  
 基数    :	0个或多个。  
-用法    :	可选。  
+用法    :	可选。指定了rendition: layout-pre-paginated属性的itemref，就不能够把本属性指定给它。  
 
 › rendition:orientation-portrait  
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+说明    :	指明给定的spine项目必须垂直展现。  
 基数    :	0个或多个。  
-用法    :	可选。   
+用法    :	可选。指定有rendition:orientation-landscape，rendition:orientation-auto属性的itemref，就不能够把本属性指定给它。   
 › rendition:page-spread-center  
 
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+说明    :	指明把合成展开里面的内容文件强制性放置。  
 基数    :	0个或多个。  
-用法    :	可选。  
+用法    :	可选。指定了page-spread-right，page-spread-left属性的itemref，就不能够把本属性指定给它。  
 
 
 › page-spread-left  
@@ -168,22 +169,23 @@
 
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
 基数    :	0个或多个。  
-用法    :	可选。不能将本属性指定给已经指定了page-spread-right或者是rendition:page-spread-center属性的temref。  
+用法    :	可选。不能将本属性指定给已经指定了page-spread-left或者是rendition:page-spread-center属性的temref。  
 
 › rendition:spread-auto  
 
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+说明    :	指明阅读系统可以决定何时对spine项目做合成展开。  
 基数    :	0个或多个。  
-用法    :	可选。
+用法    :	可选。不能将本属性指定给已经指定了rendition:spread-portrait,rendition:spread-landscape,rendition:spread-both或者是rendition:spread-none属性的itemref。   
+
 › rendition:spread-both  
 
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+说明    :	指明阅读系统对spine项目应该按照水平和垂直的朝向进行合成展开。  
 基数    :	0个或多个。  
-用法    :	可选。
+用法    :	可选。不能将本属性指定给已经指定了rendition:spread-portrait,rendition:spread-landscape,rendition:spread-auto或者是rendition:spread-none属性的itemref。
 › rendition:spread-landscape  
-说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
+说明    :	指明阅读系统对spine项目的展开，只有在水平的时候进行合成展开。  
 基数    :	0个或多个。  
-用法    :	可选。  
+用法    :	可选。不能将本属性指定给已经指定了rendition:spread-portrait,rendition:spread-both,rendition:spread-auto或者是rendition:spread-none属性的itemref。  
 
 › rendition:spread-none
 
