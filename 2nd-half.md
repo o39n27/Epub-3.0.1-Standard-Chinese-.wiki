@@ -129,6 +129,7 @@
 说明    :	指明给定的书脊（spine）项是预分页的。  
 基数    :	0个或多个。  
 用法    :	可选。如果itemref指定了rendition: layout-reflowable属性，就不能够把本属性指定给它。  
+
 › rendition:layout-reflowable  
 
 说明    :	page-spread-right属性指示与item相关的EPUB内容文件的第一页是两页的右边。  
