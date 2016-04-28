@@ -233,7 +233,7 @@
 	 	阅读系统应该动态分页所有的内容流。  
 	 Scrolled-continuous  
 	 	阅读系统渲染内容文件的方式是：内容流是滚屏的，给定rendition所代表的EPUB出版物则按照一个连续滚屏挨个展现spine项目。本地改写的情形例外。  
-[http://www.idpf.org/epub/301/spec/epub-publications.html#layout-property-flow-overrides]()  
+[Locally overridden](http://www.idpf.org/epub/301/spec/epub-publications.html#layout-property-flow-overrides)（本地改写）  
 	 Scrolled-doc  
 	 	阅读系统渲染内容文件的方式是：内容流是滚屏的，而每个spine项目则是单独作为一个滚屏文件。  
 	 Auto  
@@ -251,8 +251,27 @@
 <spine>
     <itemref idref="toc" properties="rendition:flow-scrolled-doc"/>
     <itemref idref="c01"/>
-</spine>
-   
+</spine>   
+
+##### spine改写  
+可以在spine的itemref元素上面本地指定rendition:flow-auto，rendition:flow-paginated，rendition:flow-scrolled-continuous，rendition:flow-scrolled-doc和属性。这样的话，给定spine的全局值就要被改写。  
+
+#### rendition:align-x-center属性  
+当spine项目设有[rendition:align-x-center]( http://www.idpf.org/epub/301/spec/epub-publications.html#align-x-center)属性的时候，就表明渲染的内容应该在视口或者展开内水平居中。这个属性不影响spine项目的渲染，（影响的）只是在内容框架里面的放置（方式）。  
+对于流式内容，支持该属性的阅读系统必须居中每个虚拟页面。  
+当不支持本属性或者没有指定的时候，本规范的这个版本没有定义一个默认的渲染行为。阅读系统可以按照自己的设计来渲染spine项目。  
+
+	 	注  
+	 	开发本属性的初衷，主要是为了处理Naka-Tobira(中扉，下节标题页)，因为在内容渲染里面没有可靠的居中对齐控制。当然，随着CSS对分页媒体的演进，这个属性也许有一天被废除。建议作者可以的话尽量使用CSS。  
+
+
+## Fixed-layout属性  
+### 概要  
+
+本节是说明性质的
+
+
+
 ```
 # Publication Resources 出版物资源=
 ## 核心媒体类型  
@@ -474,5 +493,4 @@ EPUB出版物3.0标准目前没有在包文件格式里提供加密、签字或�
 # 参考文献
 
 [[category:EPUB]]
-
 
