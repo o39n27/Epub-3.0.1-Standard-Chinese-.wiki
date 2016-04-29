@@ -330,22 +330,10 @@
 ##### spine overrides改写  
 可以把rendition:layout-pre-paginated 和 rendition:layout-reflowable属性本地指定到spine的itemref元素。在此情况下，给定spine的全局值被改写。  
 
-#### rendition:align-x-center属性  
-
-### Fixed-Layout 属性  
-
-#### 概要  
-
-#### rendition:layout属性  
-
-##### 用法  
-##### 许可值  
-##### spine改写  
-
 #### rendition:orientation属性  
 ##### 用法  
 在rendition:orientation属性指定给一个meta元素的时候，表明期待的朝向全局应用于给定的rendition（即所有的spine项目）。  
-如果在metadata字段没有携带这个属性的meta元素，阅读系统必须默认auto是全局值。
+如果在metadata字段没有携带这个属性的meta元素，阅读系统必须默认auto是全局值。  
 ##### 许可值  
 定义了下面的一些值供rendition: orientation属性使用：  
 	 Landscape 
@@ -359,7 +347,7 @@
 
 栗子  
 
-下面的栗子演示不打算做合成展开的纯固定格式内容，标签锁定水平朝向。  
+下面的栗子演示不打算做合成展开的纯固定格式内容，并且锁定水平朝向。  
 ```
 <metadata>
     <meta property="rendition:layout">pre-paginated</meta>
@@ -370,17 +358,71 @@
 ```
 
 ##### spine改写  
-可以把rendition:orientation-landscape , rendition:orientation-portrait 和 rendition:orientation-auto
-#### rendition:spread属性本地指定到spine的itemref元素。在此情况下，给定spine的全局值被改写。    
+可以把rendition:orientation-landscape , rendition:orientation-portrait 和 rendition:orientation-auto属性本地指定到spine的itemref元素。在此情况下，给定spine的全局值被改写。    
 
+
+#### rendition:spread属性  
 ##### 用法  
+在rendition:spread属性指定给一个meta元素的时候，表明期待的合成展开全局地应用于给定的rendition（即所有的spine项目）。  
+如果在metadata字段没有携带这个属性的meta元素，阅读系统必须默认auto是全局值。  
 ##### 许可值  
+定义了下面的一些值供rendition: orientation属性使用：  
+	 None  
+	 阅读系统不得在合成展开里加入spine项目；  
+	 Landscape 
+	 只有设备处于水平朝向的时候，阅读系统才应该对spine项目做合成展开；  
+	 Portrait  
+	 只有设备处于垂直朝向的时候，阅读系统才应该对spine项目做合成展开；  
+	 Both  
+	不论设备处于何朝向，阅读系统应该做合成展开；
+	 Auto  
+	 没有明确定义合成展开行为。作为优化过程中利用显示面积的一部分，阅读系统可以在特定或者全部的设备朝向进行合成展开。  
+
+	 注  
+	 	在XHTML和CVG内容文件里使用合成展开的时候，通过[viewport meta element]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fxl-icb-xhtml)和[viewBox attribute]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fxl-icb-svg)给出的尺寸分别代表展开里一页的尺寸。  
+
+	 注  
+ 	在关于怎么样用page-progress-direction 属性来告示全局流动方向，以及在内容文件里面的局部page-progress-direction，请参考[spine]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-spine-elem)。  
+
+栗子  
+
+下面的栗子演示打算在水平朝向做合成展开的纯固定格式内容，并且在垂直朝向没有展开。  
+``` 
+<metadata>
+    <meta property="rendition:layout">pre-paginated</meta>
+    <meta property="rendition:spread">landscape</meta>
+</metadata>   
+```
+下面的栗子演示一个带单独固定布局标题页面的流式内容，如果设备可以进行合成展开，其中的固定布局页意在展开在右侧。  
+```
+<metadata>
+    <meta property="rendition:layout">reflowable</meta>
+    <meta property="rendition:spread">auto</meta>
+</metadata>
+
+<spine>
+    <itemref idref="titlepage" properties="page-spread-right rendition:layout-pre-paginated"/>
+</spine>   
+```
+
 ##### spine改写  
+可以把rendition:orientation-landscape , rendition:orientation-portrait 和 rendition:orientation-auto rendition:spread-landscape , rendition:spread-portrait , rendition:spread-both , rendition:spread-auto 和 rendition:spread-none属性本地指定到spine的itemref元素。在此情况下，给定spine的全局值被改写。  
 
 #### rendition:page-spread-*属性  
 
 #### rendition:viewport属性  
 
+#### rendition:align-x-center属性  
+
+### Fixed-Layout 属性  
+
+#### 概要  
+
+#### rendition:layout属性  
+
+##### 用法  
+##### 许可值  
+##### spine改写  
 
 
 
