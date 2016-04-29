@@ -243,7 +243,7 @@
 
 下面的例子演示作者的意图是，用分页渲染，目录滚屏。  
 
-``` 
+```
 <metadata>
     <meta property="rendition:flow">paginated</meta>
 </metadata>
@@ -252,10 +252,11 @@
     <itemref idref="toc" properties="rendition:flow-scrolled-doc"/>
     <itemref idref="c01"/>
 </spine>   
+```
 
 ##### spine改写  
 
-可以在spine的itemref元素上面本地指定rendition:flow-auto, rendition:flow-paginated, rendition:flow-scrolled-continuous, rendition:flow-scrolled-doc和属性。这样的话，给定spine的全局值就要被改写。  
+可以在spine的itemref元素上面本地指定rendition:flow-auto，rendition:flow-paginated，rendition:flow-scrolled-continuous，rendition:flow-scrolled-doc和属性。这样的话，给定spine的全局值就要被改写。  
 
 #### rendition:align-x-center属性  
 
