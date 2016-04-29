@@ -283,9 +283,23 @@
 #### 用法  
 当rendition:layout属性指定给meta因素后，就表明对整个EPUB出版物（即所有的spine项目）实施分页或者流式布局风格（reflowable layout style）。  
 如果在metadata字段没有携带这个属性的meta元素，阅读系统就必须假设reflowable是默认值。  
-要是rendition:layout属性被设置为pre-paginated，阅读系统在渲染合成展开（[Synthetic Spreads）(http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-synthetic-spread)）的时候，就不得在相邻内容块之间不能够留空。  
-当该属性把某个spine项目设置为pre-paginated，其内容尺寸必须按照固定格式文件（[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)）里面的规定加以设置。
+要是rendition:layout属性被设置为pre-paginated，阅读系统在渲染合成展开（[Synthetic Spreads](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-synthetic-spread)）的时候，就不得在相邻内容块之间不能够留空。  
+当该属性把某个spine项目设置为pre-paginated，其内容尺寸必须按照固定格式文件（[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)）里面的规定加以设置。  
 
+	 	注  
+	  		为了让阅读系统优化渲染效果，需要另外在包元数据里给出尺寸。具体做法请见[rendition:viewport property]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport)。  
+
+#### 许可值  
+定义了下面的一些值供rendition:layout属性使用：  
+
+	 Reflowable  
+	 给定rendition不是预分页的。渲染的时候阅读系统可以动态分页。  
+	
+	 Pre-paginated  
+	 给定rendition是预分页的。渲染的时候阅读系统必须给每个spine的itemref生成一页。  
+
+	 	注：  
+	 	典型说，阅读系统要限制或者拒绝对预分页的文件使用用户/用户代理的样式表。原因在于，由于这些文件的内在属性，动态地改变样式极有可能产生意想不到的后果。作者在选择使用预分页而非流式内容的时候，应该考虑到这些限制带给可用性还有可访问性的负面影响。相关信息请参考W3C对用户代理访问指南（[Guideline 1.4 - Provide text configuration](http://www.w3.org/TR/UAAG20/#gl-text-config)）。
 
 # Publication Resources 出版物资源  
 ## 核心媒体类型  
