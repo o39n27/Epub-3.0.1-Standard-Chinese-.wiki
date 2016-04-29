@@ -429,14 +429,14 @@
 # Publication Resources 出版物资源  
 ## 核心媒体类型  
  
-下表列出了EPUB的3核心媒体类型。当出版资源符合核心媒体类型规范，它就是核心媒体类型的资源，可以不提供备选就直接用于出版物（更多信息请看[http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow Restrictions and Fallbacks(限制和备选)]）。
+下表列出了EPUB的3核心媒体类型。当出版资源符合核心媒体类型规范，它就是核心媒体类型的资源，可以不提供备选就直接用于出版物（更多信息请看[Restrictions and Fallbacks(限制和备选)]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)）。
 
 
 表中各列代表以下信息：
 
 媒体类型(Media Type)
 
-    MIME媒体类型[http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046 [RFC2046]]用来表示在manifest给定的出版物资源。
+    MIME媒体类型[RFC2046]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)用来表示在manifest给定的出版物资源。
 
 内容类型定义(Content Type Definition)
 
@@ -477,7 +477,7 @@ EPUB核心媒体类型
 
 
      注：
-     本规范没有将任何视频编解码器定义为核心媒体类型。请看上面的[http://idpf.org/epub/301/spec/epub-publications.html#note-video-codecs note in EPUB Publications — Reading System Conformance]以获取关于EPUB出版对视频编解码器支持的推荐信息。
+     本规范没有将任何视频编解码器定义为核心媒体类型。请看上面的[note in EPUB Publications — Reading System Conformance]( http://idpf.org/epub/301/spec/epub-publications.html#note-video-codecs)以获取关于EPUB出版对视频编解码器支持的推荐信息。
 
 ## 限制与备选  
 ### 外来资源限制  
@@ -496,18 +496,18 @@ EPUB内容文件的内在备选
 
 
 EPUB样式表的内在备选 
-    >使用@font-face机制嵌入内容文件或EPUB样式表的字体可能是国外资源。阅读系统在为不受支持的字体确定备选的时候，必须使用[http://www.w3.org/TR/css3-fonts/#font-style-matching 字体样式匹配规则][CSS3Fonts]。
+    >使用@font-face机制嵌入内容文件或EPUB样式表的字体可能是国外资源。阅读系统在为不受支持的字体确定备选的时候，必须使用[字体样式匹配规则]( http://www.w3.org/TR/css3-fonts/#font-style-matching )（[CSS3Fonts]）。
 
 
 spine资源
-    >外来资源可直接从spine的itemref元素引用，在这种情况下，必须提供[http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest Manifest fallbacks]。
+    >外来资源可直接从spine的itemref元素引用，在这种情况下，必须提供[Manifest fallbacks]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)。
 
 ### Manifest备选 
 
 spine的itemref元素引用的每个出版物资源，只要不是EPUB内容文件，都应该为它们提供备选。
 
 
-备选的提供用的是manifest里item元素的fallback属性，item元素代表出版物资源。fallback属性的IDREF [ [XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)]值应该落实到manifest里的另一个item。这个备选item本身可能指定另一个备选item，如此等等。  
+备选的提供用的是manifest里item元素的fallback属性，item元素代表出版物资源。fallback属性的IDREF （[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)）值应该落实到manifest里的另一个item。这个备选item本身可能指定另一个备选item，如此等等。  
 
 
 从某个给定item的fallback属性开始的全部ID引用，它们按顺序排列的清单就是那个item的fallback链。备选链里面资源的顺序就是作者希望的备选顺序。 
@@ -519,7 +519,7 @@ spine的itemref元素引用的每个出版物资源，只要不是EPUB内容文�
 fallback链必须包含至少一个EPUB内容文件，而且不得包含自循环，即不得自引用。 
  
 
-备选也可能提供给属于EPUB内容文件的顶级内容文件。阅读系统可以选择利用这些备选，以便找到一个内容文件的最佳版本，渲染在给定的上下文里面。何时可以利用此功能的一个例子，是为脚本内容[http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3 [ContentDocs301]]提供备选的时候([http://idpf.org/epub/301/spec/epub-contentdocs.html#confreq-cd-scripted-flbk fallbacks for scripted content])。
+备选也可能提供给属于EPUB内容文件的顶级内容文件。阅读系统可以选择利用这些备选，以便找到一个内容文件的最佳版本，渲染在给定的上下文里面。何时可以利用此功能的一个例子，是为脚本内容[ContentDocs301]( http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)提供备选的时候（[fallbacks for scripted content]( http://idpf.org/epub/301/spec/epub-contentdocs.html#confreq-cd-scripted-flbk)）。
 
 ## 出版资源位置   
 
@@ -542,7 +542,7 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
 
 所有基于XML的媒体类型出版物都必须满足下列限制要求：
 
-*    它必须是符合[http://www.w3.org/TR/REC-xml-names/#Conformance Conformance of Documents]([http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces XMLNS])规定的XML1.0文件；
+*    它必须是符合[Conformance of Documents]( http://www.w3.org/TR/REC-xml-names/#Conformance )([http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces XMLNS])规定的XML1.0文件；
 *    外部识别符[http://www.w3.org/TR/2008/PER-xml-20080205/#NT-ExternalID External identifiers]不得出现在文件类型声明里面[http://idpf.org/epub/301/spec/epub-publications.html#refXML [XML]]；
 *    不得使用XInclude[http://idpf.org/epub/301/spec/epub-publications.html#refXInclude [XInclude]]；
 *    必须按照UTF-8或UTF-16[http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5 [Unicode]]编码。
