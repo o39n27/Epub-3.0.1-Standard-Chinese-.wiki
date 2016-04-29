@@ -476,8 +476,9 @@ EPUB核心媒体类型
  text/javascript===============[RFC4329]=============脚本
 
 
-     注：
-     本规范没有将任何视频编解码器定义为核心媒体类型。请看上面的[note in EPUB Publications — Reading System Conformance]( http://idpf.org/epub/301/spec/epub-publications.html#note-video-codecs)以获取关于EPUB出版对视频编解码器支持的推荐信息。
+     注：  
+
+本规范没有将任何视频编解码器定义为核心媒体类型。请看上面的[note in EPUB Publications — Reading System Conformance](http://idpf.org/epub/301/spec/epub-publications.html#note-video-codecs)以获取关于EPUB出版对视频编解码器支持的推荐信息。
 
 ## 限制与备选  
 ### 外来资源限制  
@@ -499,8 +500,9 @@ EPUB样式表的内在备选
     >使用@font-face机制嵌入内容文件或EPUB样式表的字体可能是国外资源。阅读系统在为不受支持的字体确定备选的时候，必须使用[字体样式匹配规则]( http://www.w3.org/TR/css3-fonts/#font-style-matching )（[CSS3Fonts]）。
 
 
-spine资源
-    >外来资源可直接从spine的itemref元素引用，在这种情况下，必须提供[Manifest fallbacks]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)。
+spine资源  
+
+外来资源可直接从spine的itemref元素引用，在这种情况下，必须提供[Manifest fallbacks](http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)。
 
 ### Manifest备选 
 
@@ -542,10 +544,10 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
 
 所有基于XML的媒体类型出版物都必须满足下列限制要求：
 
-*    它必须是符合[Conformance of Documents]( http://www.w3.org/TR/REC-xml-names/#Conformance )([http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces XMLNS])规定的XML1.0文件；
-*    外部识别符[http://www.w3.org/TR/2008/PER-xml-20080205/#NT-ExternalID External identifiers]不得出现在文件类型声明里面[http://idpf.org/epub/301/spec/epub-publications.html#refXML [XML]]；
-*    不得使用XInclude[http://idpf.org/epub/301/spec/epub-publications.html#refXInclude [XInclude]]；
-*    必须按照UTF-8或UTF-16[http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5 [Unicode]]编码。
+*    它必须是符合[Conformance of Documents](http://www.w3.org/TR/REC-xml-names/#Conformance )（[XMLNS]( http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces)）规定的XML1.0文件；
+*    外部识别符[External identifiers]( http://www.w3.org/TR/2008/PER-xml-20080205/#NT-ExternalID)不得出现在文件类型声明里面[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)；
+*    不得使用XInclude（[XInclude]( http://idpf.org/epub/301/spec/epub-publications.html#refXInclude)）；
+*    必须按照UTF-8或UTF-16（[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)）编码。
 
 
 不论所给的出版物资源是核心媒体类型资源，还是外来资源，都必须应用上面的限制。
@@ -558,12 +560,12 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
 该架构是规范性的。 
 
     注：
-    使用该架构来进行验证，需要支持[http://idpf.org/epub/301/spec/epub-publications.html#refNVDL [NVDL]]、[http://idpf.org/epub/301/spec/epub-publications.html#refRelaxNG [RelaxNG]]和[http://idpf.org/epub/301/spec/epub-publications.html#refISOSchematron [ISOSchematron]]的处理程序。
+    使用该架构来进行验证，需要支持[[NVDL]( http://idpf.org/epub/301/spec/epub-publications.html#refNVDL)、[RelaxNG]( http://idpf.org/epub/301/spec/epub-publications.html#refRelaxNG)和[ISOSchematron]( http://idpf.org/epub/301/spec/epub-publications.html#refISOSchematron)的处理程序。
     然而要注意，NVDL的架构层可以用嵌入的RELAX NG和单独的ISO Schematron schemas换成一个多关验证。
 
 # B. application/oebps-package+xml 媒体类型
  
-本附录为EPUB包文件注册application/oebps-package+xml媒体类型。包注册取代[http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839 RFC4839]。 
+本附录为EPUB包文件注册application/oebps-package+xml媒体类型。包注册取代[FC4839]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839)。 
 
 
 包文件是描述EPUB出版物的XML文件，它指定出版物里面的资源，也提供元数据信息。包文件及其相关标准由IDPF维护和定义。
@@ -599,8 +601,8 @@ EPUB出版物3.0标准目前没有在包文件格式里提供加密、签字或�
     无
 
 已出版的规范:
-    本媒体类型注册是用于EPUB包文件，说明见[http://www.idpf.org/epub/301/spec/epub-publications.html EPUB Publications 3.0 specification]（EPUB出版物3.0标准）。 
-    EPUB出版物3.0规范取代[http://idpf.org/epub/20/spec/OPF_2.0.1_draft.htm Open Packaging Format 2.0.1规范]，它也使用application/oepbs-package+xml媒体类型。 
+    本媒体类型注册是用于EPUB包文件，说明见[Publications 3.0 specification]( http://www.idpf.org/epub/301/spec/epub-publications.html EPUB)（EPUB出版物3.0标准）。 
+    EPUB出版物3.0规范取代[Open Packaging Format 2.0.1规范]( http://idpf.org/epub/20/spec/OPF_2.0.1_draft.htm)，它也使用application/oepbs-package+xml媒体类型。 
  
 使用本媒体类型的应用程序：
     本媒体类型广泛应用于EPUB格式的电子书的发行。下面的应用清单未囊括所有的。 
