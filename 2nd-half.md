@@ -281,6 +281,11 @@
 	 	对于固定格式内容，EPUB3支持多重表达机制。当固定格式内容成为必要的时候，作者选择何种机制取决于许多因素，包括预期的精度、文件大小、可访问性等等。本节不尝试强行规定作者对机制的选择。   
 ### rendition:layout属性  
 #### 用法  
+当rendition:layout属性指定给meta因素后，就表明对整个EPUB出版物（即所有的spine项目）实施分页或者流式布局风格（reflowable layout style）。  
+如果在metadata字段没有携带这个属性的meta元素，阅读系统就必须假设reflowable是默认值。  
+要是rendition:layout属性被设置为pre-paginated，阅读系统在渲染合成展开（[Synthetic Spreads）(http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-synthetic-spread)）的时候，就不得在相邻内容块之间不能够留空。  
+当该属性把某个spine项目设置为pre-paginated，其内容尺寸必须按照固定格式文件（[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)）里面的规定加以设置。
+
 
 # Publication Resources 出版物资源  
 ## 核心媒体类型  
