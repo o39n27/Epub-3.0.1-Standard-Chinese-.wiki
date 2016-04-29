@@ -327,7 +327,8 @@
 	 注：  
 	注意Media Queries 只是作用于用于文件的样式表。Viewport的meta标签里面设置的内容尺寸是静态的。  
 
-##### spine overrides  
+##### spine overrides改写  
+可以把rendition:layout-pre-paginated 和 rendition:layout-reflowable属性本地指定到spine的itemref元素。在此情况下，给定spine的全局值被改写。  
 
 #### rendition:align-x-center属性  
 
@@ -342,12 +343,35 @@
 ##### spine改写  
 
 #### rendition:orientation属性  
-
 ##### 用法  
+在rendition:orientation属性指定给一个meta元素的时候，表明期待的朝向全局应用于给定的rendition（即所有的spine项目）。  
+如果在metadata字段没有携带这个属性的meta元素，阅读系统必须默认auto是全局值。
 ##### 许可值  
-##### spine改写  
+定义了下面的一些值供rendition: orientation属性使用：  
+	 Landscape 
+	 给定的rendition预期水平渲染；  
+	 Portrait  
+	 给定的rendition预期垂直渲染；  
+	Auto  
+	给定的rendition没有朝向约束。  
 
-#### rendition:spread属性  
+除非给定的值是auto，支持多朝向的阅读系统应该把期待的朝向转达给用户。达成目的的手段因实施而异。  
+
+栗子  
+
+下面的栗子演示不打算做合成展开的纯固定格式内容，标签锁定水平朝向。  
+```
+<metadata>
+    <meta property="rendition:layout">pre-paginated</meta>
+    <meta property="rendition:spread">none</meta>
+    
+    <meta property="rendition:orientation">landscape</meta>
+</metadata>   
+```
+
+##### spine改写  
+可以把rendition:orientation-landscape , rendition:orientation-portrait 和 rendition:orientation-auto
+#### rendition:spread属性本地指定到spine的itemref元素。在此情况下，给定spine的全局值被改写。    
 
 ##### 用法  
 ##### 许可值  
