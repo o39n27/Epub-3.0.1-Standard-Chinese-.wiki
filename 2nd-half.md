@@ -424,32 +424,26 @@
 ##### 许可值  
 ##### spine改写  
 
-
-
 # Publication Resources 出版物资源  
 ## 核心媒体类型  
  
-下表列出了EPUB的3核心媒体类型。当出版资源符合核心媒体类型规范，它就是核心媒体类型的资源，可以不提供备选就直接用于出版物（更多信息请看[Restrictions and Fallbacks(限制和备选)]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)）。
+下表列出了EPUB的3核心媒体类型。当出版资源符合核心媒体类型规范，它就是核心媒体类型的资源，可以不提供备选就直接用于出版物（更多信息请看[Restrictions and Fallbacks(限制和备选)]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)）。  
 
+表中各列代表以下信息：  
 
-表中各列代表以下信息：
+媒体类型(Media Type)  
 
-媒体类型(Media Type)
+MIME媒体类型[RFC2046](http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)用来表示在manifest给定的出版物资源。  
 
-MIME媒体类型[RFC2046](http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)用来表示在manifest给定的出版物资源。
+内容类型定义(Content Type Definition)  
 
-内容类型定义(Content Type Definition)
+    给定核心媒体类型资源必须符合的规范。  
 
-    给定核心媒体类型资源必须符合的规范。
+适用于(Applies to)  
 
-适用于(Applies to)
+    媒体类型(Media Type)、内容类型定义(Content Type Definition)应用到的出版物资源类型。  
 
-    媒体类型(Media Type)、内容类型定义(Content Type Definition)应用到的出版物资源类型。
-
-
-EPUB核心媒体类型
-
- 
+EPUB核心媒体类型  
 
 媒体类型(Media Type)===内容类型定义(Content Type Definition)======适用于(Applies to)
 
@@ -478,84 +472,72 @@ EPUB核心媒体类型
 
      注：  
 
-本规范没有将任何视频编解码器定义为核心媒体类型。请看上面的[note in EPUB Publications — Reading System Conformance](http://idpf.org/epub/301/spec/epub-publications.html#note-video-codecs)以获取关于EPUB出版对视频编解码器支持的推荐信息。
+本规范没有将任何视频编解码器定义为核心媒体类型。请看上面的[note in EPUB Publications — Reading System Conformance](http://idpf.org/epub/301/spec/epub-publications.html#note-video-codecs)以获取关于EPUB出版对视频编解码器支持的推荐信息。  
 
 ## 限制与备选  
 ### 外来资源限制  
  
-EPUB出版物的所有出版资源必须是核心媒体类型资源，或必须提供核心媒体类型备选。外来资源可以使用的情形、以及这些情形下提供核心媒体类型备选的要求和规则，详述如下。
+EPUB出版物的所有出版资源必须是核心媒体类型资源，或必须提供核心媒体类型备选。外来资源可以使用的情形、以及这些情形下提供核心媒体类型备选的要求和规则，详述如下。  
 
-
-EPUB内容文件的内在备选
-    >外来资源可从EPUB内容文档中那些有明确内在备选机制的元素进行引用(如HTML5的object、canvas、audio和video元素)。
+EPUB内容文件的内在备选  
+    >外来资源可从EPUB内容文档中那些有明确内在备选机制的元素进行引用(如HTML5的object、canvas、audio和video元素)。  
      在这些情况下，一个核心媒体类型资源必须通过给定元素的内在备选机制加以提供。
-    >对于[HTML5]的video元素，poster属性所引用的图像和嵌在video元素的文本内容，都可以和video元素的内在备选一样视为有效的核心媒体类型备选。
-     为了给不支持视频或给定视频格式的阅读系统提供一个可以最后诉求的备选，每出现一个video元素，都至少要提供一个这样的备选。
-    >对于HTML5的audio元素，元素内嵌入的文字内容也被认为是一个有效的核心媒体类型备选。
-     对于不支持音频的阅读系统，为了提供一个可以最后诉求的备选，每次出现audio元素，都应该包含文本内容的嵌入。
-    >在这个版本，HTML5的track元素是个例外，不受核心媒体类型规则的限制：外来资源可以不提供核心媒体类型备选，直接通过track引用。
+    >对于[HTML5]的video元素，poster属性所引用的图像和嵌在video元素的文本内容，都可以和video元素的内在备选一样视为有效的核心媒体类型备选。  
+     为了给不支持视频或给定视频格式的阅读系统提供一个可以最后诉求的备选，每出现一个video元素，都至少要提供一个这样的备选。  
+    >对于HTML5的audio元素，元素内嵌入的文字内容也被认为是一个有效的核心媒体类型备选。  
+     对于不支持音频的阅读系统，为了提供一个可以最后诉求的备选，每次出现audio元素，都应该包含文本内容的嵌入。  
+    >在这个版本，HTML5的track元素是个例外，不受核心媒体类型规则的限制：外来资源可以不提供核心媒体类型备选，直接通过track引用。  
 
-
-EPUB样式表的内在备选 
-    >使用@font-face机制嵌入内容文件或EPUB样式表的字体可能是国外资源。阅读系统在为不受支持的字体确定备选的时候，必须使用[字体样式匹配规则]( http://www.w3.org/TR/css3-fonts/#font-style-matching )（[CSS3Fonts]）。
-
+EPUB样式表的内在备选   
+    >使用@font-face机制嵌入内容文件或EPUB样式表的字体可能是国外资源。阅读系统在为不受支持的字体确定备选的时候，必须使用[字体样式匹配规则]( http://www.w3.org/TR/css3-fonts/#font-style-matching )（[CSS3Fonts]）。  
 
 spine资源  
 
-外来资源可直接从spine的itemref元素引用，在这种情况下，必须提供[Manifest fallbacks](http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)。
+外来资源可直接从spine的itemref元素引用，在这种情况下，必须提供[Manifest fallbacks](http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)。  
 
-### Manifest备选 
+### Manifest备选  
 
-spine的itemref元素引用的每个出版物资源，只要不是EPUB内容文件，都应该为它们提供备选。
-
+spine的itemref元素引用的每个出版物资源，只要不是EPUB内容文件，都应该为它们提供备选。  
 
 备选的提供用的是manifest里item元素的fallback属性，item元素代表出版物资源。fallback属性的IDREF （[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)）值应该落实到manifest里的另一个item。这个备选item本身可能指定另一个备选item，如此等等。  
 
-
-从某个给定item的fallback属性开始的全部ID引用，它们按顺序排列的清单就是那个item的fallback链。备选链里面资源的顺序就是作者希望的备选顺序。 
-
+从某个给定item的fallback属性开始的全部ID引用，它们按顺序排列的清单就是那个item的fallback链。备选链里面资源的顺序就是作者希望的备选顺序。  
 
 阅读系统，如果不支持给定出版物资源的媒体类型，就应该通读fallback链，直到找到至少一个支持的资源，可以代替不受支持的资源。如果阅读系统支持fallback链里面的多个出版物资源，它可以根据那个资源的具体属性来选择，否则就应该执行作者希望的fallback顺序。  
 
-
-fallback链必须包含至少一个EPUB内容文件，而且不得包含自循环，即不得自引用。 
- 
+fallback链必须包含至少一个EPUB内容文件，而且不得包含自循环，即不得自引用。  
 
 备选也可能提供给属于EPUB内容文件的顶级内容文件。阅读系统可以选择利用这些备选，以便找到一个内容文件的最佳版本，渲染在给定的上下文里面。何时可以利用此功能的一个例子，是为脚本内容[ContentDocs301]( http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)提供备选的时候（[fallbacks for scripted content]( http://idpf.org/epub/301/spec/epub-contentdocs.html#confreq-cd-scripted-flbk)）。
 
 ## 出版资源位置   
 
-  
 所有出版资源都必须位于EPUB容器，除了以下的例外：
 
      >音频资源可放在容器里面或远程。
      >视频资源可放在容器里面或远程。
 
-作者应该优先把音频和视频资源放在容器中，以允许用户没有网络也能够访问整个文稿。 
-
+作者应该优先把音频和视频资源放在容器中，以允许用户没有网络也能够访问整个文稿。  
 
      注：
-     不论给定资源是核心媒体类型资源还是外来资源，上面关于出版物位置的规则都适用。
+     不论给定资源是核心媒体类型资源还是外来资源，上面关于出版物位置的规则都适用。  
 
      注： 
      EPUB出版物加进远程资源，是通过manifest里面item元素的remote-resources属性。
 
 ## XML合规条件  
 
-所有基于XML的媒体类型出版物都必须满足下列限制要求：
+所有基于XML的媒体类型出版物都必须满足下列限制要求：   
 
 *    它必须是符合[Conformance of Documents](http://www.w3.org/TR/REC-xml-names/#Conformance )（[XMLNS]( http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces)）规定的XML1.0文件；
 *    外部识别符[External identifiers]( http://www.w3.org/TR/2008/PER-xml-20080205/#NT-ExternalID)不得出现在文件类型声明里面[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)；
 *    不得使用XInclude（[XInclude]( http://idpf.org/epub/301/spec/epub-publications.html#refXInclude)）；
-*    必须按照UTF-8或UTF-16（[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)）编码。
-
+*    必须按照UTF-8或UTF-16（[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)）编码。  
 
 不论所给的出版物资源是核心媒体类型资源，还是外来资源，都必须应用上面的限制。
 
-# A.  Package Document Schema 包文件架构=
+# A.  Package Document Schema 包文件架构
 
 包文件的架构可以在 http://www.idpf.org/epub/30/schema/package-30.nvdl 得到。
-
 
 该架构是规范性的。 
 
@@ -566,7 +548,6 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
 # B. application/oebps-package+xml 媒体类型
  
 本附录为EPUB包文件注册application/oebps-package+xml媒体类型。包注册取代[FC4839]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839)。 
-
 
 包文件是描述EPUB出版物的XML文件，它指定出版物里面的资源，也提供元数据信息。包文件及其相关标准由IDPF维护和定义。
 
@@ -627,8 +608,9 @@ EPUB出版物3.0标准目前没有在包文件格式里提供加密、签字或�
     Macintosh文件类型码，Macintosh File Type Code(s):
         TEXT
 
-    碎片识别符，Fragment Identifiers:
-        IDPF在http://idpf.org/epub/linking/对注册的连接方案进行维护。有些方案定义解决到application/oebps-package+xml文件的自定义碎片识别符。 
+碎片识别符，Fragment Identifiers:  
+
+IDPF在http://idpf.org/epub/linking/对注册的连接方案进行维护。有些方案定义解决到application/oebps-package+xml文件的自定义碎片识别符。 
 
 更多信息的联系人和电子信箱：
 
