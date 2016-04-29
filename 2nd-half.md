@@ -436,7 +436,7 @@
 
 媒体类型(Media Type)
 
-    MIME媒体类型[RFC2046]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)用来表示在manifest给定的出版物资源。
+MIME媒体类型[RFC2046](http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)用来表示在manifest给定的出版物资源。
 
 内容类型定义(Content Type Definition)
 
@@ -560,7 +560,7 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
 该架构是规范性的。 
 
     注：
-    使用该架构来进行验证，需要支持[[NVDL]( http://idpf.org/epub/301/spec/epub-publications.html#refNVDL)、[RelaxNG]( http://idpf.org/epub/301/spec/epub-publications.html#refRelaxNG)和[ISOSchematron]( http://idpf.org/epub/301/spec/epub-publications.html#refISOSchematron)的处理程序。
+使用该架构来进行验证，需要支持[[NVDL]( http://idpf.org/epub/301/spec/epub-publications.html#refNVDL)、[RelaxNG]( http://idpf.org/epub/301/spec/epub-publications.html#refRelaxNG)和[ISOSchematron]( http://idpf.org/epub/301/spec/epub-publications.html#refISOSchematron)的处理程序。
     然而要注意，NVDL的架构层可以用嵌入的RELAX NG和单独的ISO Schematron schemas换成一个多关验证。
 
 # B. application/oebps-package+xml 媒体类型
@@ -569,8 +569,6 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
 
 
 包文件是描述EPUB出版物的XML文件，它指定出版物里面的资源，也提供元数据信息。包文件及其相关标准由IDPF维护和定义。
-
-
 
 MIME media type name媒体类型名称:
     application
