@@ -254,6 +254,7 @@
 </spine>   
 
 ##### spine改写  
+
 可以在spine的itemref元素上面本地指定rendition:flow-auto, rendition:flow-paginated, rendition:flow-scrolled-continuous, rendition:flow-scrolled-doc和属性。这样的话，给定spine的全局值就要被改写。  
 
 #### rendition:align-x-center属性  
