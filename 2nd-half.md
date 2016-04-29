@@ -267,8 +267,8 @@
 	 	注  
 	 	开发本属性的初衷，主要是为了处理Naka-Tobira(中扉，下节标题页)，因为在内容渲染里面没有可靠的居中对齐控制。当然，随着CSS对分页媒体的演进，这个属性也许有一天被废除。建议作者可以的话尽量使用CSS解决问题。  
 
-## Fixed-layout属性  
-### 概要  
+### Fixed-layout属性  
+#### 概要  
 
 本节是说明性质的  
 
@@ -279,8 +279,8 @@
 
 	 	注  
 	 	对于固定格式内容，EPUB3支持多重表达机制。当固定格式内容成为必要的时候，作者选择何种机制取决于许多因素，包括预期的精度、文件大小、可访问性等等。本节不尝试强行规定作者对机制的选择。   
-### rendition:layout属性  
-#### 用法  
+#### rendition:layout属性  
+##### 用法  
 当rendition:layout属性指定给meta因素后，就表明对整个EPUB出版物（即所有的spine项目）实施分页或者流式布局风格（reflowable layout style）。  
 如果在metadata字段没有携带这个属性的meta元素，阅读系统就必须假设reflowable是默认值。  
 要是rendition:layout属性被设置为pre-paginated，阅读系统在渲染合成展开（[Synthetic Spreads](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-synthetic-spread)）的时候，就不得在相邻内容块之间不能够留空。  
@@ -289,7 +289,7 @@
 	 	注  
 	  		为了让阅读系统优化渲染效果，需要另外在包元数据里给出尺寸。具体做法请见[rendition:viewport property]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport)。  
 
-#### 许可值  
+##### 许可值  
 定义了下面的一些值供rendition:layout属性使用：  
 
 	 Reflowable  
@@ -299,7 +299,66 @@
 	 给定rendition是预分页的。渲染的时候阅读系统必须给每个spine的itemref生成一页。  
 
 	 	注：  
-	 	典型说，阅读系统要限制或者拒绝对预分页的文件使用用户/用户代理的样式表。原因在于，由于这些文件的内在属性，动态地改变样式极有可能产生意想不到的后果。作者在选择使用预分页而非流式内容的时候，应该考虑到这些限制带给可用性还有可访问性的负面影响。相关信息请参考W3C对用户代理访问指南（[Guideline 1.4 - Provide text configuration](http://www.w3.org/TR/UAAG20/#gl-text-config)）。
+	 	典型说，阅读系统要限制或者拒绝对预分页的文件使用用户/用户代理的样式表。原因在于，由于这些文件的内在属性，动态地改变样式极有可能产生意想不到的后果。作者在选择使用预分页而非流式内容的时候，应该考虑到这些限制带给可用性还有可访问性的负面影响。相关信息请参考W3C对用户代理访问指南（[Guideline 1.4 - Provide text configuration](http://www.w3.org/TR/UAAG20/#gl-text-config)）。  
+
+栗子：  
+
+下面的栗子演示纯固定格式内容，使用[MediaQueries]( http://www.idpf.org/epub/301/spec/epub-publications.html#refMediaQueries)为三类不同的设备设不同的样式表。  
+
+	 Package Document  
+```
+<meta property="rendition:layout">pre-paginated</meta>   
+```
+
+	 XHTML  
+``` 
+<head>
+    <meta name="viewport" content="width=1200, height=900"/>
+	
+    <link rel="stylesheet" href="eink-style.css" media="(max-monochrome: 3)"/>
+    <link rel="stylesheet" href="skinnytablet-style.css" media="((color) and
+        (max-height:600px) and (orientation:landscape), (color) and (max-width:600px)
+        and (orientation:portrait))"/>
+    <link rel="stylesheet" href="fattablet-style.css" media="((color) and
+        (min-height:601px) and (orientation:landscape), (color) and (min-width:601px)
+        and (orientation:portrait)"/>	
+</head>   
+```
+	 注：  
+	注意Media Queries 只是作用于用于文件的样式表。Viewport的meta标签里面设置的内容尺寸是静态的。  
+
+##### spine overrides  
+
+#### rendition:align-x-center属性  
+
+### Fixed-Layout 属性  
+
+#### 概要  
+
+#### rendition:layout属性  
+
+##### 用法  
+##### 许可值  
+##### spine改写  
+
+#### rendition:orientation属性  
+
+##### 用法  
+##### 许可值  
+##### spine改写  
+
+#### rendition:spread属性  
+
+##### 用法  
+##### 许可值  
+##### spine改写  
+
+#### rendition:page-spread-*属性  
+
+#### rendition:viewport属性  
+
+
+
 
 # Publication Resources 出版物资源  
 ## 核心媒体类型  
