@@ -409,20 +409,47 @@
 可以把rendition:orientation-landscape , rendition:orientation-portrait 和 rendition:orientation-auto rendition:spread-landscape , rendition:spread-portrait , rendition:spread-both , rendition:spread-auto 和 rendition:spread-none属性本地指定到spine的itemref元素。在此情况下，给定spine的全局值被改写。  
 
 #### rendition:page-spread-*属性  
+阅读系统渲染合成展开的时候，填充展开的默认行为是：在下一个可用的空白视口里布置下一个EPUB内容文件。此处，“下一个可用视口”是由给定的页面行进方向（page progression direction）确定的，或者是内容文件内部的本地声明确定的。通过在书脊元素itemref上提供page-spread-left , page-spread-right 或者是rendition:page-spread-center属性，作者可以强制性在具体的视口放置文件，因此改写自动填充的行为。  
 
-#### rendition:viewport属性  
+page-spread-left属性表明给定的spine项目应该渲染在展开的左手。page-spread-right应该是右手。rendition:page-spread-center表明应该改写合成展开，在单个视口做居中渲染。  
 
-#### rendition:align-x-center属性  
+page-spread-left , page-spread-right 或者是rendition:page-spread-center属性属性既可以用于预分页也可以用于流式内容。而且只是在阅读系统可以生成合成展开的时候适用。  
 
-### Fixed-Layout 属性  
+不论（[CSS2.1]( http://www.idpf.org/epub/301/spec/epub-publications.html#refCSS21)的）page-break-before属性给XHTML内容文件设置了啥值，都以page-spread*属性为准。  
 
-#### 概要  
+	 注 
+	 	rendition:page-spread-center属性的出现，并不改变视口的尺寸。尤其是，它并不表示应该按照整个展开的尺寸来生成一个视口。要保证常规展开和居中（单页）展开的缩放比例的一致性，这一点很重要。  
 
-#### rendition:layout属性  
+如果pre-paged项目之后跟一个reflowable（流式）spine，在缺乏page-spread-*属性值的时候，后者应该在下一页开始（依page-progression-direction的定义）。如果流式spine项目有一个page-spread-*规定，就得执行它（即插入一个空白页）。  
 
-##### 用法  
-##### 许可值  
-##### spine改写  
+类似的，如果预分页的spine项目跟在流式项目后面，在缺乏page-spread-*属性值的时候，后者应该在下一页开始（依page-progression-direction的定义）。如果预分页spine项目有一个page-spread-*规定，就得执行它（即插入一个空白页）。  
+
+	 栗子  
+下面的栗子演示一个具有两页固定格式居中的流式内容，预期在任意设备上面使用合成展开加以渲染。  
+```
+<spine page-progression-direction="ltr">
+    …
+    <itemref idref="center-plate-left" properties="rendition:spread-both page-spread-left"/>
+    <itemref idref="center-plate-right" properties="rendition:spread-both page-spread-right"/>
+    …
+</spine>  
+```
+注意，对于没有定义的rendition的其它（流式）部分，作者是左手展开行为。原因在于，rendition:spread的值默认初始化为auto。  
+下面的栗子演示固定格式内容，此处如果使用合成展开，则必须禁用它，代之以居中版。  
+```
+<metadata>
+    <meta property="rendition:layout">pre-paginated</meta>
+    <meta property="rendition:spread">auto</meta>
+</metadata>
+<spine>
+    <itemref idref="center-plate" properties="rendition:page-spread-center"/>
+</spine>  
+```
+注意，rendition:spread声明的none表达式在居中项目上是不需要的，理由是，rendition:page-spread-center属性已经阐明了作废合成展开的语义。  
+
+
+#### rendition:viewport属性   
+
 
 # Publication Resources 出版物资源  
 ## 核心媒体类型  
