@@ -517,7 +517,9 @@ EPUB核心媒体类型
 
 文本类型
  text/css======================EPUB样式表 ===========EPUB 样式表
- text/javascript===============[RFC4329]=============脚本
+ text/javascript===============[RFC4329]=============脚本  
+
+![EPUB Core Media Types](http://imglf1.nosdn.127.net/img/RGwzN2lzcVJ2RGJRQU9rZWRGc0pPMjhBUDNJN1JURkxIMUY4OERRT05MNU1CS3NwSCtTdDBBPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)   
 
 
      注：  
@@ -526,7 +528,7 @@ EPUB核心媒体类型
 
 假如这些出版物资源没有包含在spine里，也没有从EPUB内容文件引用，IDPF有可能新的核心媒体类型。  
 
-## 限制与备选  
+## 限制与备选（restrictions and fallbacks）  
 ### 外来资源限制  
  
 EPUB出版物的所有出版资源必须是核心媒体类型资源，或必须提供核心媒体类型备选。外来资源可以使用的情形、以及这些情形下提供核心媒体类型备选的要求和规则，详述如下。  
@@ -566,8 +568,8 @@ fallback链不得循环，即不得自引用链内的item元素。
 
      >音频资源可放在容器里面或远程。
      >视频资源可放在容器里面或远程。
-     >引自[ariadescribedat]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-aria-describedat)属性（[ContentDocs301]( http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的描述可以放在容器里，也可以（放在）远端（remotely）。  
-
+     >引自ariadescribedat属性的描述可以放在容器里，也可以（放在）远端（remotely）。  
+[ariadescribedat]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-aria-describedat)（[ContentDocs301]( http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）
 作者应该优先把音频和视频资源放在容器中，以允许用户没有网络也能够访问整个文稿。  
 
      注：
