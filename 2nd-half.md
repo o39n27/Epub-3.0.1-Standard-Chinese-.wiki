@@ -524,38 +524,39 @@ EPUB核心媒体类型
 
 本规范没有将任何视频编解码器定义为核心媒体类型。请看上面的[note in EPUB Publications — Reading System Conformance](http://idpf.org/epub/301/spec/epub-publications.html#note-video-codecs)以获取关于EPUB出版对视频编解码器支持的推荐信息。  
 
+假如这些出版物资源没有包含在spine里，也没有从EPUB内容文件引用，IDPF有可能新的核心媒体类型。  
+
 ## 限制与备选  
 ### 外来资源限制  
  
 EPUB出版物的所有出版资源必须是核心媒体类型资源，或必须提供核心媒体类型备选。外来资源可以使用的情形、以及这些情形下提供核心媒体类型备选的要求和规则，详述如下。  
 
 EPUB内容文件的内在备选  
-    >外来资源可从EPUB内容文档中那些有明确内在备选机制的元素进行引用(如HTML5的object、canvas、audio和video元素)。  
+    >外来资源可从EPUB内容文档中那些有明确内在备选机制的元素进行引用(如HTML5的object、canvas元素，以及audio和video元素的source元素)。  
      在这些情况下，一个核心媒体类型资源必须通过给定元素的内在备选机制加以提供。
-    >对于[HTML5]的video元素，poster属性所引用的图像和嵌在video元素的文本内容，都可以和video元素的内在备选一样视为有效的核心媒体类型备选。  
-     为了给不支持视频或给定视频格式的阅读系统提供一个可以最后诉求的备选，每出现一个video元素，都至少要提供一个这样的备选。  
-    >对于HTML5的audio元素，元素内嵌入的文字内容也被认为是一个有效的核心媒体类型备选。  
-     对于不支持音频的阅读系统，为了提供一个可以最后诉求的备选，每次出现audio元素，都应该包含文本内容的嵌入。  
+    >对于[HTML5]的video元素和audio元素，元素内部嵌入的流内容并不代表核心媒体类型的备选，但是可以加进来给那些不认识这些元素的老阅读系统（如EPUB2阅读系统）做渲染。   
     >在这个版本，HTML5的track元素是个例外，不受核心媒体类型规则的限制：外来资源可以不提供核心媒体类型备选，直接通过track引用。  
 
 EPUB样式表的内在备选   
     >使用@font-face机制嵌入内容文件或EPUB样式表的字体可能是国外资源。阅读系统在为不受支持的字体确定备选的时候，必须使用[字体样式匹配规则]( http://www.w3.org/TR/css3-fonts/#font-style-matching )（[CSS3Fonts]）。  
 
-spine资源  
+没有内在备选时的manifest备选  
 
-外来资源可直接从spine的itemref元素引用，在这种情况下，必须提供[Manifest fallbacks](http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)。  
+可以在没办法提供内在备选的上下文里引用外部资源（）。也就是直接从spine的itemref元素，从（HTML5）[XHTML 内容文件]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)的img、iframe和link元素，以及从EPUB样式表的@import规则。  
 
 ### Manifest备选  
 
-spine的itemref元素引用的每个出版物资源，只要不是EPUB内容文件，都应该为它们提供备选。  
-
-备选的提供用的是manifest里item元素的fallback属性，item元素代表出版物资源。fallback属性的IDREF （[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)）值应该落实到manifest里的另一个item。这个备选item本身可能指定另一个备选item，如此等等。  
+Manifest的item代表出版物资源，在它上面使用fallback属性可以提供manifest的fallback属性（或：备选的提供用的是manifest里item元素的fallback属性，item元素代表出版物资源）。fallback属性的IDREF （[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)）值应该落实到manifest里的另一个item。这个备选item自身可能指定另一个备选项目，以此类推。  
 
 从某个给定item的fallback属性开始的全部ID引用，它们按顺序排列的清单就是那个item的fallback链。备选链里面资源的顺序就是作者希望的备选顺序。  
 
 阅读系统，如果不支持给定出版物资源的媒体类型，就应该通读fallback链，直到找到至少一个支持的资源，可以代替不受支持的资源。如果阅读系统支持fallback链里面的多个出版物资源，它可以根据那个资源的具体属性来选择，否则就应该执行作者希望的fallback顺序。  
 
-fallback链必须包含至少一个EPUB内容文件，而且不得包含自循环，即不得自引用。  
+备选链必须下面的要求之一：  
+	 对于直接引自书脊itemref元素的外部资源，链内不得少于一个EPUB内容文件；
+	 对于没法提供内部备选的外部资源，链内必须至少含有一个核心媒体类型。  
+
+fallback链不得循环，即不得自引用链内的item元素。  
 
 备选也可能提供给属于EPUB内容文件的顶级内容文件。阅读系统可以选择利用这些备选，以便找到一个内容文件的最佳版本，渲染在给定的上下文里面。何时可以利用此功能的一个例子，是为脚本内容[ContentDocs301]( http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)提供备选的时候（[fallbacks for scripted content]( http://idpf.org/epub/301/spec/epub-contentdocs.html#confreq-cd-scripted-flbk)）。
 
@@ -565,6 +566,7 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
 
      >音频资源可放在容器里面或远程。
      >视频资源可放在容器里面或远程。
+     >引自[ariadescribedat]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-aria-describedat)属性（[ContentDocs301]( http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的描述可以放在容器里，也可以（放在）远端（remotely）。  
 
 作者应该优先把音频和视频资源放在容器中，以允许用户没有网络也能够访问整个文稿。  
 
@@ -583,23 +585,24 @@ fallback链必须包含至少一个EPUB内容文件，而且不得包含自循�
 *    不得使用XInclude（[XInclude]( http://idpf.org/epub/301/spec/epub-publications.html#refXInclude)）；
 *    必须按照UTF-8或UTF-16（[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)）编码。  
 
-不论所给的出版物资源是核心媒体类型资源，还是外来资源，都必须应用上面的限制。
+不论所给的出版物资源是核心媒体类型资源，还是外来资源，都必须应用上面的限制。  
 
-# A.  Package Document Schema 包文件架构
+# A.  Package Document Schema 包文件架构（schema）  
 
-包文件的架构可以在 http://www.idpf.org/epub/30/schema/package-30.nvdl 得到。
+包文件的架构可以在 http://www.idpf.org/epub/301/schema/package-30.nvdl 得到。  
 
-该架构是规范性的。 
+使用该架构来进行验证，处理器需要支持[[NVDL]( http://idpf.org/epub/301/spec/epub-publications.html#refNVDL)、[RelaxNG]( http://idpf.org/epub/301/spec/epub-publications.html#refRelaxNG)、[ISOSchematron]( http://idpf.org/epub/301/spec/epub-publications.html#refISOSchematron)和[XSD-DATATYPES]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXSDDatatypes)。  
 
     注：
-使用该架构来进行验证，需要支持[[NVDL]( http://idpf.org/epub/301/spec/epub-publications.html#refNVDL)、[RelaxNG]( http://idpf.org/epub/301/spec/epub-publications.html#refRelaxNG)和[ISOSchematron]( http://idpf.org/epub/301/spec/epub-publications.html#refISOSchematron)的处理程序。
-    然而要注意，NVDL的架构层可以用嵌入的RELAX NG和单独的ISO Schematron schemas换成一个多关验证。
+    NVDL的架构层也可以用一个多关验证来代替，即使用嵌入的RELAX NG和单独的ISO Schematron schemas。  
 
-# B. application/oebps-package+xml 媒体类型
- 
-本附录为EPUB包文件注册application/oebps-package+xml媒体类型。包注册取代[FC4839]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839)。 
+# B. application/oebps-package+xml 媒体类型  
 
-包文件是描述EPUB出版物的XML文件，它指定出版物里面的资源，也提供元数据信息。包文件及其相关标准由IDPF维护和定义。
+本附录是说明性质的。  
+
+本附录为EPUB包文件注册application/oebps-package+xml媒体类型。包注册取代[FC4839]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839)。  
+
+包文件是对EPUB出版物（[Publications301](http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications3)）的rendition进行描述的XML文件，它指定出版物里面的资源，也提供元数据信息。包文件及其相关标准由IDPF维护和定义。
 
 MIME media type name媒体类型名称:
     application
@@ -678,3 +681,4 @@ IDPF在http://idpf.org/epub/linking/对注册的连接方案进行维护。有�
 # 参考文献
 
 [[category:EPUB]]
+
